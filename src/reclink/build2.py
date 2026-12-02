@@ -94,7 +94,7 @@ def build(doc,lang,orient):
         seen_m=set()
         for s in miss:
             t=re.sub(r'<[^>]+>','',s)
-            if s not in seen_m and not s.startswith("@@SHOT") and re.search(r'[a-z]{3,}',t): seen_m.add(s); print("UNTRANSLATED:",s[:90])
+            if s not in seen_m and not s.startswith("@@SHOT") and re.search(r'[a-z]{3,}',t): seen_m.add(s); print("UNTRANSLATED:",s)
     def shot(m):
         a=dict(ATTR.findall(shots[int(m.group(1))])); name=a["name"]; an=ANN.get(name)
         img=f"shots/{name}.png"; W=H=None; marks=[]; y0=0; y1=None

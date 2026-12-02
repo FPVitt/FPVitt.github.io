@@ -23,7 +23,7 @@
 <div class="grow">
 <h2>Change the factory password</h2>
 <p>While the password is still the factory default, the configurator shows this prompt each time you open it. Choose <b>Yes, change it</b>, type a new password of 8 to 31 characters and press <b>Save &amp; reboot</b>. The board restarts and the Wi-Fi comes back with your new password. Tick <b>Don't ask me anymore</b> if you want to keep the default; the choice is stored on the board.</p>
-<div class="callout warn"><span class="tag">Write it down</span><p>If you forget the password you can still reach the portal by holding the button for 10 seconds to factory reset. That erases all settings <b>and</b> camera pairings.</p></div>
+<div class="callout warn"><span class="tag">Write it down</span><p>If you forget the password you can still reach the portal by holding the button for 10 seconds to factory reset (on the RecLink board, by shorting the reset pad to GND, chapter 1). That erases all settings <b>and</b> camera pairings.</p></div>
 </div>
 <div style="width:62mm;flex:none">
 [[shot name="pw_modal" cap="First-run password prompt."]]
@@ -43,12 +43,12 @@
   <path class="ln" d="M180 72 H265" marker-end="url(#a5)"/><text x="222" y="62" text-anchor="middle" class="m t8">automatic</text>
   <path d="M435 72 H520" stroke="var(--dng)" stroke-width="2" fill="none" marker-end="url(#a5d)"/><text x="478" y="62" text-anchor="middle" class="t8" style="fill:var(--dng)">arm: ≤ 100 ms</text>
   <path class="ln" d="M605 104 V150 H95 V104" marker-end="url(#a5)"/><text x="350" y="166" text-anchor="middle" class="m t9">disarm: the portal can open again</text>
-  <path class="ln" d="M350 40 V16 H95 V40" marker-end="url(#a5)"/><text x="222" y="11" text-anchor="middle" class="m t8">auto-close, or a 3 s button hold</text>
+  <path class="ln" d="M350 40 V16 H95 V40" marker-end="url(#a5)"/><text x="222" y="11" text-anchor="middle" class="m t8">idle timeout, or a 3 s hold (SuperMini, S3)</text>
 </svg>
 <p class="cap">The portal never runs while the drone is armed.</p></div>
 <ul>
 <li><b>Opens automatically</b> when the drone is disarmed and the flight controller link is up. On the SuperMini and S3 boards you can change this to "only after holding the button" in <b>Network → Open the portal</b>. The RecLink board has no such option: its portal is always on while disarmed.</li>
-<li><b>Closes</b> after 15 minutes (adjustable from 1 to 120) once there has also been 60 seconds without activity, or when you hold the button for 3 seconds.</li>
+<li><b>Closes</b> on the SuperMini and S3 after 15 minutes (adjustable from 1 to 120) once there has also been 60 seconds without activity, or when you hold the button for 3 seconds. The RecLink board's portal never closes while the drone is disarmed.</li>
 <li><b>Never opens in flight.</b> If the board reboots mid-flight, it waits until it knows the arm state before it will turn Wi-Fi on.</li>
 </ul>
 </section>
@@ -70,11 +70,11 @@
 </table></div>
 </div>
 <div style="width:70mm;flex:none">
-[[shot name="savebar_dirty" cap="After an edit, the bar at the bottom reads &quot;unsaved changes&quot; and its top edge turns green."]]
+[[shot name="savebar_dirty" cap="After an edit, the bar at the bottom shows an amber dot and &quot;Unsaved changes&quot;, and its top edge turns amber."]]
 </div>
 </div>
 <ul>
-<li><b>Cam control and OSD save themselves.</b> A change on those two tabs is saved a moment after you make it. On the other tabs nothing applies until you press <b>Save settings</b>: the bar sticks to the bottom of the screen and says "unsaved changes" when you have unsaved edits. If you try to leave the page with unsaved edits, the browser asks first.</li>
+<li><b>Cam control and OSD save themselves.</b> A change on those two tabs is saved a moment after you make it. On the other tabs nothing applies until you press <b>Save settings</b>: the bar sticks to the bottom of the screen and shows an amber dot with "Unsaved changes" when you have unsaved edits, and a green dot with "All changes saved" when you do not. A short message, such as "Saved.", appears above the bar after an action and disappears after a few seconds: red when something failed, green when it worked. If you try to leave the page with unsaved edits, the browser asks first.</li>
 <li><b>Saves are permanent.</b> They are written to flash before the page confirms. Settings and camera pairings survive a reboot, a power loss and a firmware update.</li>
 <li><b>Advanced mode</b> (System tab) reveals timing fields, diagnostics and the Clock tab. Leave it off while you set up; turn it on when you need to fine-tune. It is remembered on the board.</li>
 <li><b>Two settings need a reboot</b>: the flight controller baud rate / pin swap, and Bluetooth power. After saving one of them a <b>Reboot now</b> button appears in the bar.</li>
@@ -179,7 +179,7 @@
 
 <div class="cols">
 <div style="width:62mm;flex:none">
-[[shot name="status_now" cap="Ready: the verdict banner and the two tiles." legend="1|Verdict banner. Green Ready, with the camera, its resolution and frame rate and the recording time left.;2|Aircraft tile: armed state, Betaflight variant, MSP version, OSD grid and GPS.;3|Camera tile: name, brand, link state and signal strength.;4|Signal bars."]]
+[[shot name="status_now" cap="Ready: the verdict banner and the two tiles." legend="1|Verdict banner. Green Ready, with the camera, its resolution and frame rate and the recording time left.;2|Drone tile: armed state, Betaflight variant, MSP version, OSD grid and GPS.;3|Camera tile: name, brand, link state and signal strength.;4|Signal bars."]]
 [[shot name="status_rec" w="62mm" cap="While recording the banner is red, with a pulsing dot and the elapsed time. The logo dot flashes red too."]]
 </div>
 <div class="grow">
@@ -191,7 +191,7 @@
 </table></div>
 <h3>The two tiles</h3>
 <div class="tbl"><table>
-<tr><td>Aircraft</td><td class="wrap"><b>ARMED</b> in red, <b>Disarmed</b> in green, or <b>No FC</b> if the flight controller link is down. Under it: the Betaflight variant, the MSP API version, the <b>OSD grid</b> (the canvas size the FC reports) and the GPS fix with the satellite count, or "No GPS on the FC".</td></tr>
+<tr><td>Drone</td><td class="wrap"><b>ARMED</b> in red, <b>Disarmed</b> in green, or <b>No FC</b> if the flight controller link is down. Under it: the Betaflight variant, the MSP API version, the <b>OSD grid</b> (the canvas size the FC reports) and the GPS fix with the satellite count, or "No GPS on the FC".</td></tr>
 <tr><td>Camera</td><td class="wrap">The camera name, its brand and link state (idle, connecting, bonding, syncing, lost) and, once connected, the signal in dBm with four signal bars. While the link is scanning it just says <b>Scanning</b>, <b>Asleep</b> with the camera's name when a paired GoPro is switched off, and <b>None</b> if nothing is paired.</td></tr>
 </table></div>
 <div class="callout"><span class="tag">What Ready does not mean</span><p>Ready only describes the chain RecLink can see. It does not check your propellers, your flight battery or Betaflight's own arming checks.</p></div>
@@ -241,7 +241,7 @@
 <ul>
 <li><b>Battery</b> with a bar that turns red at 15 % or less, <b>SD free</b> in GB (or NO CARD / FULL), <b>Time left</b> for recording and <b>Shooting</b>: resolution, frame rate and aspect ratio.</li>
 <li><b>Camera settings</b> is a list that starts collapsed. For a GoPro it shows the profile (with bit depth), ISO max and min, shutter angle (for example <code>180° (1/120)</code>), Protune, white balance, colour, sharpness, EV comp and 10-bit. A DJI does not report these values, so they stay hidden.</li>
-<li><b>Zone settings</b>, at the end of that list, is the result of the last zone apply: <span class="ok">Zone 1: applied</span>, "partly applied (not accepted: …)", "not applied" or "waiting for camera".</li>
+<li><b>Zone settings</b>, at the end of that list and only while zone control is on, is the result of the last zone apply: <span class="ok">Zone 1: applied</span>, "partly applied (not accepted: …)", "not applied" or "waiting for camera".</li>
 <li><b>Test record (3 s)</b> starts the connected camera for three seconds, the same as the button on the Binding tab. It is grayed out until a camera is connected, and it only works while the drone is disarmed.</li>
 <li><b>Refresh</b> asks the camera for fresh values.</li>
 </ul>
@@ -251,7 +251,7 @@
 </div>
 <div class="cols">
 <div style="width:62mm;flex:none">
-[[shot name="status_fcdown" w="62mm" cap="With no flight controller link the banner says Not ready with a No FC link chip, and the Aircraft tile says No FC."]]
+[[shot name="status_fcdown" w="62mm" cap="With no flight controller link the banner says Not ready with a No FC link chip, and the Drone tile says No FC."]]
 </div>
 <div style="width:62mm;flex:none">
 [[shot name="status_diag" w="62mm" cap="Diagnostics card (advanced mode)."]]
@@ -281,14 +281,14 @@
 <h2>Set up the radio switch</h2>
 <div class="cols">
 <div style="width:66mm;flex:none">
-[[shot name="cc_record" cap="Recording card with a radio switch mode selected." legend="1|The recording mode.;2|Switch (level) or Button (each press toggles).;3|Which AUX channel carries the control.;4|Detect the channel by moving the control.;5|Live position bar. The thin amber line is the control right now.;6|The switch counts as on above this value."]]
+[[shot name="cc_record" cap="Recording card with a radio switch mode selected." legend="1|The recording mode.;2|Switch (level) or Button (each press toggles).;3|Which AUX channel carries the control.;4|Detect the channel by moving the control.;5|Live position bar. The thin amber line is the control right now."]]
 </div>
 <div class="grow">
 <ol class="steps">
 <li><div>Pick <b>From a radio switch</b>, <b>Armed OR switch on</b> or <b>Armed AND switch on</b>. The Radio switch box becomes active. With <i>Never</i> or <i>When the drone is armed</i> it is greyed out and marked "not applicable".</div></li>
 <li><div><b>Find the channel.</b> Press <b>Set AUX</b>, then flip the switch on your transmitter. The label changes to "push button or switch" while it listens. RecLink watches the live channel data, picks whichever channel moves by 200 µs or more, and fills in the AUX field. It gives up after 15 seconds. This needs the flight controller link to be up.</div></li>
 <li><div><b>Choose Trigger type.</b> <b>Switch</b> mirrors the switch: on means recording, off means stop. <b>Button</b> is for a spring-loaded control: each press toggles recording and releasing does nothing.</div></li>
-<li><div><b>Check the threshold.</b> The bar shows the control's live position as an amber line. The default of <b>1700 µs</b> suits most 3-position switches (the top position counts as on). Adjust it by dragging the handle or typing a value from 900 to 2100.</div></li>
+<li><div><b>Check the trigger point.</b> The bar shows the control's live position as an amber line. The switch counts as on above the handle. The default of about <b>1700 µs</b> suits most 3-position switches (the top position counts as on). Move it by dragging the handle.</div></li>
 <li><div>Try the switch: the setting is already saved. The Status tab shows "REC" and the logo dot turns red.</div></li>
 </ol>
 <div class="callout tip"><span class="tag">Prefer to look at the numbers?</span><p>Network → <b>Scan AUX now</b> lists the live value of every AUX channel. Move your switch and press it again to see which channel changed.</p></div>
@@ -300,12 +300,12 @@
   <defs><marker id="a8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--mut)"/></marker></defs>
   <g class="t10">
   <rect x="6" y="30" width="118" height="52" rx="8" class="boxc"/><text x="65" y="53" text-anchor="middle" class="b">Trigger</text><text x="65" y="69" text-anchor="middle" class="m t9">arm or switch</text>
-  <rect x="166" y="30" width="118" height="52" rx="8" class="boxc"/><text x="225" y="53" text-anchor="middle" class="b">Wait</text><text x="225" y="69" text-anchor="middle" class="m t9">start delay 300 ms</text>
+  <rect x="166" y="30" width="118" height="52" rx="8" class="boxc"/><text x="225" y="53" text-anchor="middle" class="b">Wait</text><text x="225" y="69" text-anchor="middle" class="m t9">start delay 0.3 s</text>
   <rect x="326" y="30" width="118" height="52" rx="8" class="boxa"/><text x="385" y="53" text-anchor="middle" class="b onacc">Start</text><text x="385" y="69" text-anchor="middle" class="t9 onacc">command to camera</text>
   <rect x="486" y="30" width="118" height="52" rx="8" class="boxc"/><text x="545" y="53" text-anchor="middle" class="b">Verify</text><text x="545" y="69" text-anchor="middle" class="m t9">camera must say REC</text>
   </g>
   <path class="ln" d="M124 56 H166" marker-end="url(#a8)"/><path class="ln" d="M284 56 H326" marker-end="url(#a8)"/><path class="ln" d="M444 56 H486" marker-end="url(#a8)"/>
-  <path class="ln" d="M545 82 V104 H385 V82" marker-end="url(#a8)"/><text x="465" y="116" text-anchor="middle" class="t9 m">not confirmed in 800 ms: retry, up to 3 times</text>
+  <path class="ln" d="M545 82 V104 H385 V82" marker-end="url(#a8)"/><text x="465" y="116" text-anchor="middle" class="t9 m">not confirmed in 0.8 s: retry, up to 3 times</text>
   <rect x="622" y="30" width="72" height="52" rx="8" class="boxd"/><text x="658" y="52" text-anchor="middle" class="t9 b">REC FAIL</text><text x="658" y="66" text-anchor="middle" class="t8 m">if all fail</text>
   <path class="lnd" d="M604 56 H622" marker-end="url(#a8)"/>
 </svg>
@@ -316,9 +316,9 @@
 <h3>Timing (advanced mode)</h3>
 <div class="tbl"><table>
 <tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr>
-<tr><td>Start delay after trigger</td><td>300 ms</td><td>0–10000</td><td class="wrap">Waits before sending start. Lets arming settle.</td></tr>
-<tr><td>Keep recording after trigger clears</td><td>1500 ms</td><td>0–20000</td><td class="wrap">Delays the stop so the landing is captured.</td></tr>
-<tr><td>Wait for camera to confirm</td><td>800 ms</td><td>100–5000</td><td class="wrap">Per attempt.</td></tr>
+<tr><td>Start delay after trigger</td><td>0.3 s</td><td>0–10</td><td class="wrap">Waits before sending start. Lets arming settle.</td></tr>
+<tr><td>Keep recording after trigger clears</td><td>1.5 s</td><td>0–20</td><td class="wrap">Delays the stop so the landing is captured.</td></tr>
+<tr><td>Wait for camera to confirm</td><td>0.8 s</td><td>0.1–5</td><td class="wrap">Per attempt.</td></tr>
 <tr><td>Retries if not confirmed</td><td>3</td><td>0–10</td><td class="wrap">Then REC FAIL.</td></tr>
 </table></div>
 </section>

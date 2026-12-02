@@ -51,7 +51,7 @@
 <li><div>Move the stick through each position and check the bar's amber cursor lands in the right zone. Adjust the edges by dragging the handles. Edges stay in order and at least 25 µs apart. The last zone always ends at 2100 µs.</div></li>
 <li><div>Build the settings for each zone as shown on the next page.</div></li>
 </ol>
-<div class="callout tip"><span class="tag">Hold time</span><p>A zone must be held for 400 ms before it is applied, so a quick sweep through the middle does not fire every zone on the way. Change it under <b>Advanced → Hold time before applying</b> (50–5000 ms).</p></div>
+<div class="callout tip"><span class="tag">Hold time</span><p>A zone must be held for 0.4 s before it is applied, so a quick sweep through the middle does not fire every zone on the way. Change it under <b>Advanced → Hold time before applying</b> (0.05–5 s).</p></div>
 </div>
 </div>
 </section>
@@ -88,7 +88,7 @@
 <li>RecLink applies a zone only when the camera link is ready, the camera is not busy, and it is <b>not recording</b>. To allow changes mid-recording, tick <b>Allow zone changes while recording</b> in the advanced options.</li>
 <li>If a blocker is in the way it retries on the next tick, without losing the choice.</li>
 <li>After a reconnect, the last selected zone is applied once, in case you changed the camera by hand.</li>
-<li>The <b>Zone settings</b> row in the Camera settings list on the Status tab tells you the result: applied, partly applied (and which settings the camera refused), or not applied. The camera, not RecLink, decides what it accepts. Some options are not valid with the current resolution.</li>
+<li>The <b>Zone settings</b> row in the Camera settings list on the Status tab (shown only while zone control is on) tells you the result: applied, partly applied (and which settings the camera refused), or not applied. The camera, not RecLink, decides what it accepts. Some options are not valid with the current resolution.</li>
 <li>A zone with no ticked settings pushes nothing.</li>
 </ul>
 <div class="callout"><span class="tag">Example</span><p>Zone 1 for cruising: 4K, 60 fps, Wide, HyperSmooth High. Zone 2 for a slow-motion pass: 2.7K, 120 fps, Linear. Zone 3 for max frame rate: 1080, 240 fps. Flip the switch in flight and the camera follows once the stick has rested for 400 ms.</p></div>
@@ -235,8 +235,8 @@
 <tr><th>Setting</th><th>Default</th><th>Notes</th></tr>
 <tr><td>SSID</td><td class="wrap">blank</td><td class="wrap">Up to 19 characters.</td></tr>
 <tr><td>Password</td><td class="wrap">reclinkfpv</td><td class="wrap">Change it. Open network if shorter than 8.</td></tr>
-<tr><td>Open the portal</td><td class="wrap">Always, while disarmed</td><td class="wrap">Or "Only after holding the button" (3 s). Not shown on the RecLink board, where the portal is always on while disarmed.</td></tr>
-<tr><td>Portal auto-close</td><td class="wrap">15 min</td><td class="wrap">1–120. Also needs 60 s with no client.</td></tr>
+<tr><td>Open the portal</td><td class="wrap">Always, while disarmed</td><td class="wrap">Or "Only after holding the button" (3 s). Not shown on the RecLink board, where it is fixed to Always, while disarmed.</td></tr>
+<tr><td>Portal auto-close</td><td class="wrap">15 min</td><td class="wrap">1–120. Also needs 60 s with no client. Not shown on the RecLink board, where the portal never auto-closes.</td></tr>
 <tr><td>Wi-Fi channel (adv.)</td><td class="wrap">0 (auto)</td><td class="wrap">1–13.</td></tr>
 </table></div>
 <p><b>Scan AUX now</b> prints the current value of AUX 1–14 in µs. Move a switch and scan again to see which channel changed. It reads the same data as Set AUX, so it needs the flight controller link.</p>
@@ -263,14 +263,13 @@
 <h2>System tab</h2>
 <div class="cols">
 <div style="width:62mm;flex:none">
-[[shot name="system" cap="System tab." legend="1|Advanced mode.;2|Blink the LED for 3 seconds to find the board.;3|Erase everything.;4|Choose the firmware file."]]
+[[shot name="system" cap="System tab." legend="1|Advanced mode.;2|Erase everything.;3|Choose the firmware file."]]
 </div>
 <div class="grow">
 <div class="tbl"><table>
 <tr><td>Advanced mode</td><td class="wrap">Shows timing options, diagnostics, the Clock tab and the log.</td></tr>
 <tr><td>DJI GPS push</td><td class="wrap">See chapter 11.</td></tr>
-<tr><td>LED brightness</td><td class="wrap">16–255. Only affects a colour LED; a plain LED cannot dim.</td></tr>
-<tr><td>Identify</td><td class="wrap">Blinks the LED for 3 s. Same as a short button press.</td></tr>
+<tr><td>LED brightness</td><td class="wrap">16–255. Only shown on a board with a colour LED (the S3-Zero); a plain LED cannot dim.</td></tr>
 <tr><td>Reboot bridge</td><td class="wrap">Restarts RecLink. Settings and pairings are kept. The portal drops for about 10 s.</td></tr>
 </table></div>
 
@@ -286,7 +285,7 @@
 </div>
 
 <div class="callout danger"><span class="tag">Factory reset</span>
-<p>Erases <b>all settings and all camera pairings</b>, then reboots. Use the button on the System tab (it asks twice), or hold the board's button for 10 seconds. It is refused while the drone is armed. A normal reboot never clears anything.</p></div>
+<p>Erases <b>all settings and all camera pairings</b>, then reboots. Use the button on the System tab (it asks twice), or hold the board's button for 10 seconds (on the RecLink board, short its reset pad to GND for 10 seconds, chapter 1). It is refused while the drone is armed. A normal reboot never clears anything.</p></div>
 </section>
 
 <!-- ================= 13 FLYING ================= -->
@@ -295,13 +294,13 @@
 <h1 class="ch">Flying with RecLink</h1>
 <p class="lead">Once set up, RecLink does its job without you touching it. This chapter is the routine: check before, know what you are seeing during, and what happens if something drops.</p>
 
-<div class="callout danger"><span class="tag">Remember</span><p>RecLink 0.3.4 is a pre-release and may contain bugs; use it at your own risk. Bench-test every function with props off, as below, and keep your first flights short and over open ground.</p></div>
+<div class="callout danger"><span class="tag">Remember</span><p>RecLink 0.4.0 is a pre-release and may contain bugs. Keep your first flights short and over open ground.</p></div>
 
 <h2>Bench check, props off</h2>
 <div class="tbl"><table>
 <tr><th style="width:9mm"></th><th>Step</th><th>You should see</th></tr>
 <tr><td>☐</td><td class="wrap">Power the quad. Wait a few seconds.</td><td class="wrap">LED: a short blink every 3 s once the camera is ready.</td></tr>
-<tr><td>☐</td><td class="wrap">Open the portal. Look at the Status tab.</td><td class="wrap">The banner says Ready, in green. Aircraft: Disarmed. Camera: connected. Battery and SD free are filled in.</td></tr>
+<tr><td>☐</td><td class="wrap">Open the portal. Look at the Status tab.</td><td class="wrap">The banner says Ready, in green. Drone: Disarmed. Camera: connected. Battery and SD free are filled in.</td></tr>
 <tr><td>☐</td><td class="wrap">Look at the goggles.</td><td class="wrap">The four lines show the camera's state, not <b>CAM LOST</b>.</td></tr>
 <tr><td>☐</td><td class="wrap">Binding tab: 3 s test recording.</td><td class="wrap">The camera records for 3 seconds. OSD shows REC.</td></tr>
 <tr><td>☐</td><td class="wrap">Flip the zone switch through every position.</td><td class="wrap">Status, under Camera settings, shows "Zone N: applied" and the OSD resolution and fps change.</td></tr>

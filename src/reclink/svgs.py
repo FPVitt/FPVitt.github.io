@@ -45,9 +45,9 @@ def zones():
     return s
 def led():
     X0,PX=250,73  # 6 s window
-    rows=[("Booting","solid"),("Config portal open","double"),("Camera recording","solid"),
-          ("No flight controller","fc"),("Camera lost","fast"),("Searching for camera","breathe"),
-          ("Camera ready, idle","idle"),("Watchdog recovery (once)","fault"),("Identify (3 s)","ident")]
+    rows=[("Booting","solid"),("Camera recording","solid"),
+          ("No flight controller","fc"),("No camera paired","nocam"),("Camera lost","fast"),("Searching for camera","breathe"),
+          ("Camera switched off (asleep)","asleep"),("Camera ready, idle","idle"),("Watchdog recovery (once)","fault")]
     s=f'<div class="diagram"><svg viewBox="0 0 700 {len(rows)*28+36}" role="img" aria-label="LED patterns">'
     for k in range(0,7):
         s+=f'<path d="M{X0+k*PX} 8 V{len(rows)*28+10}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="{X0+k*PX}" y="{len(rows)*28+26}" text-anchor="middle" class="m t8">{k} s</text>'
@@ -56,8 +56,10 @@ def led():
         y=14+i*28
         s+=f'<text x="10" y="{y+10}" class="t10">{name}</text><rect x="{X0}" y="{y}" width="{6*PX}" height="12" rx="2" fill="var(--well)" stroke="var(--line)" stroke-width=".8"/>'
         if kind=="solid": s+=on(0,6,y)
-        elif kind=="double":
-            for k in range(6): s+=on(k+0.0,k+0.12,y)+on(k+0.24,k+0.36,y)
+        elif kind=="nocam":
+            for k in (0,3): s+=on(k,k+0.09,y)+on(k+0.23,k+0.32,y)+on(k+0.46,k+0.55,y)
+        elif kind=="asleep":
+            for k in (0,3): s+=on(k,k+0.5,y)
         elif kind=="fc":
             for k in (0,2,4): s+=on(k,k+0.12,y)+on(k+0.3,k+0.42,y)
         elif kind=="fast":
@@ -76,9 +78,6 @@ def led():
         elif kind=="fault":
             t=0
             for n in range(5): s+=on(t,t+0.15,y); t+=0.3
-        elif kind=="ident":
-            t=0
-            while t<3: s+=on(t,t+0.2,y); t+=0.4
     s+='</svg><p class="cap">What a single-colour LED does over a six-second window.</p></div>'
     return s
 

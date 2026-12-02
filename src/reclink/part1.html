@@ -18,7 +18,7 @@
   <p class="kick">User guide</p>
   <h1>RecLink</h1>
   <h2>Set up and use the camera bridge for your Betaflight quad: wiring, pairing, recording control, OSD and the web configurator.</h2>
-  <div class="meta"><span>Firmware 0.3.4 (pre-release)</span><span>Betaflight 2025.12+</span><span>GoPro HERO 9–13 · DJI Osmo</span></div>
+  <div class="meta"><span>Firmware 0.4.0 (pre-release)</span><span>Betaflight 2025.12+</span><span>GoPro HERO 9–13 · DJI Osmo</span></div>
 </div>
 </div>
 
@@ -46,7 +46,7 @@
 </div>
 
 <div class="callout danger"><span class="tag">Read first: pre-release status</span>
-<p>This firmware (0.3.4) is a <b>pre-release and may contain bugs</b>. Use it at your own risk. Some camera protocol values are still being verified against live captures. Treat every flight as a test flight. Do all setup and testing on the bench <b>with propellers removed</b>, and check every behaviour in this guide before you fly with it.</p>
+<p>This firmware (0.4.0) is a <b>pre-release and may contain bugs</b>. Some camera protocol values are still being verified against live captures. Treat every flight as a test flight, and check every behaviour in this guide before you fly with it.</p>
 </div>
 
 <div class="callout"><span class="tag">Passenger, not pilot</span>
@@ -170,7 +170,7 @@
 </div>
 
 <h2>Know your two controls</h2>
-<p>The board has one <b>button</b> and one <b>status LED</b>. They are all you need when the portal is closed, and every gesture works only while the board is running. Nothing is read at power-up.</p>
+<p>The board has one <b>button</b> and one <b>status LED</b>. They are all you need when the portal is closed, and every gesture works only while the board is running. Nothing is read at power-up. On the <b>RecLink board</b> the button is a pad you short to ground, shown below.</p>
 <div class="diagram"><svg viewBox="0 0 700 150" role="img" aria-label="Button press durations">
   <g>
   <rect x="40" y="40" width="62" height="26" rx="4" fill="var(--zone-2)"/>
@@ -181,15 +181,27 @@
   </g>
   <rect x="598" y="40" width="62" height="26" fill="var(--dng)"/>
   <g class="t9"><text x="40" y="90">0 s</text><text x="102" y="90" text-anchor="middle">1 s</text><text x="226" y="90" text-anchor="middle">3 s</text><text x="598" y="90" text-anchor="middle">9 s</text><text x="660" y="90" text-anchor="end">10 s</text></g>
-  <text x="71" y="30" text-anchor="middle" class="b t10">Short press</text>
+  <text x="71" y="30" text-anchor="middle" class="b t10">Tap</text>
   <text x="164" y="30" text-anchor="middle" class="m t10">Nothing</text>
   <text x="412" y="30" text-anchor="middle" class="b t10">Long press</text>
   <text x="629" y="30" text-anchor="middle" class="b t10" style="fill:var(--dng)">Hold</text>
-  <text x="40" y="112" class="t10">Identify: the LED blinks for 3 s</text>
-  <text x="226" y="112" class="t10">Open or close the config portal</text>
-  <text x="560" y="112" class="t10" text-anchor="end" style="fill:var(--dng)">Factory reset at 10 s (refused while armed)</text>
+  <text x="40" y="112" class="t10">Connect the camera now</text>
+  <text x="226" y="112" class="t10">Open or close the portal (SuperMini, S3)</text>
+  <text x="660" y="132" class="t10" text-anchor="end" style="fill:var(--dng)">Strobes from 7 s: let go to cancel. Factory reset at 10 s (not while armed)</text>
 </svg>
 <p class="cap">Button gestures. Presses between 1 and 3 seconds do nothing.</p></div>
+<p><b>Tap</b> (while disarmed) wakes the camera if it is switched off, skips the wait before the next reconnect attempt and looks for it at once. The LED flashes white once to say it heard you. <b>Hold 3 s</b> only does something on the SuperMini and S3, and only when <b>Network → Open the portal</b> is set to "Only after holding the button". <b>Hold 10 s</b> erases all settings and camera pairings. From 7 seconds the LED strobes red: let go now and nothing happens.</p>
+
+<h2>The reset pad on the RecLink board</h2>
+<div class="cols">
+<div class="grow">
+<p>The RecLink board has no button. Its portal is always on while the drone is disarmed and never closes by itself, so you do not need one for that. For a <b>factory reset</b> there is a round test pad on the <b>back</b> of the board, directly above the GND pad (<b>1</b> in the picture).</p>
+<p>Touch that pad and the GND pad (<b>2</b>) together with a pair of tweezers or a short bit of wire and keep them touching for 10 seconds. The LED strobes red from 7 seconds and goes solid red at 10 seconds, then the board erases everything and restarts. A quick touch of a second or less is the same as a button tap. Never do this while the drone is armed: it is refused, but keep the pad clear of other pads and of the battery leads.</p>
+</div>
+<div style="width:62mm;flex:none">
+[[shot name="board_reset" cap="The back of the RecLink board." legend="1|The reset pad.;2|The GND pad. Short the two together."]]
+</div>
+</div>
 </section>
 
 <!-- ================= 3 WIRING ================= -->

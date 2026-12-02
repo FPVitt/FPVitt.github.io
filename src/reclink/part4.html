@@ -10,16 +10,18 @@
 <tr><td>LED: 2 short blinks every 2 s</td><td class="wrap">No flight controller link</td><td class="wrap">Flight controller</td></tr>
 <tr><td>LED: fast blink</td><td class="wrap">Camera link lost</td><td class="wrap">Camera</td></tr>
 <tr><td>LED: slow breathe</td><td class="wrap">Searching for the camera</td><td class="wrap">Camera</td></tr>
+<tr><td>LED: 1 long blink every 3 s</td><td class="wrap">The paired camera is switched off. Tap the button, or start a recording, to wake it</td><td class="wrap">Camera</td></tr>
+<tr><td>LED: 3 short blinks every 3 s</td><td class="wrap">No camera is paired</td><td class="wrap">Binding tab</td></tr>
 <tr><td>LED: 1 short blink every 3 s</td><td class="wrap">Everything is fine, idle</td><td class="wrap">—</td></tr>
 </table></div>
 
 <h2>Wi-Fi and the configurator</h2>
 <div class="tbl"><table>
 <tr><th>Problem</th><th>Try</th></tr>
-<tr><td class="wrap">I cannot see the RECLINK network</td><td class="wrap">The portal only runs while <b>disarmed</b> and with the flight controller link up. Check the drone is disarmed and the LED is not showing two short blinks every 2 seconds (no flight controller link). Hold the board's button for 3 seconds to open it by hand. It also closes after 15 minutes idle, so hold again if it went away.</td></tr>
+<tr><td class="wrap">I cannot see the RECLINK network</td><td class="wrap">The portal only runs while <b>disarmed</b> and with the flight controller link up. Check the drone is disarmed and the LED is not showing two short blinks every 2 seconds (no flight controller link). On the SuperMini and S3 set to "only after holding the button", hold the button for 3 seconds to open it by hand; it closes after 15 minutes idle, so hold again if it went away. The RecLink board has no such step: its portal is always on while disarmed.</td></tr>
 <tr><td class="wrap">I joined, but the page will not load</td><td class="wrap">Type <code>http://10.0.0.1</code> in the address bar. Stay connected even if the phone warns about no internet. Turn off mobile data if the phone keeps switching away. Up to three devices can connect at once.</td></tr>
-<tr><td class="wrap">The password is rejected</td><td class="wrap">The factory password is <code>reclinkfpv</code>. If you changed it and lost it, hold the button for 10 seconds to factory reset. That also erases camera pairings.</td></tr>
-<tr><td class="wrap">My changes disappeared</td><td class="wrap">Cam control and OSD save by themselves; on the other tabs press <b>Save settings</b>. Changes apply and persist only after saving. The bar says "unsaved changes" until you do.</td></tr>
+<tr><td class="wrap">The password is rejected</td><td class="wrap">The factory password is <code>reclinkfpv</code>. If you changed it and lost it, hold the button for 10 seconds to factory reset (on the RecLink board, short the reset pad to GND for 10 seconds). That also erases camera pairings.</td></tr>
+<tr><td class="wrap">My changes disappeared</td><td class="wrap">Cam control and OSD save by themselves; on the other tabs press <b>Save settings</b>. Changes apply and persist only after saving. The bar says "Unsaved changes" until you do.</td></tr>
 </table></div>
 
 <h2>Flight controller and OSD</h2>
@@ -50,10 +52,10 @@
 <h2>Recording and zones</h2>
 <div class="tbl"><table>
 <tr><th>Problem</th><th>Try</th></tr>
-<tr><td class="wrap">It does not record on arm</td><td class="wrap">Check <b>Start / stop recording</b> is set to a mode that includes arm, and the Aircraft tile on the Status tab says ARMED. Check the camera has a card and is connected (the banner says Ready).</td></tr>
+<tr><td class="wrap">It does not record on arm</td><td class="wrap">Check <b>Start / stop recording</b> is set to a mode that includes arm, and the Drone tile on the Status tab says ARMED. Check the camera has a card and is connected (the banner says Ready).</td></tr>
 <tr><td class="wrap">REC FAIL on the OSD</td><td class="wrap">The camera did not confirm recording. Check the SD card and that the camera is not busy. In advanced mode, raise <b>Wait for camera to confirm</b> or <b>Retries</b>. Open the Record trigger debug panel to see the last command.</td></tr>
 <tr><td class="wrap">The switch does nothing</td><td class="wrap">Use <b>Set AUX</b> again. Check the amber cursor on the bar moves when you flip it, and that the threshold sits between the off and on positions. For a push-button choose Trigger type: Button.</td></tr>
-<tr><td class="wrap">Zones do not change the camera</td><td class="wrap">Check Enable zone control, the right AUX channel, and that the camera is in a <b>video</b> preset and not recording. Wait for the hold time (400 ms). Read the Zone settings row under Camera settings on Status.</td></tr>
+<tr><td class="wrap">Zones do not change the camera</td><td class="wrap">Check Enable zone control, the right AUX channel, and that the camera is in a <b>video</b> preset and not recording. Wait for the hold time (0.4 s). Read the Zone settings row under Camera settings on Status.</td></tr>
 <tr><td class="wrap">"partly applied (not accepted: …)"</td><td class="wrap">The camera refused those settings. Some options are not valid together, for example a frame rate with the chosen resolution. Pick values the lists offer, and use Capture from camera to start from a known-good combination.</td></tr>
 <tr><td class="wrap">Footage has the wrong date</td><td class="wrap">Clock sync needs a GPS fix with enough satellites and a camera that is idle and connected. See the Clock tab and press Sync now.</td></tr>
 </table></div>
@@ -161,7 +163,7 @@
 </table></div>
 <div class="cols">
 <div style="width:66mm;flex:none">
-[[shot name="rid_warning" cap="The Proximity warning card." legend="1|Shows or hides the warnings. The receiver keeps running.;2|The distances for Notice, Warn and Alert. They change to feet when the OSD uses imperial units.;3|Bearing style: arrow, compass letters or degrees.;4|Blink the ! as the warning rises.;5|Also warn about drones that say they are on the ground.;6|A preview of each level with your settings, and of the failure text."]]
+[[shot name="rid_warning" cap="The Proximity warning card." legend="1|Shows or hides the warnings. The receiver keeps running.;2|The distances for Notice, Warn and Alert. They change to feet when the OSD uses imperial units.3|Blink the ! as the warning rises.;4|Also warn about drones that say they are on the ground.;5|A preview of each level with your settings, and of the failure text."]]
 </div>
 <div style="width:66mm;flex:none">
 <ul>
@@ -182,13 +184,6 @@
 <p>The arrow shows where the other drones is <b>relative to your nose</b>, in the same way as Betaflight's home arrow: up means straight ahead. For that RecLink needs to know which way your drone is facing.</p>
 [[svg:rid_heading]]
 <p>This works with a GPS only, with or without a compass. Once you have flown at 5 m/s or faster for 5 seconds with 5 or more satellites, RecLink knows its heading well enough to draw the arrow. Until then, it shows compass letters (N, NE, E and so on) instead. A compass does not shorten the wait, because RecLink cannot tell whether the flight controller is actually using it. The <b>Heading</b> row in Health shows whether the heading comes from the <b>FC compass</b> or is <b>GPS-aligned</b>, or is <b>none</b> yet.</p>
-<div class="tbl"><table>
-<tr><th>Bearing style</th><th>Shows</th></tr>
-<tr><td>Auto (arrow, else compass)</td><td class="wrap">The arrow when the heading is known, compass letters until then</td></tr>
-<tr><td>Arrow only</td><td class="wrap">Only the arrow. Blank until the heading is known</td></tr>
-<tr><td>Compass (N, NE, E…)</td><td class="wrap">Letters: N, NE, E, SE, S, SW, W, NW</td></tr>
-<tr><td>Degrees (045)</td><td class="wrap">A three-digit bearing such as 045</td></tr>
-</table></div>
 
 <h2>When the receiver fails</h2>
 <p>If Remote ID is active and a way of listening that you switched on is not working, the warning line shows <b>RID RX FAIL</b> instead of staying quiet. It blinks for 5 seconds, then stays steady. This is so that a dead receiver is never mistaken for an empty sky.</p>
@@ -218,16 +213,16 @@
 [[shot name="rid_health" cap="The Health card." legend="1|Remote ID state, heading, Bluetooth and Wi-Fi counters, and any fault."]]
 </div>
 <div style="width:66mm;flex:none">
-[[shot name="rid_test" cap="The Test reception card, after a test." legend="1|Starts a 30 second test. It needs the receiver on and the drone disarmed.;2|The result of the last test: frames counted and drones heard.;3|Each drone heard: ID, source, how long ago, and range and direction when there is a GPS fix."]]
+[[shot name="rid_test" cap="The Test reception card, after a test." legend="1|Starts a 10 second test. It needs the receiver on and the drone disarmed.;2|The result of the last test: frames counted and drones heard.;3|Each drone heard: ID, source, how long ago, and range and direction when there is a GPS fix."]]
 </div>
 </div>
 
 <h2>Test the reception</h2>
-<p><b>Test reception (30 s)</b> listens for 30 seconds and lists every drone it hears. It works indoors with no GPS. Without a GPS fix it shows the ID and source only, with no range or direction.</p>
+<p><b>Test reception (10 s)</b> listens for 10 seconds and lists every drone it hears. It works indoors with no GPS. Without a GPS fix it shows the ID and source only, with no range or direction.</p>
 <ul>
 <li>It only runs while disarmed, and only with the receiver on and saved. Arming stops it at once.</li>
 <li>With Bluetooth only, the configurator stays connected.</li>
-<li>If the mode includes Wi-Fi, RecLink asks first: the board's Wi-Fi drops for about 30 seconds and your phone disconnects. Reconnect after about 40 seconds and open the page again.</li>
+<li>If the mode includes Wi-Fi, RecLink asks first: the board's Wi-Fi drops for about 10 seconds and your phone disconnects. Reconnect after about 20 seconds and open the page again.</li>
 <li>Use a drone with Remote ID turned on, or a Remote ID phone app, close by.</li>
 </ul>
 
@@ -235,11 +230,11 @@
 <div class="tbl"><table>
 <tr><th>Card</th><th>Setting (default)</th></tr>
 <tr><td>Receiver</td><td class="wrap">Remote ID receiver (<b>off</b>) · Listen on: Bluetooth, Wi-Fi or Bluetooth + Wi-Fi (<b>Bluetooth</b>) · Bluetooth scan effort: Low, Normal or High (<b>Normal</b>) · Minimum GPS satellites (<b>6</b>, 5 to 12) · Position expires after (<b>5 s</b>, 2 to 30)</td></tr>
-<tr><td>Proximity warning</td><td class="wrap">Show warnings on the OSD (<b>on</b>) · Notice, Warn and Alert distances (<b>1000, 300, 100 m</b>, each 20 to 5000) · Bearing style (<b>Auto</b>) · Blink the ! (<b>on</b>) · Warn about drones on the ground (<b>off</b>)</td></tr>
+<tr><td>Proximity warning</td><td class="wrap">Show warnings on the OSD (<b>on</b>) · Notice, Warn and Alert distances (<b>1000, 300, 100 m</b>, each 20 to 5000) · Blink the ! (<b>on</b>) · Warn about drones on the ground (<b>off</b>)</td></tr>
 <tr><td>My drones</td><td class="wrap">Up to four drone IDs to ignore</td></tr>
 <tr><td>Nearby now</td><td class="wrap">A live list of drones heard, with an <b>Ignore</b> button on each row</td></tr>
 <tr><td>Health</td><td class="wrap">State, heading, Bluetooth and Wi-Fi counters, faults</td></tr>
-<tr><td>Test reception</td><td class="wrap">A 30 second listening test</td></tr>
+<tr><td>Test reception</td><td class="wrap">A 10 second listening test</td></tr>
 </table></div>
 <p>Changes are saved like every other setting. Turning the receiver on needs a reboot. The warning options apply after saving.</p>
 <p>Like the OSD and Cam control settings, these belong to the camera chosen in the <b>Camera</b> list at the top of the tab (chapter 5). If one of your cameras has Remote ID on, RecLink reserves its memory at boot, so a camera switched to later can start it without a reboot.</p>
@@ -319,15 +314,15 @@
 <section>
 <h2>Status LED</h2>
 [[svg:led]]
-<p class="sm mut">Timings are nominal. On the production board the LED is a single-colour LED, so patterns differ by rhythm only. Boards with an addressable LED use colour too (blue for the portal, green for recording). The LED shows the highest-priority pattern that applies: portal, then a recent watchdog recovery, then recording, then flight controller down, then the camera link state. Identify overrides everything while it runs.</p>
+<p class="sm mut">Timings are nominal. On the production board the LED is a single-colour LED, so patterns differ by rhythm only. Boards with an addressable LED use colour too (white booting, purple no flight controller, blue no camera paired, amber searching, yellow camera asleep, cyan ready, green recording, red lost). The LED shows the highest-priority pattern that applies: a recent watchdog recovery, then recording, then flight controller down, then the camera link state. A button tap flashes it white for a moment, and holding the button for 7 seconds or more strobes it red (the factory reset is coming).</p>
 
 <h2>Factory defaults</h2>
 <div class="tbl"><table>
 <tr><th>Setting</th><th>Default</th></tr>
 <tr><td>Start / stop recording</td><td class="wrap">When the drone is armed</td></tr>
-<tr><td>Record switch</td><td class="wrap">Switch type, no channel assigned, on above 1700 µs</td></tr>
-<tr><td>Start delay · stop delay · verify · retries</td><td class="wrap">300 ms · 1500 ms · 800 ms · 3</td></tr>
-<tr><td>Zone control</td><td class="wrap">Off. Three zones at 1300 / 1700 / 2100 µs. Hold time 400 ms. No changes while recording.</td></tr>
+<tr><td>Record switch</td><td class="wrap">Switch type, no channel assigned, on above about 1700 µs</td></tr>
+<tr><td>Start delay · stop delay · verify · retries</td><td class="wrap">0.3 s · 1.5 s · 0.8 s · 3</td></tr>
+<tr><td>Zone control</td><td class="wrap">Off. Three zones at 1300 / 1700 / 2100 µs. Hold time 0.4 s. No changes while recording.</td></tr>
 <tr><td>Highlight channel</td><td class="wrap">None</td></tr>
 <tr><td>OSD</td><td class="wrap">Digital · 4 Hz · metric · lines <code>%st %et</code>, <code>%bi%bt %wr</code>, <code>%rs%fp %ln</code>, <code>SD %sd</code></td></tr>
 <tr><td>OSD warnings</td><td class="wrap">Battery 15 % · SD 3 min · blink on · show lost on</td></tr>
@@ -351,11 +346,11 @@
 <tr><td>Max OSD line length</td><td class="wrap">16 characters, 4 lines</td></tr>
 </table></div></div>
 <div class="grow"><div class="tbl"><table>
-<tr><td>Short press</td><td class="wrap">Identify (LED 3 s)</td></tr>
-<tr><td>Hold 3 s</td><td class="wrap">Open or close the portal</td></tr>
+<tr><td>Tap</td><td class="wrap">Connect the camera now (not while armed)</td></tr>
+<tr><td>Hold 3 s</td><td class="wrap">Open or close the portal (SuperMini, S3 in button mode only)</td></tr>
 <tr><td>Hold 10 s</td><td class="wrap">Factory reset (not while armed)</td></tr>
 <tr><td>Serial</td><td class="wrap">UART, 8N1, 115200, 3.3 V</td></tr>
-<tr><td>Pins</td><td class="wrap">RX GPIO20 · TX GPIO21 · button GPIO9 · LED GPIO10</td></tr>
+<tr><td>Pins</td><td class="wrap">RX GPIO20 · TX GPIO21 · reset pad (button) GPIO9 · LED GPIO10</td></tr>
 <tr><td>Betaflight</td><td class="wrap">2025.12.0 or newer (API 1.47+)</td></tr>
 </table></div></div>
 </div>
@@ -398,5 +393,5 @@
 <tr><td>Portal</td><td class="wrap">RecLink's Wi-Fi network and configuration web page.</td></tr>
 <tr><td>Zone</td><td class="wrap">A slice of a radio switch's travel that selects a set of camera settings.</td></tr>
 </table></div>
-<p class="sm mut" style="margin-top:6mm">RecLink User Guide, firmware 0.3.4 (pre-release). Screenshots show the real configurator with example values. Menu names in Betaflight Configurator and on cameras can differ slightly between versions.</p>
+<p class="sm mut" style="margin-top:6mm">RecLink User Guide, firmware 0.4.0 (pre-release). Screenshots show the real configurator with example values. Menu names in Betaflight Configurator and on cameras can differ slightly between versions.</p>
 </section>

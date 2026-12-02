@@ -11,10 +11,11 @@ JS="""(a)=>{const r=(e)=>{const b=e.getBoundingClientRect();return [b.left+scrol
  return {c:a.c?r(document.querySelector(a.c)):[scrollX,scrollY,innerWidth,innerHeight],
          m:a.m.map(s=>{const e=document.querySelector(s);return e?r(e):null})}}"""
 with sync_playwright() as p:
-    br=p.chromium.launch(channel="chrome")
+    br=p.chromium.launch(channel="chrome",args=["--lang=en-US"],env={**os.environ,"LC_ALL":"en_US.UTF-8","LANG":"en_US.UTF-8","LANGUAGE":"en_US"})
     def page(sc="ready", adv=False, tab=None, rec=1, nosticky=True, w=400, h=860, wait=900, sel=True):
         mock(f"/mock/set?name={sc}"); mock(f"/mock/adv?on={1 if adv else 0}"); mock(f"/mock/rec?mode={rec}")
         ctx=br.new_context(viewport={"width":w,"height":h},device_scale_factor=2,is_mobile=True,has_touch=True,locale="en-US")
+        ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('input[data-k]').forEach(e=>{e.type='text'}))")   # show 0.3, not the machine's 0,3
         if sel: ctx.add_init_script("try{localStorage.setItem('camsel','d45e1a7c029b')}catch(e){}")   # the camera pages stay grayed out until a camera is chosen
         pg=ctx.new_page(); pg.goto(B+"/"); pg.wait_for_timeout(wait)
         if tab: pg.click(f'nav#tabs button[data-t="{tab}"]'); pg.wait_for_timeout(700)
@@ -52,7 +53,7 @@ with sync_playwright() as p:
     pg=page("repair"); cap(pg,"status_repair",HT,[(1,"#hero-t"),(2,"#flags")]); done(pg)
     # Cam control
     pg=page(tab="cam-control",rec=2)
-    cap(pg,"cc_record","#cam-control .card",[(1,"[name='record.mode']"),(2,"[name='record.switch.mode']"),(3,"[name='record.switch.channel']"),(4,"[data-aux-for='record.switch.channel']"),(5,"#rb-record"),(6,"[name='record.switch.threshold_us']")])
+    cap(pg,"cc_record","#cam-control .card",[(1,"[name='record.mode']"),(2,"[name='record.switch.mode']"),(3,"[name='record.switch.channel']"),(4,"[data-aux-for='record.switch.channel']"),(5,"#rb-record")])
     cap(pg,"cc_preset","#preset-card",[(1,"[name='preset.enabled']"),(2,"[name='preset.channel']"),(3,"#rb-preset"),(5,"#zone-add"),(6,"#gp-zt"),(7,"#gp-model"),(8,"#gp-rows"),(9,"#gp-capture"),("a_zoneend","#zone-add"),("a_gp","#gp-builder"),("a_prot","#gp-rows h4:nth-of-type(2)")])
     done(pg)
     # firmware 0.3.3: GoPro zones in "simple" style (the zone is one of the camera's own presets)
@@ -82,7 +83,7 @@ with sync_playwright() as p:
     # Network / System / Clock
     pg=page(tab="network"); cap(pg,"network","#network",[(1,"[name='wifi.ssid']"),(2,"[name='wifi.password']"),(3,"[name='wifi.portal_trigger']"),(4,"#mspscan")]); done(pg)
     pg=page(adv=True,tab="network"); cap(pg,"network_adv","#network",[(1,"[name='msp.baud']"),(2,"[name='msp.swap_pins']"),(3,"[name='radio.ble_power']"),("a_radio","[name='radio.wifi_power']"),("a_mspend","[name='msp.swap_pins']")]); done(pg)
-    pg=page(tab="system"); cap(pg,"system","#system",[(1,"#advmode"),(2,"#identify"),(3,"#factory"),(4,"#otafile")]); done(pg)
+    pg=page(tab="system"); cap(pg,"system","#system",[(1,"#advmode"),(2,"#factory"),(3,"#otafile")]); done(pg)
     pg=page(adv=True,tab="clock"); cap(pg,"clock","#clock",[(1,"[name='clock.enabled']"),(2,"[name='clock.min_sats']"),(3,"#syncnow")]); done(pg)
     pg=page("nag",nosticky=False); pg.wait_for_timeout(900); cap(pg,"pw_modal","#setup .modal-card"); done(pg)
     # per-camera settings, camera names, no-camera message (firmware 0.3.1)
@@ -95,7 +96,7 @@ with sync_playwright() as p:
     mock("/mock/rid?on=1&test=done")
     pg=page(tab="rid")
     cap(pg,"rid_receiver","#rid-c-recv",[(1,"[name='rid.enabled']"),(2,"[name='rid.mode']"),(3,"[name='rid.ble_duty']"),(4,"[name='rid.min_sats']"),(5,"[name='rid.stale_s']")])
-    cap(pg,"rid_warning","#rid-c-warn",[(1,"[name='rid.warn.enabled']"),(2,"[name='rid.warn.notice_m']"),(3,"[name='rid.warn.bearing']"),(4,"[name='rid.warn.blink']"),(5,"[name='rid.warn.ground']"),(6,"#rid-prev")])
+    cap(pg,"rid_warning","#rid-c-warn",[(1,"[name='rid.warn.enabled']"),(2,"[name='rid.warn.notice_m']"),(3,"[name='rid.warn.blink']"),(4,"[name='rid.warn.ground']"),(5,"#rid-prev")])
     cap(pg,"rid_mine","#rid-c-mine",[(1,"[name='rid.ignore.0']")])
     pg.wait_for_timeout(1800)
     cap(pg,"rid_near","#rid .card:has(#rid-list)",[(1,"#rid-list"),(2,".ridrow button")])

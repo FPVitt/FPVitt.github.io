@@ -133,7 +133,7 @@ C = {
                ("A supported camera", "GoPro HERO 9 or newer, or a DJI Osmo."),
                ("A free UART", "One spare serial port on the flight controller.")],
         more_h="Keep exploring",
-        end_h="Ready to try it?", end_s="Flash the pre-release, or read the guide first. Props off for the bench work.",
+        end_h="Ready to try it?", end_s="Flash the pre-release, or read the guide first.",
     ),
     "it": dict(
         cta_fw="Installa il firmware", cta_qs="Guida rapida",
@@ -213,7 +213,7 @@ C = {
                ("Una camera supportata", "GoPro HERO 9 o successiva, oppure una DJI Osmo."),
                ("Una UART libera", "Una porta seriale libera sul flight controller.")],
         more_h="Continua a esplorare",
-        end_h="Pronto a provarlo?", end_s="Carica la pre-release, oppure leggi prima la guida. Eliche rimosse per le prove a banco.",
+        end_h="Pronto a provarlo?", end_s="Carica la pre-release, oppure leggi prima la guida.",
     ),
 }
 

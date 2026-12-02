@@ -22,7 +22,7 @@ DOCS = os.path.join(ROOT, "RecLink")                     # the RecLink section: 
 ASSETS = os.path.join(DOCS, "assets")
 IMG = os.path.join(ASSETS, "img")
 REPO_URL = "https://github.com/FPVitt/RecLink"
-FW = "0.3.4"
+FW = "0.4.0"
 SITE = "https://fpvitt.github.io/RecLink/"
 HOME = "https://fpvitt.github.io/"
 GC_CODE = "fpvitt"   # GoatCounter site code (https://<code>.goatcounter.com). Empty = no analytics at all.
@@ -40,7 +40,7 @@ S = {
         toc="On this page",
         theme="Switch light / dark theme", menu="Contents", top="Back to top", skip="Skip to content",
         github="Source on GitHub", lic="Free software · GPL-3.0", fwline=f"Firmware {FW} (pre-release) · Betaflight 2025.12+",
-        pre_tag="Pre-release", pre=f"Firmware {FW} is a <b>pre-release and may contain bugs</b>. Use it at your own risk. Do every step with the <b>propellers removed</b>.",
+        pre_tag="Pre-release", pre=f"Firmware {FW} is a <b>pre-release and may contain bugs</b>.",
         home_sub="RecLink links your Betaflight flight controller to your GoPro or DJI Osmo. It runs on its own tiny custom board or on a common ESP32 dev board you may already have. It starts and stops recording from your radio, shows the camera status in your OSD and syncs the camera clock from GPS, without ever affecting how your quad flies.",
         qs_t="Quick start", qs_d="From the box to your first recording in about 15 minutes. Seven short steps, in plain wording.",
         gd_t="User guide", gd_d="Every feature, setting and indicator, explained with diagrams and screenshots of the web configurator. 15 chapters and a reference.",
@@ -55,7 +55,7 @@ S = {
         toc="In questa pagina",
         theme="Passa al tema chiaro / scuro", menu="Indice", top="Torna su", skip="Vai al contenuto",
         github="Codice su GitHub", lic="Software libero · GPL-3.0", fwline=f"Firmware {FW} (pre-release) · Betaflight 2025.12+",
-        pre_tag="Pre-release", pre=f"Il firmware {FW} è una <b>pre-release e può contenere bug</b>. Usalo a tuo rischio. Esegui ogni passaggio con le <b>eliche rimosse</b>.",
+        pre_tag="Pre-release", pre=f"Il firmware {FW} è una <b>pre-release e può contenere bug</b>.",
         home_sub="RecLink collega il flight controller Betaflight alla tua GoPro o DJI Osmo. Funziona sulla sua piccola scheda personalizzata oppure su una comune scheda di sviluppo ESP32 che magari hai già. Avvia e ferma la registrazione dalla radio, mostra lo stato della camera nell'OSD e sincronizza l'orologio dal GPS, senza mai influire sul volo del quad.",
         qs_t="Guida rapida", qs_d="Dalla scatola alla prima registrazione in circa 15 minuti. Sette passaggi brevi, in parole semplici.",
         gd_t="Guida utente", gd_d="Ogni funzione, impostazione e indicatore, spiegati con diagrammi e schermate del configuratore web. 15 capitoli e un riferimento.",

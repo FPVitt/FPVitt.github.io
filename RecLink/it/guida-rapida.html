@@ -36,7 +36,7 @@
 <main id="main" class="content">
 <div class="hero"><p class="eyebrow">Guida rapida</p><h1>RecLink</h1><p class="sub">RecLink collega il tuo flight controller alla tua action cam. La camera registra quando armi e il suo stato compare sull&#x27;OSD. Questa pagina ti porta dalla scatola alla tua prima registrazione.</p><div class="meta"><span>Betaflight 2025.12+</span><span>GoPro HERO 9–13</span><span>DJI Osmo</span><span>ESP32-C3 / S3</span></div></div><div class="intro"><section class="qshead">
 <div class="callout danger"><span class="tag">Firmware pre-release</span>
-<p>Il firmware 0.3.4 è una <b>pre-release e può contenere bug</b>. Usalo a tuo rischio. Esegui ogni passo qui sotto con le <b>eliche rimosse</b> e verifica che tutto funzioni prima di volare.</p></div>
+<p>Il firmware 0.4.0 è una <b>pre-release e può contenere bug</b>. Controlla che tutto funzioni prima di volare.</p></div>
 <div class="cols">
 <div class="grow">
 <h3>Ti serve</h3>
@@ -150,7 +150,7 @@
 <h1 class="ch">Apri il configuratore<a aria-label="link" class="anchor" href="#step3">#</a></h1>
 <div class="cols keep">
 <div style="width:56mm;flex:none">
-<figure class="shot" style=""><div class="imgwrap"><a class="zoom" data-caption="Il configuratore sul tuo telefono." href="../assets/img/first_screen-c9e8a53e.webp"><img alt="Il configuratore sul tuo telefono." decoding="async" height="1720" loading="lazy" src="../assets/img/first_screen-c9e8a53e.webp" width="800"/></a></div><figcaption>Il configuratore sul tuo telefono.</figcaption></figure>
+<figure class="shot" style=""><div class="imgwrap"><a class="zoom" data-caption="Il configuratore sul tuo telefono." href="../assets/img/first_screen-6981ab52.webp"><img alt="Il configuratore sul tuo telefono." decoding="async" height="1720" loading="lazy" src="../assets/img/first_screen-6981ab52.webp" width="800"/></a></div><figcaption>Il configuratore sul tuo telefono.</figcaption></figure>
 </div>
 <div class="grow">
 <ol class="steps">
@@ -158,7 +158,7 @@
 <li><div>Dal telefono, collegati alla rete Wi-Fi <code>RECLINK-XXXX</code>. Password: <code>reclinkfpv</code>.</div></li>
 <li><div>Apri <code>http://10.0.0.1</code> nel browser. Se il telefono dice che non c'è internet, resta collegato.</div></li>
 </ol>
-<div class="callout tip"><span class="tag">Nessuna rete Wi-Fi?</span><p>Il Wi-Fi funziona solo mentre il drone è <b>disarmato</b>. Controlla questo, oppure tieni premuto il pulsante della scheda per 3 secondi per aprirlo.</p></div>
+<div class="callout tip"><span class="tag">Nessuna rete Wi-Fi?</span><p>Il Wi-Fi funziona solo mentre il drone è <b>disarmato</b>. Controlla. (Sulle SuperMini e S3 impostate su "only after holding the button", tieni premuto il pulsante per 3 secondi.)</p></div>
 <div class="callout"><span class="tag">Ricorda di salvare</span><p>Le schede Cam control e OSD si salvano da sole. Sulle altre schede, dopo ogni modifica premi <b>Save settings</b> in fondo alla pagina.</p></div>
 </div>
 </div>
@@ -190,7 +190,7 @@
 <div class="callout"><p><b>Registra quando fai arm.</b> Non c'è niente da cambiare. È l'impostazione predefinita: la camera parte quando fai arm e si ferma quando fai disarm.</p></div>
 <div class="cols">
 <div style="width:62mm;flex:none">
-<figure class="shot" style=""><div class="imgwrap"><a class="zoom" data-caption="Cam control → Recording, modalità interruttore." href="../assets/img/cc_record-82ca6a91.webp"><img alt="Cam control → Recording, modalità interruttore." decoding="async" height="1058" loading="lazy" src="../assets/img/cc_record-82ca6a91.webp" width="736"/></a></div><figcaption>Cam control → Recording, modalità interruttore.</figcaption><ol class="legend"><li><i class="lgd"></i><span>La modalità di registrazione.</span></li><li><i class="lgd"></i><span>Switch o Button.</span></li><li><i class="lgd"></i><span>Il canale AUX.</span></li><li><i class="lgd"></i><span>Rileva il canale.</span></li><li><i class="lgd"></i><span>Posizione attuale del comando.</span></li><li><i class="lgd"></i><span>Acceso sopra questo valore.</span></li></ol></figure>
+<figure class="shot" style=""><div class="imgwrap"><a class="zoom" data-caption="Cam control → Recording, modalità interruttore." href="../assets/img/cc_record-9adfb839.webp"><img alt="Cam control → Recording, modalità interruttore." decoding="async" height="1238" loading="lazy" src="../assets/img/cc_record-9adfb839.webp" width="736"/></a></div><figcaption>Cam control → Recording, modalità interruttore.</figcaption><ol class="legend"><li><i class="lgd"></i><span>La modalità di registrazione.</span></li><li><i class="lgd"></i><span>Switch o Button.</span></li><li><i class="lgd"></i><span>Il canale AUX.</span></li><li><i class="lgd"></i><span>Rileva il canale.</span></li><li><i class="lgd"></i><span>Posizione attuale del comando.</span></li></ol></figure>
 </div>
 <div class="grow">
 <p><b>Registra da un interruttore della radio.</b> Scegli tu quando filmare con un interruttore del trasmettitore.</p>
@@ -198,10 +198,10 @@
 <li><div>Apri <b>Cam control</b>. Sotto <b>Start / stop recording</b> scegli <b>From a radio switch</b>.</div></li>
 <li><div>Premi <b>Set AUX</b>, poi aziona l'interruttore entro 15 secondi. RecLink sceglie il canale che si è mosso e compila il campo <b>AUX channel</b>. Il flight controller deve essere collegato.</div></li>
 <li><div>Lascia <b>Trigger type</b> su <b>Switch</b>: interruttore acceso significa registra, spento significa ferma. Per un pulsante a molla scegli <b>Button</b>: ogni pressione avvia o ferma.</div></li>
-<li><div>Aziona l'interruttore e guarda la barra. La linea ambra deve superare il valore <b>On above</b> (predefinito <b>1700 µs</b>) con l'interruttore acceso e restare sotto con l'interruttore spento.</div></li>
+<li><div>Sposta l'interruttore e guarda la barra. La linea ambra deve superare la maniglia (predefinita circa <b>1700 µs</b>) quando l'interruttore è acceso, e restare sotto quando è spento.</div></li>
 <li><div>Sposta l'interruttore (la scheda Cam control si salva da sola): la camera parte e la scheda Status mostra <b>REC</b>.</div></li>
 </ol>
-<p class="sm mut">Quale posizione dell'interruttore conta come acceso dipende dalla soglia. Un interruttore a 3 posizioni di solito funziona con la posizione alta come acceso.</p>
+<p class="sm mut">Quale posizione conta come acceso dipende da dove metti la maniglia. Un interruttore a 3 posizioni di solito funziona con la posizione alta come acceso.</p>
 </div>
 </div>
 <h3>Combina arm e interruttore</h3>
@@ -246,6 +246,8 @@
 <div class="tbl"><table>
 <tr><th>LED</th><th>Significato</th></tr>
 <tr><td>1 breve lampeggio ogni 3 secondi</td><td class="wrap">Tutto ok, camera collegata</td></tr>
+<tr><td>1 lampeggio lungo ogni 3 secondi</td><td class="wrap">La camera è spenta. Tocca il pulsante per svegliarla</td></tr>
+<tr><td>3 lampeggi brevi ogni 3 secondi</td><td class="wrap">Ancora nessuna camera abbinata</td></tr>
 <tr><td>Fisso</td><td class="wrap">La camera sta registrando</td></tr>
 <tr><td>Dissolvenza lenta in entrata e uscita</td><td class="wrap">Sta cercando la camera</td></tr>
 <tr><td>Lampeggio veloce</td><td class="wrap">Collegamento con la camera perso</td></tr>
@@ -253,14 +255,14 @@
 </table></div>
 <h2 id="ref-2">Il pulsante<a aria-label="link" class="anchor" href="#ref-2">#</a></h2>
 <div class="tbl"><table>
-<tr><td>Pressione breve</td><td class="wrap">Il LED lampeggia per 3 secondi, così puoi trovare la scheda</td></tr>
-<tr><td>Tieni premuto 3 secondi</td><td class="wrap">Accende o spegne il Wi-Fi</td></tr>
-<tr><td>Tieni premuto 10 secondi</td><td class="wrap">Ripristino di fabbrica. Cancella impostazioni e abbinamenti delle camere. Non da armato</td></tr>
+<tr><td>Tocco</td><td class="wrap">Collega subito la camera. Sveglia una camera spenta</td></tr>
+<tr><td>Tieni premuto 3 secondi</td><td class="wrap">Solo SuperMini e S3, in modalità "only after holding the button": accende o spegne il Wi-Fi</td></tr>
+<tr><td>Tieni premuto 10 secondi</td><td class="wrap">Ripristino di fabbrica. Cancella impostazioni e abbinamenti delle camere. Non da armato. Dai 7 secondi il LED lampeggia rapido di rosso: lascia andare per annullare. Sulla scheda RecLink, metti in corto il pad di reset (sul retro della scheda, sopra GND) con GND</td></tr>
 </table></div>
 <h2 id="ref-3">Se qualcosa non va<a aria-label="link" class="anchor" href="#ref-3">#</a></h2>
 <div class="tbl"><table>
 <tr><th>Problema</th><th>Prova così</th></tr>
-<tr><td class="wrap">Nessun Wi-Fi RecLink</td><td class="wrap">Disarma il quad. Tieni premuto il pulsante per 3 secondi.</td></tr>
+<tr><td class="wrap">Nessun Wi-Fi RecLink</td><td class="wrap">Disarma il quad e aspetta il collegamento con la flight controller (niente due lampeggi brevi ogni 2 secondi).</td></tr>
 <tr><td class="wrap">La pagina non si apre</td><td class="wrap">Scrivi <code>http://10.0.0.1</code>. Resta sul Wi-Fi anche senza internet.</td></tr>
 <tr><td class="wrap">Niente sull'OSD</td><td class="wrap">Controlla che Betaflight sia 2025.12 o successivo, che MSP sia attivo su quella UART e che Custom message 1–4 siano posizionati. Controlla i fili: TX a RX, RX a TX.</td></tr>
 <tr><td class="wrap">CAM LOST</td><td class="wrap">Accendi la camera e aspetta. Se non è mai stata abbinata, fai il <a class="xref" href="#step4">passo 4</a>.</td></tr>
@@ -271,7 +273,7 @@
 </section>
 </main>
 </div>
-<footer class="site-foot"><div><span>Firmware 0.3.4 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Codice su GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener">Software libero · GPL-3.0</a><a href="#top" class="to-top">Torna su</a></div></footer>
+<footer class="site-foot"><div><span>Firmware 0.4.0 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Codice su GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener">Software libero · GPL-3.0</a><a href="#top" class="to-top">Torna su</a></div></footer>
 <script src="../assets/stats.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
