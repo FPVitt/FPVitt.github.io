@@ -138,11 +138,12 @@
 <li><div>On the <b>Binding</b> tab press <b>Pair DJI</b>. The same guided popup opens as for a GoPro.</div></li>
 <li><div>Switch the Osmo on, wake its screen and keep it within about a metre of the board. Close the DJI app on any phone: the camera accepts only one connection.</div></li>
 <li><div>Press <b>Scan now</b> and tap your camera in the list.</div></li>
-<li><div><b>Confirm the pairing request on the camera's screen.</b> A first pairing waits up to 45 seconds for you to do this. A green check confirms the pairing.</div></li>
+<li><div><b>Check the code, then confirm on the camera.</b> The popup shows the same 4-digit code as the camera's screen. A first pairing waits up to 45 seconds for you to confirm. A green check confirms the pairing.</div></li>
 <li><div>After this, reconnecting is automatic and needs no confirmation. As with a GoPro, RecLink then asks you to name the camera.</div></li>
 </ol>
 </div>
 </div>
+[[shot name="pair_code_dji" w="62mm" cap="While RecLink waits, the popup shows the code to match."]]
 <p>DJI support has been bench-tested with one Osmo Action 6 and no other DJI camera: the camera connects, mode, resolution, frame rate, battery and SD space show up, and the 3 s test recording works. RecLink reads the model from the camera itself. It has not been flight tested.</p>
 <div class="callout warn"><span class="tag">Osmo Nano: experimental</span><p>The Osmo Nano speaks a different protocol from the other DJI cameras, and RecLink has a separate driver for it. It has <b>never been tried on a Nano</b>, so expect problems. To pair one, put the camera in its Vision Dock, press <b>Pair DJI</b> and approve the request there. The driver is meant to start and stop recording, read the camera's status and switch mode from a zone; clock sync and the GPS push are not available on it, and recording is not expected to work in timelapse. If something goes wrong, copy the log from <b>System → Log</b>: for now the firmware writes extra detail about the Nano link there, including the camera's Bluetooth address.</p></div>
 <div class="callout"><span class="tag">An Osmo that is switched off</span><p>When the Osmo reports that it is switched off or asleep while its Bluetooth link is still up, RecLink drops the link at once and waits before it looks for that camera again: 5, then 10, 20 and 40 seconds. It does not chase a camera that is off, so another paired camera can connect. Switch the Osmo on and RecLink finds it again after the current wait. This wait has not been verified on hardware yet.</p></div>

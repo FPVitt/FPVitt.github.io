@@ -59,7 +59,9 @@ def status(sc):
     camera = {"brand":"dji" if dji else "gopro","link":"READY" if ready else ("LOST" if sc=="lost" else "IDLE"),
       "name":CAM["name"] if ready else "", "addr":CAM["addr"], "rssi":-52 if ready else 0,
       "bonded": sc not in ("nocam","pairing"), "last_rx_ms":120, "count":len(cams), "cameras":cams}
-    if sc == "pairing":
+    if sc == "pairing" and STATE.get("picked"):     # 0.4.2: the camera shows a code, so does the popup
+        camera.update(brand="dji", link="SYNCING", pair_code="4827")
+    elif sc == "pairing":
         camera["found"] = ([{"name":"OsmoAction6-3E4F","addr":"F0:8C:3E:41:A7:60","rssi":-46}] if STATE.get("pairbrand")=="dji" else
                            [{"name":"GoPro 4912","addr":"D4:5E:1A:7C:02:9B","rssi":-48},
                             {"name":"GoPro 8130","addr":"D4:5E:1A:21:90:C4","rssi":-71}])
@@ -85,7 +87,7 @@ def status(sc):
            "test":{"state":STATE.get("rtest","idle"),"wifi":False,"aborted":False,"secs_left":18 if STATE.get("rtest")=="run" else 0,
                    "ble_frames":214 if STATE.get("rtest")=="done" else 0,"wifi_frames":0,"beacon":0,"nan":0,"aircraft":2 if STATE.get("rtest")=="done" else 0}}
     if rid_on: rid["nearest"]={"dist_m":240,"level":"warn"}
-    return {"fw":"0.4.1","reclink_board":STATE.get("board",False),"led_rgb":True,"rid":rid,"uptime_s":412,"flags":["FC_OFFLINE"] if sc=="fcdown" else (["REPAIR_NEEDED"] if sc=="repair" else []),
+    return {"fw":"0.4.2","reclink_board":STATE.get("board",False),"led_rgb":True,"rid":rid,"uptime_s":412,"flags":["FC_OFFLINE"] if sc=="fcdown" else (["REPAIR_NEEDED"] if sc=="repair" else []),
       "msp":{"connected":sc!="fcdown","api":"1.47","variant":"BTFL","armed":armed,"canvas":"30x16",
              "aux":aux,"gps":{"present":True,"fix":3,"sats":14,"good":True},"fc_utc":1793560000,"last_rx_ms":18,
              "debug":{"rc_period_ms":100,"rc_hz":10.0,"rc_age_ms":42,"rc_channels":18,"status_period_ms":50,"status_hz":20.0,
@@ -145,7 +147,8 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         n=int(self.headers.get("Content-Length") or 0); body=self.rfile.read(n)
         if self.path.startswith("/api/camera/pair"):
-            try: STATE["pairbrand"]=json.loads(body or b"{}").get("brand","gopro")
+            try:
+                q=json.loads(body or b"{}"); STATE["pairbrand"]=q.get("brand","gopro"); STATE["picked"]=bool(q.get("addr"))
             except Exception: pass
             STATE["sc"]="pairing"
         return self._j({"ok":True,"applied":True})

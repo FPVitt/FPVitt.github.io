@@ -79,7 +79,8 @@ with sync_playwright() as p:
     cap(pg,"pair_modal","#pair .modal-card",[(1,"#pair .steps"),(2,"#pair .qrbox"),(3,"#pair-list"),(4,"#pair-go")]); done(pg)
     # firmware 0.3.3: DJI uses the same guided popup (Scan now, camera list)
     pg=page("nocam",tab="camera"); pg.click('button[data-pair="dji"]'); pg.wait_for_timeout(500); pg.click("#pair-go"); pg.wait_for_timeout(3000)
-    cap(pg,"pair_modal_dji","#pair .modal-card",[(1,"#pair .steps"),(2,"#pair-list"),(3,"#pair-go")]); done(pg)
+    cap(pg,"pair_modal_dji","#pair .modal-card",[(1,"#pair .steps"),(2,"#pair-list"),(3,"#pair-go")])
+    pg.click("#pair-list button"); pg.wait_for_timeout(3000); cap(pg,"pair_code_dji","#pair .modal-card"); done(pg)
     # Network / System / Clock
     pg=page(tab="network"); cap(pg,"network","#network",[(1,"[name='wifi.ssid']"),(2,"[name='wifi.password']"),(3,"[name='wifi.portal_trigger']"),(4,"#mspscan")]); done(pg)
     pg=page(adv=True,tab="network"); cap(pg,"network_adv","#network",[(1,"[name='msp.baud']"),(2,"[name='msp.swap_pins']"),(3,"[name='radio.ble_power']"),("a_radio","[name='radio.wifi_power']"),("a_mspend","[name='msp.swap_pins']")]); done(pg)

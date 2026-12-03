@@ -57,7 +57,7 @@ NO = '<span class="cm no" title="{t}"><svg viewBox="0 0 16 16" aria-hidden="true
 C = {
     "en": dict(
         cta_fw="Install the firmware", cta_qs="Quick start",
-        stats=[("12", "camera models supported"), ("27", "custom OSD tokens"), ("6", "selectable camera presets, from one switch"), ("8", "drones identified at once, via Remote ID"), ("0.68 g", "custom board weight")],
+        stats=[("12", "camera models supported"), ("26", "custom OSD tokens"), ("6", "selectable camera presets, from one switch"), ("8", "drones identified at once, via Remote ID"), ("0.68 g", "custom board weight")],
         act_h="How it works", act_s="Record on arm, read the camera on your OSD, and set it all up from your phone.",
         acts=[("rec", "Arm to record", "Recording starts the moment you arm, or from a radio switch, or both. Every command is checked against what the camera actually reports."),
               ("osd", "Status in your goggles", "Recording state, timers, battery, SD space and settings drawn on your Betaflight OSD, on four lines you design."),
@@ -67,7 +67,7 @@ C = {
         feat_h="Everything it does", feat_s="One small board, ten jobs.",
         feats=[("rec", "Record that follows the drone", "Start and stop on arm, on a radio switch, arm OR switch, or arm AND switch. Each command is confirmed by the camera before RecLink moves on."),
                ("zones", "Switch zones", "A 2–6 position switch changes camera settings in flight. On a GoPro each zone either loads one of the camera's presets or sets resolution, frame rate, lens, HyperSmooth and Protune values; on a DJI each zone picks a mode."),
-               ("osd", "27 OSD tokens", "State, elapsed and remaining time, battery, SD space in minutes or GB, resolution, frame rate, lens, colour profile, Protune settings, the GoPro preset name, link strength and the camera model."),
+               ("osd", "26 OSD tokens", "State, elapsed and remaining time, battery, SD space in minutes or GB, resolution, frame rate, lens, colour profile, Protune settings, the GoPro preset name, link strength and the camera model."),
                ("tag", "Highlight tags", "Mark the best moment from a momentary switch: a HiLight tag on a GoPro. A DJI has no highlight tag."),
                ("cams", "Up to 4 cameras", "Pair any mix of GoPro and DJI. At power-up RecLink joins whichever paired camera has the strongest signal."),
                ("cams", "Settings for each camera", "Cam control, OSD, Remote ID and Clock settings are saved per camera, with a name you choose, and follow whichever camera connects."),
@@ -139,7 +139,7 @@ C = {
     ),
     "it": dict(
         cta_fw="Installa il firmware", cta_qs="Guida rapida",
-        stats=[("12", "modelli di camera supportati"), ("27", "token OSD personalizzabili"), ("6", "preset camera selezionabili, da un interruttore"), ("8", "droni identificati insieme, via Remote ID"), ("0,68 g", "peso della scheda personalizzata")],
+        stats=[("12", "modelli di camera supportati"), ("26", "token OSD personalizzabili"), ("6", "preset camera selezionabili, da un interruttore"), ("8", "droni identificati insieme, via Remote ID"), ("0,68 g", "peso della scheda personalizzata")],
         act_h="Come funziona", act_s="Registra all'arm, leggi la camera nell'OSD e configura tutto dal telefono.",
         acts=[("rec", "Arma e registra", "La registrazione parte quando armi, da un interruttore della radio, o con entrambi. Ogni comando viene verificato su ciò che la camera riporta davvero."),
               ("osd", "Lo stato nei goggles", "Stato di registrazione, tempi, batteria, spazio SD e impostazioni sull'OSD di Betaflight, su quattro righe che disegni tu."),
@@ -149,7 +149,7 @@ C = {
         feat_h="Tutto quello che fa", feat_s="Una piccola scheda, dieci compiti.",
         feats=[("rec", "Registra insieme al drone", "Avvio e stop all'arm, da un interruttore, arm OPPURE interruttore, o arm E interruttore. Ogni comando è confermato dalla camera prima di andare avanti."),
                ("zones", "Zone dell'interruttore", "Un interruttore a 2–6 posizioni cambia le impostazioni della camera in volo. Su GoPro ogni zona carica uno dei preset della camera oppure imposta risoluzione, frame rate, lente, HyperSmooth e Protune; su DJI ogni zona sceglie una modalità."),
-               ("osd", "27 token OSD", "Stato, tempo trascorso e rimanente, batteria, spazio SD in minuti o GB, risoluzione, frame rate, lente, profilo colore, impostazioni Protune, nome del preset GoPro, segnale e modello della camera."),
+               ("osd", "26 token OSD", "Stato, tempo trascorso e rimanente, batteria, spazio SD in minuti o GB, risoluzione, frame rate, lente, profilo colore, impostazioni Protune, nome del preset GoPro, segnale e modello della camera."),
                ("tag", "Tag di highlight", "Segna il momento migliore con un interruttore a impulso: un tag HiLight su GoPro. Una DJI non ha il tag di highlight."),
                ("cams", "Fino a 4 camere", "Abbina qualsiasi mix di GoPro e DJI. All'accensione RecLink si collega a quella abbinata con il segnale più forte."),
                ("cams", "Impostazioni per ogni camera", "Le impostazioni di Cam control, OSD, Remote ID e Clock sono salvate per camera, con un nome a tua scelta, e seguono la camera che si collega."),
