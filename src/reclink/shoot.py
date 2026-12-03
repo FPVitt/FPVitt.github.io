@@ -83,7 +83,7 @@ with sync_playwright() as p:
     # Network / System / Clock
     pg=page(tab="network"); cap(pg,"network","#network",[(1,"[name='wifi.ssid']"),(2,"[name='wifi.password']"),(3,"[name='wifi.portal_trigger']"),(4,"#mspscan")]); done(pg)
     pg=page(adv=True,tab="network"); cap(pg,"network_adv","#network",[(1,"[name='msp.baud']"),(2,"[name='msp.swap_pins']"),(3,"[name='radio.ble_power']"),("a_radio","[name='radio.wifi_power']"),("a_mspend","[name='msp.swap_pins']")]); done(pg)
-    pg=page(tab="system"); cap(pg,"system","#system",[(1,"#advmode"),(2,"#factory"),(3,"#otafile")]); done(pg)
+    pg=page(tab="system"); cap(pg,"system","#system",[(1,"#advmode"),(2,"#factory"),(3,"#otafile"),(4,"#logcopy")]); done(pg)
     pg=page(adv=True,tab="clock"); cap(pg,"clock","#clock",[(1,"[name='clock.enabled']"),(2,"[name='clock.min_sats']"),(3,"#syncnow")]); done(pg)
     pg=page("nag",nosticky=False); pg.wait_for_timeout(900); cap(pg,"pw_modal","#setup .modal-card"); done(pg)
     # per-camera settings, camera names, no-camera message (firmware 0.3.1)

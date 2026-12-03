@@ -66,7 +66,7 @@
 <tr><td>Clock</td><td class="wrap">Camera clock sync (advanced mode only)</td></tr>
 <tr><td>Binding</td><td class="wrap">Pair, list and forget cameras</td></tr>
 <tr><td>Network</td><td class="wrap">Wi-Fi, flight controller link, radio power, AUX scan</td></tr>
-<tr><td>System</td><td class="wrap">Advanced mode, LED, GPS push, reboot, update, reset</td></tr>
+<tr><td>System</td><td class="wrap">Advanced mode, LED, GPS push, reboot, update, reset, log</td></tr>
 </table></div>
 </div>
 <div style="width:70mm;flex:none">
@@ -144,6 +144,7 @@
 </div>
 </div>
 <p>DJI support has been bench-tested with one Osmo Action 6 and no other DJI camera: the camera connects, mode, resolution, frame rate, battery and SD space show up, and the 3 s test recording works. RecLink reads the model from the camera itself. It has not been flight tested.</p>
+<div class="callout warn"><span class="tag">Osmo Nano: experimental</span><p>The Osmo Nano speaks a different protocol from the other DJI cameras, and RecLink has a separate driver for it. It has <b>never been tried on a Nano</b>, so expect problems. To pair one, put the camera in its Vision Dock, press <b>Pair DJI</b> and approve the request there. The driver is meant to start and stop recording, read the camera's status and switch mode from a zone; clock sync and the GPS push are not available on it, and recording is not expected to work in timelapse. If something goes wrong, copy the log from <b>System → Log</b>: for now the firmware writes extra detail about the Nano link there, including the camera's Bluetooth address.</p></div>
 <div class="callout"><span class="tag">An Osmo that is switched off</span><p>When the Osmo reports that it is switched off or asleep while its Bluetooth link is still up, RecLink drops the link at once and waits before it looks for that camera again: 5, then 10, 20 and 40 seconds. It does not chase a camera that is off, so another paired camera can connect. Switch the Osmo on and RecLink finds it again after the current wait. This wait has not been verified on hardware yet.</p></div>
 </section>
 

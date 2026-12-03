@@ -130,7 +130,7 @@
 <li><div>Watch the counter next to each line. It turns amber above 16 characters, and the OSD cuts what does not fit. Changes are saved as you make them.</div></li>
 </ol>
 
-<p>The token <code>%cm</code> shows the connected camera's model as a short code that fits a line: <code>GP11</code> for a HERO11 Black, <code>GP11M</code> for a HERO11 Black Mini, <code>A6</code> for an Osmo Action 6, <code>A5P</code> for an Osmo Action 5 Pro, <code>O360</code> for an Osmo 360. It is blank until the camera has reported its model. The token <code>%pn</code> shows the name of the GoPro preset the camera is on, such as <code>POV</code> or a preset you named yourself, read from the camera; it is blank on a DJI. The token <code>%bi</code> draws the camera battery as the Betaflight battery symbol, on analog and digital OSDs alike.</p>
+<p>The token <code>%cm</code> shows the connected camera's model as a short code that fits a line: <code>GP11</code> for a HERO11 Black, <code>GP11M</code> for a HERO11 Black Mini, <code>A6</code> for an Osmo Action 6, <code>A5P</code> for an Osmo Action 5 Pro, <code>O360</code> for an Osmo 360, <code>NANO</code> for an Osmo Nano. It is blank until the camera has reported its model. The token <code>%pn</code> shows the name of the GoPro preset the camera is on, such as <code>POV</code> or a preset you named yourself, read from the camera; it is blank on a DJI. The token <code>%bi</code> draws the camera battery as the Betaflight battery symbol, on analog and digital OSDs alike.</p>
 <p>The token list grays out tokens the connected camera cannot fill. A DJI never reports lens, aspect ratio, colour profile, bit depth, the preset name or the Protune group, so those tokens are grayed out while a DJI is the camera on screen. A line that already holds one keeps it, drawn with a dashed outline and a hint to remove it: nothing is removed silently.</p>
 
 <h3>When the camera is lost</h3>
@@ -263,13 +263,14 @@
 <h2>System tab</h2>
 <div class="cols">
 <div style="width:62mm;flex:none">
-[[shot name="system" cap="System tab." legend="1|Advanced mode.;2|Erase everything.;3|Choose the firmware file."]]
+[[shot name="system" cap="System tab." legend="1|Advanced mode.;2|Erase everything.;3|Choose the firmware file.;4|Copy or download the log."]]
 </div>
 <div class="grow">
 <div class="tbl"><table>
-<tr><td>Advanced mode</td><td class="wrap">Shows timing options, diagnostics, the Clock tab and the log.</td></tr>
+<tr><td>Advanced mode</td><td class="wrap">Shows timing options, diagnostics and the Clock tab.</td></tr>
 <tr><td>DJI GPS push</td><td class="wrap">See chapter 11.</td></tr>
 <tr><td>LED brightness</td><td class="wrap">16–255. Only shown on a board with a colour LED (the S3-Zero); a plain LED cannot dim.</td></tr>
+<tr><td>Log</td><td class="wrap">The last events RecLink noted, kept through a reboot or a crash. <b>Copy</b> or <b>Download</b> them when you ask for help.</td></tr>
 <tr><td>Reboot bridge</td><td class="wrap">Restarts RecLink. Settings and pairings are kept. The portal drops for about 10 s.</td></tr>
 </table></div>
 
@@ -294,7 +295,7 @@
 <h1 class="ch">Flying with RecLink</h1>
 <p class="lead">Once set up, RecLink does its job without you touching it. This chapter is the routine: check before, know what you are seeing during, and what happens if something drops.</p>
 
-<div class="callout danger"><span class="tag">Remember</span><p>RecLink 0.4.0 is a pre-release and may contain bugs. Keep your first flights short and over open ground.</p></div>
+<div class="callout danger"><span class="tag">Remember</span><p>RecLink 0.4.1 is a pre-release and may contain bugs. Keep your first flights short and over open ground.</p></div>
 
 <h2>Bench check, props off</h2>
 <div class="tbl"><table>

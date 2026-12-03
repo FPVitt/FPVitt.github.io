@@ -367,6 +367,7 @@ body[data-doc="index"] .layout:not(.has-toc) .content{max-width:1080px}
 .feat{display:flex;gap:.9rem;align-items:flex-start}
 
 .cams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (min-width:641px){.cams:not(.brds){grid-template-columns:repeat(2,minmax(0,1fr))}}      /* four camera cards: two by two */
 .cam-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
 .brand-t{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--mut)}
 .badge{font-size:.72rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
