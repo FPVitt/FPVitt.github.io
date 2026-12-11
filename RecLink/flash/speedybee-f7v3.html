@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeedyBee F7 V3 mod · RecLink</title>
+<meta name="description" content="Solder mod that lets RecLink run on the ESP32 built into the SpeedyBee F7 V3 flight controller.">
+<meta name="theme-color" content="#0f1216">
+<link rel="canonical" href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">
+<meta property="og:title" content="SpeedyBee F7 V3 mod · RecLink"><meta property="og:description" content="Solder mod that lets RecLink run on the ESP32 built into the SpeedyBee F7 V3 flight controller.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html"><meta property="og:site_name" content="RecLink">
+<meta property="og:image" content="https://fpvitt.github.io/RecLink/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+html[lang=en] .it,html[lang=it] .en{display:none}
+.board{text-align:center;cursor:pointer;font:inherit;color:var(--fg);padding:1rem}
+.board:hover{border-color:var(--acc)}.board[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.board .ph{height:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-lg);margin-bottom:.7rem}
+.board .ph img{max-height:138px;max-width:100%}.board b{display:block;font-size:1.05rem}.board span.s{font-size:.85rem;color:var(--mut)}
+.boards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#panels>div{display:none}#panels>div.on{display:block}
+select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.5rem .7rem;font:inherit}
+.mpick{display:flex;gap:.5rem;margin:.4rem 0 1rem}.mbtn{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.4rem 1.1rem;font:inherit;font-weight:600;cursor:pointer}
+.mbtn[aria-pressed=true]{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+esp-web-install-button{--esp-tools-button-color:var(--acc);--esp-tools-button-text-color:var(--acc-fg);--esp-tools-button-border-radius:8px}
+code{background:var(--well);padding:1px 5px;border-radius:4px}.card ol{padding-left:1.2rem;color:var(--mut)}
+.board .ph svg{height:118px;width:118px}
+.fcrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.2rem 0 1rem}
+#fc-go:disabled{opacity:.55;cursor:default}
+#fc-status{margin:1rem 0}#fc-status p{margin:.4rem 0}#fc-bar{width:100%;accent-color:var(--acc)}
+#fc-log{max-height:14rem;overflow:auto;background:var(--well);border-radius:var(--radius-md);padding:.6rem .8rem;font-size:.78rem;white-space:pre-wrap;word-break:break-word}
+pre{background:var(--well);border-radius:var(--radius-md);padding:.7rem .9rem;overflow-x:auto;font-size:.85rem}pre code{padding:0;background:none}
+.card table td,.card table th{text-align:left;padding:.4rem .6rem}ul,ol{padding-left:1.2rem}
+</style>
+</head>
+<body data-doc="flash-f7v3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="bar">
+<a class="brand" href="../../" aria-label="FPVitt"><span>FPVitt</span></a>
+<nav class="tabs" aria-label="Pages"><a href="../en/index.html">RecLink</a><a href="../en/quick-start.html"><span class="en">Quick start</span><span class="it">Guida rapida</span></a><a href="../en/user-guide.html"><span class="en">User guide</span><span class="it">Guida utente</span></a><a href="../en/the-board.html"><span class="en">The board</span><span class="it">La scheda</span></a><a href="./"><span class="en">Install firmware</span><span class="it">Installa firmware</span></a></nav>
+<div class="tools"><div class="seg" role="group" aria-label="Language"><a href="#" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="#" hreflang="it" lang="it" data-lang="it">IT</a></div>
+<button class="icon theme-btn" type="button" title="Switch light / dark theme" aria-label="Switch light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+</div><div id="progress" aria-hidden="true"></div></header>
+<div class="layout">
+<main id="main" class="content">
+<div class="hero"><p class="eyebrow"><span class="en">Hardware mod</span><span class="it">Modifica hardware</span></p><h1>SpeedyBee F7 V3</h1><p class="sub"><span class="en">Run RecLink on the flight controller's built-in ESP32, with no extra board. Four wires, once.</span><span class="it">Fai girare RecLink sull'ESP32 integrato nel flight controller, senza schede aggiuntive. Quattro fili, una volta sola.</span></p></div>
+<div class="callout danger"><span class="tag"><span class="en">Experimental</span><span class="it">Sperimentale</span></span><p><span class="en">This is new and has not been tested on the bench yet. You solder on your flight controller at your own risk; a mistake can damage it.</span><span class="it">È una novità non ancora provata sul banco. Saldi sul tuo flight controller a tuo rischio; un errore può danneggiarlo.</span></p></div>
+<div class="callout warn"><span class="tag"><span class="en">What you give up</span><span class="it">Cosa perdi</span></span><p><span class="en">RecLink replaces SpeedyBee's wireless firmware: the SpeedyBee app no longer connects over Bluetooth or Wi-Fi (no wireless setup or blackbox download), and the board's battery-level LEDs stay off. Flying and USB with Betaflight work as before.</span><span class="it">RecLink sostituisce il firmware wireless di SpeedyBee: l'app SpeedyBee non si collega più via Bluetooth o Wi-Fi (niente configurazione o download blackbox senza fili) e i LED della batteria restano spenti. Volo e USB con Betaflight funzionano come prima.</span></p></div>
+<h2 class="plain" id="need"><span class="en">What you need</span><span class="it">Cosa serve</span></h2>
+<ul><li><span class="en">SpeedyBee F7 V3 with Betaflight 2025.12 or newer, and a free UART3.</span><span class="it">SpeedyBee F7 V3 con Betaflight 2025.12 o successivo e la UART3 libera.</span></li><li><span class="en">A soldering iron and thin wire (30 AWG).</span><span class="it">Un saldatore e filo sottile (30 AWG).</span></li><li><span class="en">A small push button or a jumper you can remove, for GPIO0.</span><span class="it">Un piccolo pulsante o un ponticello rimovibile, per GPIO0.</span></li><li><span class="en">A computer with Chrome or Edge.</span><span class="it">Un computer con Chrome o Edge.</span></li></ul>
+<h2 class="plain" id="solder"><span class="en">1. Solder four wires</span><span class="it">1. Salda quattro fili</span></h2>
+<p><span class="en">Remove the propellers and unpower the flight controller. Connect these pads:</span><span class="it">Togli le eliche e spegni il flight controller. Collega queste piazzole:</span></p>
+<div class="card"><table><thead><tr><th><span class="en">ESP32-S3 pad</span><span class="it">Piazzola ESP32-S3</span></th><th><span class="en">Connect to</span><span class="it">Collega a</span></th></tr></thead><tbody><tr><td><code>U0TXD (GPIO43)</code></td><td><span class="en">UART3 <b>RX</b></span><span class="it">UART3 <b>RX</b></span></td></tr><tr><td><code>U0RXD (GPIO44)</code></td><td><span class="en">UART3 <b>TX</b></span><span class="it">UART3 <b>TX</b></span></td></tr><tr><td><code>GND</code></td><td><span class="en">GND</span><span class="it">GND</span></td></tr><tr><td><code>GPIO0</code></td><td><span class="en">GND, through the button or jumper</span><span class="it">GND, tramite il pulsante o il ponticello</span></td></tr></tbody></table></div>
+<div class="callout danger"><span class="tag"><span class="en">GPIO0 only while flashing</span><span class="it">GPIO0 solo durante il flash</span></span><p><span class="en">Never solder GPIO0 straight to GND for good. While it is grounded at power-up the chip waits for new firmware and RecLink never starts.</span><span class="it">Non saldare mai GPIO0 direttamente a GND in modo permanente. Se è a massa all'accensione il chip aspetta un nuovo firmware e RecLink non parte.</span></p></div>
+<p><span class="en">The ESP32 pads are small test pads on the flight controller. A labelled photo is not available yet: identify each pad with certainty before soldering, never by guessing from its position. Check for bridges with a multimeter before powering up.</span><span class="it">Le piazzole dell'ESP32 sono piccoli punti di test sul flight controller. Non c'è ancora una foto con le etichette: individua ogni piazzola con certezza prima di saldare, mai a intuito dalla posizione. Controlla con il multimetro che non ci siano ponti prima di alimentare.</span></p>
+<h2 class="plain" id="backup"><span class="en">2. Back up the original firmware</span><span class="it">2. Salva il firmware originale</span></h2>
+<p><span class="en">This is the only way back to SpeedyBee's firmware, and each board needs its own copy. It takes about 12 minutes.</span><span class="it">È l'unico modo per tornare al firmware SpeedyBee, e ogni scheda ha bisogno della sua copia. Servono circa 12 minuti.</span></p>
+<ol><li><span class="en">Connect GPIO0 to GND, then plug the flight controller in by USB.</span><span class="it">Collega GPIO0 a GND, poi collega il flight controller via USB.</span></li><li><span class="en">Open the Betaflight CLI, type <code>serialpassthrough uart3 115200</code>, then close Betaflight <b>without</b> typing <code>exit</code>.</span><span class="it">Apri la CLI di Betaflight, scrivi <code>serialpassthrough uart3 115200</code>, poi chiudi Betaflight <b>senza</b> scrivere <code>exit</code>.</span></li><li><span class="en">Install the flashing tool (<code>pip install esptool</code>) and run this, with your port in place of <code>PORT</code>:</span><span class="it">Installa lo strumento (<code>pip install esptool</code>) ed esegui questo comando, con la tua porta al posto di <code>PORT</code>:</span></li></ol>
+<pre><code>python -m esptool --chip esp32s3 --port PORT --baud 115200 --before no_reset --after no_reset read_flash 0 0x800000 speedybee-backup.bin</code></pre>
+<p><span class="en">Keep the file private: it contains the board's Wi-Fi password and Bluetooth keys. When it finishes, unplug the flight controller.</span><span class="it">Tieni il file per te: contiene la password Wi-Fi e le chiavi Bluetooth della scheda. Alla fine, scollega il flight controller.</span></p>
+<h2 class="plain" id="flash"><span class="en">3. Flash RecLink</span><span class="it">3. Carica RecLink</span></h2>
+<p><span class="en">Go to the installer, pick <b>Flight controller</b> and follow the three steps there. The page finds your board, starts passthrough and writes the firmware.</span><span class="it">Vai all'installer, scegli <b>Flight controller</b> e segui i tre passi. La pagina riconosce la scheda, avvia il passthrough e scrive il firmware.</span></p>
+<p><a class="btn" href="./#fc"><span class="en">Open the installer</span><span class="it">Apri l'installer</span></a></p>
+<h2 class="plain" id="betaflight"><span class="en">4. Set up Betaflight</span><span class="it">4. Configura Betaflight</span></h2>
+<p><span class="en">Disconnect GPIO0 from GND, unplug the flight controller and plug it back in. In the Betaflight CLI:</span><span class="it">Scollega GPIO0 da GND, scollega il flight controller e ricollegalo. Nella CLI di Betaflight:</span></p>
+<pre><code>serial UART3 1 115200 57600 0 115200
+save</code></pre>
+<p><span class="en">This sets UART3 to MSP. Betaflight allows three MSP ports at most, USB included: if the setting does not stick, turn MSP off on a port you do not use.</span><span class="it">Imposta la UART3 su MSP. Betaflight consente al massimo tre porte MSP, USB inclusa: se l'impostazione non resta, disattiva MSP su una porta che non usi.</span></p>
+<p><span class="en">Then join the <b>RECLINK-XXXX</b> Wi-Fi (password <code>reclinkfpv</code>) and open <b>http://10.0.0.1</b>. The orange LED lights up when RecLink sees the flight controller; the green LED shows RecLink's status. No connection? Turn on <b>Swap TX/RX pins</b> in the portal and reboot.</span><span class="it">Poi collegati al Wi-Fi <b>RECLINK-XXXX</b> (password <code>reclinkfpv</code>) e apri <b>http://10.0.0.1</b>. Il LED arancione si accende quando RecLink vede il flight controller; il LED verde mostra lo stato di RecLink. Nessun collegamento? Attiva <b>Swap TX/RX pins</b> nel portale e riavvia.</span></p>
+<p class="mut"><span class="en">If you use the board's LED strip outputs, switch them to Betaflight control (BF_LED mode) <b>before</b> flashing: with SpeedyBee's firmware, hold the BOOT button until the orange LED goes off. This has not been tested with RecLink.</span><span class="it">Se usi le uscite per le strisce LED, passale al controllo di Betaflight (modalità BF_LED) <b>prima</b> del flash: con il firmware SpeedyBee, tieni premuto BOOT finché il LED arancione si spegne. Non è stato provato con RecLink.</span></p>
+<h2 class="plain" id="restore"><span class="en">Going back to SpeedyBee's firmware</span><span class="it">Tornare al firmware SpeedyBee</span></h2>
+<p><span class="en">Start passthrough as in step 2, then write your backup (about 12 minutes). Afterwards disconnect GPIO0 and power-cycle.</span><span class="it">Avvia il passthrough come al punto 2, poi scrivi il tuo backup (circa 12 minuti). Alla fine scollega GPIO0 e riavvia.</span></p>
+<pre><code>python -m esptool --chip esp32s3 --port PORT --baud 115200 --before no_reset --after no_reset write_flash 0 speedybee-backup.bin</code></pre>
+</main>
+</div>
+<footer class="site-foot"><div><span>Firmware 0.5.0 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Source on GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener"><span class="en">Free software · GPL-3.0</span><span class="it">Software libero · GPL-3.0</span></a><a href="#top" class="to-top">Back to top</a></div></footer>
+<script src="../assets/stats.js" defer></script>
+<script src="../assets/site.js" defer></script>
+<script>
+(function(){
+var L='en';try{L=localStorage.getItem('rl-lang')}catch(e){}
+if(L!=='en'&&L!=='it')L=(function(){var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<a.length;i++){if(/^it\b/i.test(a[i]))return 'it';if(/^en\b/i.test(a[i]))return 'en';}return 'en';})();
+var segs=document.querySelectorAll('.seg a[data-lang]');
+function setL(l){L=l;document.documentElement.lang=l;segs.forEach(function(a){if(a.dataset.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});try{localStorage.setItem('rl-lang',l)}catch(e){}}
+segs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setL(a.dataset.lang)})});setL(L);
+})();
+</script>
+</body></html>
