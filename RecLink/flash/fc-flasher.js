@@ -148,6 +148,26 @@ async function startPassthrough(port, wanted, uart, ui) {
   }
 }
 
+// Asks the chip over this serial link to restart into the ROM download mode: two text lines, the second
+// carrying a code the chip sent back after the first. No answer: carry on with the chip as it is.
+async function enterDownload(port, ui) {
+  const cli = new Cli(port);
+  try {
+    ui.step(t('Asking the chip to enter download mode…', 'Richiesta al chip di entrare in modalità download…'));
+    cli.text = '';
+    await cli.send('RLDL?\n');
+    const m = await cli.waitFor(/RLDL:([0-9a-f]{8})/, 1500);
+    if (!m) { ui.log('No RecLink handshake answer: assuming the chip is already in download mode.'); return false; }
+    await cli.send('RLDL!' + m[1] + '\n');
+    if (!await cli.waitFor(/RLDL:GO/, 1500)) { ui.log('The chip gave no go-ahead.'); return false; }
+    ui.log('The chip is restarting into download mode.');
+    await sleep(1200);                          // the ROM needs a moment to start listening
+    return true;
+  } finally {
+    await cli.close();
+  }
+}
+
 async function writeChip(port, esptool, fc, uart, image, ui) {
   const { ESPLoader, Transport } = esptool;
   const transport = new Transport(port, false);
@@ -219,6 +239,7 @@ async function run(ui, wanted, uart, version) {
   }
   try {
     const key = await startPassthrough(port, wanted, uart, ui);
+    await enterDownload(port, ui);
     await writeChip(port, esptool, FCS[key], uart, image, ui);
   } finally {
     try { await port.close(); } catch (e) { /* unplugged */ }
@@ -295,4 +316,4 @@ if (root && button) {
   });
 }
 
-export { md5 };
+export { md5, enterDownload };
