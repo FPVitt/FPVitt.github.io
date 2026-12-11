@@ -256,6 +256,7 @@ def header(lang, doc, rel, alt_href):
         cur = ' aria-current="page"' if key == doc else ""
         tabs += f'<a href="{PAGES[(lang, key)]}"{cur}>{s[key]}</a>'
     tabs += f'<a href="{PAGES[(lang, "board")]}"{' aria-current="page"' if doc == "board" else ""}>{"The board" if lang == "en" else "La scheda"}</a>'
+    tabs += f'<a href="../flash/hardware-mod.html">{"Hardware mod" if lang == "en" else "Modifica hardware"}</a>'
     tabs += f'<a href="../flash/">{"Install firmware" if lang == "en" else "Installa firmware"}</a>'
     langs = ""
     for code in ("en", "it"):
@@ -656,7 +657,7 @@ def main():
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
     make_og()
     write_stats()
-    urls = [HOME, SITE] + [page_url(l, d) for d in ("index", "qs", "guide", "board") for l in ("en", "it")] + [SITE + "flash/", SITE + "flash/speedybee-f7v3.html"]
+    urls = [HOME, SITE] + [page_url(l, d) for d in ("index", "qs", "guide", "board") for l in ("en", "it")] + [SITE + "flash/", SITE + "flash/hardware-mod.html", SITE + "flash/speedybee-f7v3.html"]
     def alt(u):
         for d in ("index", "qs", "guide", "board"):
             for l in ("en", "it"):

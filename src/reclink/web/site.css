@@ -273,6 +273,8 @@ svg .onacc{fill:var(--acc-fg)}
 html[lang=it] .menu.pages .menu-body a span.it{display:inline}
 html[lang=it] .menu.pages .menu-body a span.en{display:none}
 @media (max-width:760px){.menu.pages{display:block}.tools{gap:6px}}
+/* six tabs no longer fit beside the buttons below this width: use the menu */
+@media (max-width:1140px){.tabs{display:none}.tools{margin-left:auto}.menu.pages{display:block}}
 
 /* the board page: full-page explorer, no box */
 body[data-doc="board"] .layout:not(.has-toc) .content,body[data-doc="board"] .content{max-width:none;padding:0;margin:0}

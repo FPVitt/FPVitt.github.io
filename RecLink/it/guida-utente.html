@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="topbar"><div class="bar">
 <a class="brand" href="../../" aria-label="FPVitt"><span>FPVitt</span></a>
-<nav class="tabs" aria-label="Guides"><a href="index.html">RecLink</a><a href="guida-rapida.html">Guida rapida</a><a href="guida-utente.html" aria-current="page">Guida utente</a><a href="la-scheda.html">La scheda</a><a href="../flash/">Installa firmware</a></nav>
+<nav class="tabs" aria-label="Guides"><a href="index.html">RecLink</a><a href="guida-rapida.html">Guida rapida</a><a href="guida-utente.html" aria-current="page">Guida utente</a><a href="la-scheda.html">La scheda</a><a href="../flash/hardware-mod.html">Modifica hardware</a><a href="../flash/">Installa firmware</a></nav>
 <div class="tools"><a class="icon gh-btn" href="https://github.com/FPVitt/RecLink" target="_blank" rel="noopener" title="Vedi su GitHub" aria-label="Vedi su GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><div class="seg" role="group" aria-label="Lingua"><a href="../en/user-guide.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="#" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a></div>
 <button class="icon theme-btn" type="button" title="Passa al tema chiaro / scuro" aria-label="Passa al tema chiaro / scuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="icon toc-btn" type="button" aria-controls="toc" aria-expanded="false" title="Indice"><span>Indice</span></button></div>
 </div><div id="progress" aria-hidden="true"></div></header>
@@ -168,7 +168,7 @@
 </svg>
 <p class="cap">Gesti del pulsante. Le pressioni tra 1 e 3 secondi non fanno nulla.</p></div>
 <p>Un <b>tocco</b> (da disarmato) riattiva la camera se è spenta, salta l'attesa prima del prossimo tentativo di riconnessione e la cerca subito. Il LED fa un lampo bianco per confermare. <b>Tenere premuto 3 s</b> ha effetto solo su SuperMini, S3 e F7 V3, e solo se <b>Network → Open the portal</b> è impostato su "Only after holding the button". <b>Tenere premuto 10 s</b> cancella tutte le impostazioni e gli abbinamenti. Dai 7 secondi il LED lampeggia rosso veloce: lascia andare e non succede nulla.</p>
-<p>Sulla <b>SpeedyBee F7 V3</b> il pulsante è il filo di GPIO0: toccalo a GND con la scheda accesa. Il LED verde è il LED di stato, e quello arancione è acceso quando il flight controller è collegato.</p>
+<p>Sulla <b>SpeedyBee F7 V3</b> il pulsante è il filo BOOT: toccalo a GND con la scheda accesa. Il LED verde è il LED di stato, e quello arancione è acceso quando il flight controller è collegato.</p>
 <h2 id="ch2-2">Il pad di reset sulla scheda RecLink<a aria-label="link" class="anchor" href="#ch2-2">#</a></h2>
 <div class="cols">
 <div class="grow">
@@ -247,14 +247,14 @@
 <p>Questo flight controller ha un suo ESP32, usato dall'app SpeedyBee. RecLink può girare lì al suo posto, quindi sul drone non devi aggiungere nulla. Bastano tre fili:</p>
 <div class="tbl"><table>
 <tr><th>Piazzola ESP32</th><th>Collega a</th></tr>
-<tr><td>U0TXD (GPIO43)</td><td class="wrap">RX di una UART libera: 1, 2, 3 o 6</td></tr>
-<tr><td>U0RXD (GPIO44)</td><td class="wrap">TX della stessa UART</td></tr>
-<tr><td>GPIO0</td><td class="wrap">GND, solo durante il flash</td></tr>
+<tr><td>BOOT</td><td class="wrap">GND, solo durante il flash</td></tr>
+<tr><td>RX</td><td class="wrap">TX di una UART libera: 1, 2, 3 o 6</td></tr>
+<tr><td>TX</td><td class="wrap">RX della stessa UART</td></tr>
 </table></div>
 <ol class="steps">
 <li><div><b>Salda i fili e salva il firmware SpeedyBee</b>, seguendo <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">le istruzioni della modifica</a>. La copia è l'unico modo per tornare indietro.</div></li>
-<li><div><b>Carica RecLink</b> dall'installer web: scegli <b>Flight controller</b>, seleziona la tua UART e tieni GPIO0 a GND finché non ha finito.</div></li>
-<li><div><b>Scollega GPIO0</b>, scollega il flight controller e ricollegalo. Poi configura quella UART come nel <a class="xref" href="#ch4">capitolo 4</a>.</div></li>
+<li><div><b>Carica RecLink</b> dall'installer web: scegli <b>Flight controller</b>, seleziona la tua UART e tieni BOOT a GND finché non ha finito.</div></li>
+<li><div><b>Scollega BOOT da GND</b>, scollega il flight controller e ricollegalo. Poi configura quella UART come nel <a class="xref" href="#ch4">capitolo 4</a>.</div></li>
 </ol>
 <div class="callout warn"><span class="tag">Cosa perdi</span><p>L'app SpeedyBee non si collega più via Bluetooth o Wi-Fi, e i LED della batteria restano spenti. Volo e USB con Betaflight funzionano come prima. È una novità provata pochissimo: saldi sul tuo flight controller a tuo rischio.</p></div>
 </section><section class="chapter" id="ch4">

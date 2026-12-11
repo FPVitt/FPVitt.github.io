@@ -3,7 +3,7 @@
 //   1. open the flight controller's serial port, enter the Betaflight CLI and read board_name;
 //   2. start `serialpassthrough` to the UART the user soldered the chip to;
 //   3. talk to the chip's ROM bootloader through it (esptool-js), without any DTR/RTS reset --
-//      those lines do not reach the chip, so the user puts it in download mode by hand (GPIO0).
+//      those lines do not reach the chip, so the user puts it in download mode by hand (the BOOT pad, GPIO0).
 const ESPTOOL_URL = 'https://unpkg.com/esptool-js@0.7.1/bundle.js';
 
 // Supported flight controllers. `boards` are Betaflight board_name values.
@@ -115,8 +115,8 @@ async function startPassthrough(port, wanted, uart, ui) {
     if (!m) {
       if (wanted === 'auto') {
         throw new FlashError('no-cli',
-          'The flight controller didn’t answer. Close Betaflight, unplug it, hold GPIO0 to GND, plug it back in and try again.',
-          'Il flight controller non risponde. Chiudi Betaflight, scollegalo, tieni GPIO0 a GND, ricollegalo e riprova.');
+          'The flight controller didn’t answer. Close Betaflight, unplug it, hold BOOT to GND, plug it back in and try again.',
+          'Il flight controller non risponde. Chiudi Betaflight, scollegalo, tieni BOOT a GND, ricollegalo e riprova.');
       }
       // Passthrough may still be active from an earlier attempt: try the chip directly.
       ui.log('No CLI answer; assuming passthrough is already active.');
@@ -168,8 +168,8 @@ async function writeChip(port, esptool, fc, uart, image, ui) {
     } catch (e) {
       ui.log(String(e && e.message || e));
       throw new FlashError('no-chip',
-        'The Wi-Fi chip didn’t answer. Check that you soldered to UART' + uart + '. Unplug the flight controller, hold GPIO0 to GND, plug it back in and try again. If it still fails, swap the two UART' + uart + ' wires.',
-        'Il chip Wi-Fi non risponde. Controlla di aver saldato sulla UART' + uart + '. Scollega il flight controller, tieni GPIO0 a GND, ricollegalo e riprova. Se non funziona ancora, inverti i due fili della UART' + uart + '.');
+        'The Wi-Fi chip didn’t answer. Check that you soldered to UART' + uart + '. Unplug the flight controller, hold BOOT to GND, plug it back in and try again. If it still fails, swap the two UART' + uart + ' wires.',
+        'Il chip Wi-Fi non risponde. Controlla di aver saldato sulla UART' + uart + '. Scollega il flight controller, tieni BOOT a GND, ricollegalo e riprova. Se non funziona ancora, inverti i due fili della UART' + uart + '.');
     }
     if (loader.chip.CHIP_NAME !== fc.chip) {
       throw new FlashError('wrong-chip',
@@ -271,8 +271,8 @@ if (root && button) {
       $('fc-uart').disabled = true;
       await run(ui, wanted, uart, root.dataset.version);
       ui.progress(1);
-      ui.step(t('Done. Release GPIO0, unplug the flight controller and plug it back in. Then set up UART' + uart + ' (see below).',
-        'Fatto. Rilascia GPIO0, scollega il flight controller e ricollegalo. Poi configura la UART' + uart + ' (vedi sotto).'));
+      ui.step(t('Done. Disconnect BOOT, unplug the flight controller and plug it back in. Then set up UART' + uart + ' (see below).',
+        'Fatto. Scollega BOOT, scollega il flight controller e ricollegalo. Poi configura la UART' + uart + ' (vedi sotto).'));
       stepEl.className = 'ok';
       track('flash/fc/done');
     } catch (e) {
@@ -282,8 +282,8 @@ if (root && button) {
         const known = e instanceof FlashError;
         if (!known) ui.log(String(e && e.stack || e));
         stepEl.textContent = known ? t(e.message, e.it)
-          : t('Flashing failed. Unplug the flight controller, hold GPIO0 to GND, plug it back in and try again.',
-            'Flash non riuscito. Scollega il flight controller, tieni GPIO0 a GND, ricollegalo e riprova.');
+          : t('Flashing failed. Unplug the flight controller, hold BOOT to GND, plug it back in and try again.',
+            'Flash non riuscito. Scollega il flight controller, tieni BOOT a GND, ricollegalo e riprova.');
         stepEl.className = 'bad';
         track('flash/fc/error/' + (known ? e.code : 'other'));
       }
