@@ -474,6 +474,7 @@ body[data-doc="index"] .layout:not(.has-toc) .content{max-width:1080px}
 .site-foot a[href$="LICENSE"]{white-space:nowrap}
 
 /* hero: the board picture rotates between RecLink board, SuperMini, S3-Zero and F7 V3 (CSS only) */
+.hero-label{margin:0 0 .5rem;text-align:center;color:var(--acc-ink);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .hero-stack{display:grid}
 .hs{grid-area:1/1;margin:0;opacity:0;animation:heroswap 6s infinite;animation-delay:calc(var(--i) * 1.5s)}
 .hs:first-child{opacity:1;animation-name:heroswap0}

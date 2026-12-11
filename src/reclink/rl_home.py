@@ -248,7 +248,8 @@ def render(lang, ctx, cards_html):
             f'<p class="cta-row"><a class="btn lg" href="../flash/">{ctx["icons"]["fw"]}{c["cta_fw"]}</a>'
             f'<a class="btn lg alt" href="{p["qs"]}">{ctx["icons"]["qs"]}{c["cta_qs"]}</a>'
             f'<a class="btn lg alt" href="{ctx["gh_url"]}" target="_blank" rel="noopener">{ctx["gh_svg"]}{ctx["gh"]}</a></p></div>'
-            f'<div class="rl-hero-img"><div class="hero-stack">{hero_imgs}</div></div></div>')
+            f'<div class="rl-hero-img"><p class="hero-label">{"Supported boards" if lang == "en" else "Schede supportate"}</p>'
+            f'<div class="hero-stack">{hero_imgs}</div></div></div>')
 
     callout = f'<div class="callout danger"><span class="tag">{ctx["pre_tag"]}</span><p>{ctx["pre"]}</p></div>'
 

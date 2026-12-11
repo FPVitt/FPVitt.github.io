@@ -13,7 +13,7 @@
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=c93c17a4">
 <style>
 html[lang=en] .it,html[lang=it] .en{display:none}
 .board{text-align:center;cursor:pointer;font:inherit;color:var(--fg);padding:1rem}
@@ -44,13 +44,13 @@ pre{background:var(--well);border-radius:var(--radius-md);padding:.7rem .9rem;ov
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="bar">
 <a class="brand" href="../../" aria-label="FPVitt"><span>FPVitt</span></a>
-<nav class="tabs" aria-label="Pages"><a href="../en/index.html">RecLink</a><a href="../en/quick-start.html"><span class="en">Quick start</span><span class="it">Guida rapida</span></a><a href="../en/user-guide.html"><span class="en">User guide</span><span class="it">Guida utente</span></a><a href="../en/the-board.html"><span class="en">The board</span><span class="it">La scheda</span></a><a href="hardware-mod.html" aria-current="page"><span class="en">Hardware mod</span><span class="it">Modifica hardware</span></a><a href="./"><span class="en">Install firmware</span><span class="it">Installa firmware</span></a></nav>
+<nav class="tabs" aria-label="Pages"><a href="../en/index.html">RecLink</a><a href="../en/quick-start.html"><span class="en">Quick start</span><span class="it">Guida rapida</span></a><a href="../en/user-guide.html"><span class="en">User guide</span><span class="it">Guida utente</span></a><a href="../en/the-board.html"><span class="en">The board</span><span class="it">La scheda</span></a><a href="fc-mod.html" aria-current="page"><span class="en">FC mod</span><span class="it">Mod FC</span></a><a href="./"><span class="en">Install firmware</span><span class="it">Installa firmware</span></a></nav>
 <div class="tools"><div class="seg" role="group" aria-label="Language"><a href="#" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="#" hreflang="it" lang="it" data-lang="it">IT</a></div>
 <button class="icon theme-btn" type="button" title="Switch light / dark theme" aria-label="Switch light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 </div><div id="progress" aria-hidden="true"></div></header>
 <div class="layout">
 <main id="main" class="content">
-<div class="hero"><p class="eyebrow"><a href="hardware-mod.html"><span class="en">Hardware mod</span><span class="it">Modifica hardware</span></a></p><h1>SpeedyBee F7 V3</h1><p class="sub"><span class="en">Run RecLink on the flight controller's built-in ESP32, with no extra board. Three wires, once.</span><span class="it">Fai girare RecLink sull'ESP32 integrato nel flight controller, senza schede aggiuntive. Tre fili, una volta sola.</span></p></div>
+<div class="hero"><p class="eyebrow"><a href="fc-mod.html"><span class="en">FC mod</span><span class="it">Mod FC</span></a></p><h1>SpeedyBee F7 V3</h1><p class="sub"><span class="en">Run RecLink on the flight controller's built-in ESP32, with no extra board. Three wires, once.</span><span class="it">Fai girare RecLink sull'ESP32 integrato nel flight controller, senza schede aggiuntive. Tre fili, una volta sola.</span></p></div>
 <div class="callout danger"><span class="tag"><span class="en">Experimental</span><span class="it">Sperimentale</span></span><p><span class="en">This is new and has had very little testing. You solder on your flight controller at your own risk; a mistake can damage it.</span><span class="it">È una novità provata ancora pochissimo. Saldi sul tuo flight controller a tuo rischio; un errore può danneggiarlo.</span></p></div>
 <div class="callout warn"><span class="tag"><span class="en">What you give up</span><span class="it">Cosa perdi</span></span><p><span class="en">RecLink replaces SpeedyBee's wireless firmware: the SpeedyBee app no longer connects over Bluetooth or Wi-Fi (no wireless setup or blackbox download), and the board's battery-level LEDs stay off. Flying and USB with Betaflight work as before.</span><span class="it">RecLink sostituisce il firmware wireless di SpeedyBee: l'app SpeedyBee non si collega più via Bluetooth o Wi-Fi (niente configurazione o download blackbox senza fili) e i LED della batteria restano spenti. Volo e USB con Betaflight funzionano come prima.</span></p></div>
 <h2 class="plain" id="need"><span class="en">What you need</span><span class="it">Cosa serve</span></h2>
@@ -88,7 +88,7 @@ save</code></pre>
 </div>
 <footer class="site-foot"><div><span>Firmware 0.5.1 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Source on GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener"><span class="en">Free software · GPL-3.0</span><span class="it">Software libero · GPL-3.0</span></a><a href="#top" class="to-top">Back to top</a></div></footer>
 <script src="../assets/stats.js" defer></script>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js?v=4d9bf5c4" defer></script>
 <script>
 (function(){
 var L='en';try{L=localStorage.getItem('rl-lang')}catch(e){}

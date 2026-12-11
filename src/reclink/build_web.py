@@ -256,7 +256,7 @@ def header(lang, doc, rel, alt_href):
         cur = ' aria-current="page"' if key == doc else ""
         tabs += f'<a href="{PAGES[(lang, key)]}"{cur}>{s[key]}</a>'
     tabs += f'<a href="{PAGES[(lang, "board")]}"{' aria-current="page"' if doc == "board" else ""}>{"The board" if lang == "en" else "La scheda"}</a>'
-    tabs += f'<a href="../flash/hardware-mod.html">{"Hardware mod" if lang == "en" else "Modifica hardware"}</a>'
+    tabs += f'<a href="../flash/fc-mod.html">{"FC mod" if lang == "en" else "Mod FC"}</a>'
     tabs += f'<a href="../flash/">{"Install firmware" if lang == "en" else "Installa firmware"}</a>'
     langs = ""
     for code in ("en", "it"):
@@ -632,6 +632,21 @@ def write_stats():
     open(os.path.join(ASSETS, "stats.js"), "w", encoding="utf-8").write(js)
 
 
+def stamp_assets():
+    """Put ?v=<hash> on the stylesheet and script links of every page (the hand-written ones in flash/
+    too), so a browser never pairs a new page with an old cached file."""
+    pages = [os.path.join(ROOT, "index.html")]
+    for d, _, files in os.walk(DOCS):
+        pages += [os.path.join(d, f) for f in files if f.endswith(".html")]
+    for name in ("site.css", "site.js"):
+        v = hashlib.md5(open(os.path.join(ASSETS, name), "rb").read()).hexdigest()[:8]
+        for p in pages:
+            s = open(p, encoding="utf-8").read()
+            t = re.sub(r'(assets/%s)(\?v=[0-9a-f]+)?"' % re.escape(name), r'\g<1>?v=' + v + '"', s)
+            if t != s:
+                open(p, "w", encoding="utf-8").write(t)
+
+
 def main():
     os.makedirs(IMG, exist_ok=True)
     for sub in ("en", "it"):
@@ -657,7 +672,7 @@ def main():
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
     make_og()
     write_stats()
-    urls = [HOME, SITE] + [page_url(l, d) for d in ("index", "qs", "guide", "board") for l in ("en", "it")] + [SITE + "flash/", SITE + "flash/hardware-mod.html", SITE + "flash/speedybee-f7v3.html"]
+    urls = [HOME, SITE] + [page_url(l, d) for d in ("index", "qs", "guide", "board") for l in ("en", "it")] + [SITE + "flash/", SITE + "flash/fc-mod.html", SITE + "flash/speedybee-f7v3.html"]
     def alt(u):
         for d in ("index", "qs", "guide", "board"):
             for l in ("en", "it"):
@@ -672,6 +687,7 @@ def main():
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     build_home()
     print("images:", len(used))
+    stamp_assets()      # last: every page has been written
 
 
 if __name__ == "__main__":

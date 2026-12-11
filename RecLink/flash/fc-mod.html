@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC mod · RecLink</title>
+<meta name="description" content="Run RecLink on the ESP32 already inside your flight controller, with no extra board. Supported flight controllers and their solder mods.">
+<meta name="theme-color" content="#0f1216">
+<link rel="canonical" href="https://fpvitt.github.io/RecLink/flash/fc-mod.html">
+<meta property="og:title" content="FC mod · RecLink"><meta property="og:description" content="Run RecLink on the ESP32 already inside your flight controller, with no extra board. Supported flight controllers and their solder mods.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fpvitt.github.io/RecLink/flash/fc-mod.html"><meta property="og:site_name" content="RecLink">
+<meta property="og:image" content="https://fpvitt.github.io/RecLink/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=c93c17a4">
+<style>
+html[lang=en] .it,html[lang=it] .en{display:none}
+.board{text-align:center;cursor:pointer;font:inherit;color:var(--fg);padding:1rem}
+.board:hover{border-color:var(--acc)}.board[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.board .ph{height:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-lg);margin-bottom:.7rem}
+.board .ph img{max-height:138px;max-width:100%}.board b{display:block;font-size:1.05rem}.board span.s{font-size:.85rem;color:var(--mut)}
+.boards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#panels>div{display:none}#panels>div.on{display:block}
+select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.5rem .7rem;font:inherit}
+.mpick{display:flex;gap:.5rem;margin:.4rem 0 1rem}.mbtn{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.4rem 1.1rem;font:inherit;font-weight:600;cursor:pointer}
+.mbtn[aria-pressed=true]{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+esp-web-install-button{--esp-tools-button-color:var(--acc);--esp-tools-button-text-color:var(--acc-fg);--esp-tools-button-border-radius:8px}
+code{background:var(--well);padding:1px 5px;border-radius:4px}.card ol{padding-left:1.2rem;color:var(--mut)}
+.board .ph svg{height:118px;width:118px}
+.fcrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.2rem 0 1rem}
+#fc-go:disabled{opacity:.55;cursor:default}
+#fc-status{margin:1rem 0}#fc-status p{margin:.4rem 0}#fc-bar{width:100%;accent-color:var(--acc)}
+#fc-log{max-height:14rem;overflow:auto;background:var(--well);border-radius:var(--radius-md);padding:.6rem .8rem;font-size:.78rem;white-space:pre-wrap;word-break:break-word}
+pre{background:var(--well);border-radius:var(--radius-md);padding:.7rem .9rem;overflow-x:auto;font-size:.85rem}pre code{padding:0;background:none}
+.card table td,.card table th{text-align:left;padding:.4rem .6rem}ul,ol{padding-left:1.2rem}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.fcs a{display:block;text-align:center;color:var(--fg);padding:1rem}.fcs a:hover{border-color:var(--acc);text-decoration:none}
+.fcs .ph{height:170px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-lg);margin-bottom:.7rem}
+.fcs img{max-height:154px;max-width:100%}.fcs b{display:block;font-size:1.05rem}.fcs span.s{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body data-doc="flash-mod">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="bar">
+<a class="brand" href="../../" aria-label="FPVitt"><span>FPVitt</span></a>
+<nav class="tabs" aria-label="Pages"><a href="../en/index.html">RecLink</a><a href="../en/quick-start.html"><span class="en">Quick start</span><span class="it">Guida rapida</span></a><a href="../en/user-guide.html"><span class="en">User guide</span><span class="it">Guida utente</span></a><a href="../en/the-board.html"><span class="en">The board</span><span class="it">La scheda</span></a><a href="fc-mod.html" aria-current="page"><span class="en">FC mod</span><span class="it">Mod FC</span></a><a href="./"><span class="en">Install firmware</span><span class="it">Installa firmware</span></a></nav>
+<div class="tools"><div class="seg" role="group" aria-label="Language"><a href="#" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="#" hreflang="it" lang="it" data-lang="it">IT</a></div>
+<button class="icon theme-btn" type="button" title="Switch light / dark theme" aria-label="Switch light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+</div><div id="progress" aria-hidden="true"></div></header>
+<div class="layout">
+<main id="main" class="content">
+<div class="hero"><h1><span class="en">FC mod</span><span class="it">Mod FC</span></h1><p class="sub"><span class="en">Run RecLink on the chip already inside your flight controller, with no extra board. A few wires, once.</span><span class="it">Fai girare RecLink sul chip che è già dentro il flight controller, senza schede aggiuntive. Pochi fili, una volta sola.</span></p></div>
+<h2 class="plain"><span class="en">Pick your flight controller</span><span class="it">Scegli il tuo flight controller</span></h2>
+<div class="fcs">
+<a class="card" href="speedybee-f7v3.html"><div class="ph"><img src="img/speedybee-f7v3.webp" alt="SpeedyBee F7 V3"></div><b>SpeedyBee F7 V3</b><span class="s"><span class="en">3 wires · experimental</span><span class="it">3 fili · sperimentale</span></span></a>
+</div>
+<p class="mut"><span class="en">Yours isn't listed? <a href="./">Install RecLink on a separate board</a>.</span><span class="it">Il tuo non c'è? <a href="./">Installa RecLink su una scheda separata</a>.</span></p>
+</main>
+</div>
+<footer class="site-foot"><div><span>Firmware 0.5.1 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Source on GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener"><span class="en">Free software · GPL-3.0</span><span class="it">Software libero · GPL-3.0</span></a><a href="#top" class="to-top">Back to top</a></div></footer>
+<script src="../assets/stats.js" defer></script>
+<script src="../assets/site.js?v=4d9bf5c4" defer></script>
+<script>
+(function(){
+var L='en';try{L=localStorage.getItem('rl-lang')}catch(e){}
+if(L!=='en'&&L!=='it')L=(function(){var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<a.length;i++){if(/^it\b/i.test(a[i]))return 'it';if(/^en\b/i.test(a[i]))return 'en';}return 'en';})();
+var segs=document.querySelectorAll('.seg a[data-lang]');
+function setL(l){L=l;document.documentElement.lang=l;segs.forEach(function(a){if(a.dataset.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});try{localStorage.setItem('rl-lang',l)}catch(e){}}
+segs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setL(a.dataset.lang)})});setL(L);
+})();
+</script>
+</body></html>
