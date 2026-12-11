@@ -148,16 +148,24 @@ async function startPassthrough(port, wanted, uart, ui) {
   }
 }
 
-// Asks the chip over this serial link to restart into the ROM download mode: two text lines, the second
-// carrying a code the chip sent back after the first. No answer: carry on with the chip as it is.
+// Asks a running RecLink, over this serial link, to restart into the ROM download mode: two text lines, the
+// second carrying a code the chip sent back after the first. Only sent when RecLink is seen running.
 async function enterDownload(port, ui) {
   const cli = new Cli(port);
   try {
+    ui.step(t('Checking what the Wi-Fi chip is running…', 'Controllo di cosa esegue il chip Wi-Fi…'));
+    // RecLink running = its MSP requests ("$X<") reach us through the passthrough. A chip already in the
+    // ROM download mode prints its banner once and then stays silent: nothing is sent to it then.
+    const seen = await cli.waitFor(/\$X<|waiting for download/, 1800);
+    if (!seen || seen[0] !== '$X<') {
+      ui.log(seen ? 'The chip is already in download mode.' : 'No RecLink traffic: leaving the chip as it is.');
+      return false;
+    }
     ui.step(t('Asking the chip to enter download mode…', 'Richiesta al chip di entrare in modalità download…'));
     cli.text = '';
     await cli.send('RLDL?\n');
     const m = await cli.waitFor(/RLDL:([0-9a-f]{8})/, 1500);
-    if (!m) { ui.log('No RecLink handshake answer: assuming the chip is already in download mode.'); return false; }
+    if (!m) { ui.log('RecLink did not answer the request.'); return false; }
     await cli.send('RLDL!' + m[1] + '\n');
     if (!await cli.waitFor(/RLDL:GO/, 1500)) { ui.log('The chip gave no go-ahead.'); return false; }
     ui.log('The chip is restarting into download mode.');
