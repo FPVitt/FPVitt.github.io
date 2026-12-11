@@ -34,17 +34,17 @@
 <div class="layout has-toc">
 <aside class="sidebar" id="toc" aria-label="In questa pagina"><div class="side-in"><p class="toc-title">In questa pagina</p><ol><li data-id="step1"><a href="#step1"><b>1</b><span>Installa il firmware</span></a></li><li data-id="step1"><a href="#step1"><b>1</b><span>Cablaggio</span></a></li><li data-id="step2"><a href="#step2"><b>2</b><span>Configura Betaflight</span></a></li><li data-id="step3"><a href="#step3"><b>3</b><span>Apri il configuratore</span></a></li><li data-id="step4"><a href="#step4"><b>4</b><span>Abbina la camera</span></a></li><li data-id="step5"><a href="#step5"><b>5</b><span>Fai registrare la camera</span></a></li><li data-id="step6"><a href="#step6"><b>6</b><span>Guardalo sull&#x27;OSD</span></a></li><li data-id="step7"><a href="#step7"><b>7</b><span>Verifica a banco</span></a></li><li data-id="ref-1"><a href="#ref-1"><span>Il LED</span></a></li><li data-id="ref-2"><a href="#ref-2"><span>Il pulsante</span></a></li><li data-id="ref-3"><a href="#ref-3"><span>Se qualcosa non va</span></a></li></ol></div></aside>
 <main id="main" class="content">
-<div class="hero"><p class="eyebrow">Guida rapida</p><h1>RecLink</h1><p class="sub">RecLink collega il tuo flight controller alla tua action cam. La camera registra quando armi e il suo stato compare sull&#x27;OSD. Questa pagina ti porta dalla scatola alla tua prima registrazione.</p><div class="meta"><span>Betaflight 2025.12+</span><span>GoPro HERO 9–13</span><span>DJI Osmo</span><span>ESP32-C3 / S3</span></div></div><div class="intro"><section class="qshead">
+<div class="hero"><p class="eyebrow">Guida rapida</p><h1>RecLink</h1><p class="sub">RecLink collega il tuo flight controller alla tua action cam. La camera registra quando armi e il suo stato compare sull&#x27;OSD. Questa pagina ti porta dalla scatola alla tua prima registrazione.</p><div class="meta"><span>Betaflight 2025.12+</span><span>GoPro HERO 9–13</span><span>DJI Osmo</span><span>ESP32-C3 / S3</span><span>SpeedyBee F7 V3</span></div></div><div class="intro"><section class="qshead">
 <div class="callout danger"><span class="tag">Firmware pre-release</span>
-<p>Il firmware 0.4.2 è una <b>pre-release e può contenere bug</b>. Controlla che tutto funzioni prima di volare.</p></div>
+<p>Il firmware 0.5.1 è una <b>pre-release e può contenere bug</b>. Controlla che tutto funzioni prima di volare.</p></div>
 <div class="cols">
 <div class="grow">
 <h3>Ti serve</h3>
 <ul>
-<li>La scheda RecLink, oppure una scheda ESP32-C3 SuperMini / ESP32-S3</li>
+<li>La scheda RecLink, una ESP32-C3 SuperMini o una scheda di sviluppo ESP32-S3, oppure un flight controller SpeedyBee F7 V3 (senza schede aggiuntive)</li>
 <li>Un flight controller con <b>Betaflight 2025.12 o successivo</b> e una UART libera</li>
 <li>Una GoPro (HERO 9 o successiva) o una DJI Osmo, carica e con una scheda SD</li>
-<li>Un telefono o un portatile e, per una scheda di sviluppo, un computer con Chrome o Edge e un cavo USB</li>
+<li>Un telefono o un portatile, e per una scheda di sviluppo o la F7 V3 un computer con Chrome o Edge e un cavo USB</li>
 </ul>
 </div>
 <div class="grow">
@@ -62,6 +62,7 @@
 <li><div>Collega la scheda via USB, scegli <b>USB</b>, premi il pulsante di flash e scegli la porta seriale. Se la porta non compare, tieni premuto <b>BOOT</b> mentre la colleghi.</div></li>
 <li><div>Quando ha finito, scollega e ricollega la scheda. È pronta: continua con il <a class="xref" href="#step1">passo 1</a>.</div></li>
 </ol>
+<div class="callout tip"><span class="tag">SpeedyBee F7 V3: senza schede aggiuntive</span><p>RecLink può girare sul chip Wi-Fi che è già dentro questo flight controller. Salda tre fili e caricalo seguendo <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">le istruzioni per la SpeedyBee F7 V3</a>. Poi salta il <a class="xref" href="#step1">passo 1</a> e continua dal <a class="xref" href="#step2">passo 2</a>.</p></div>
 </section><section class="chapter" id="step1">
 <p class="chno">Passo 1</p>
 <h1 class="ch">Cablaggio<a aria-label="link" class="anchor" href="#step1">#</a></h1>
@@ -176,6 +177,7 @@
 <li><div>Sulla camera: scorri verso il basso, <b>Preferences → Connections → Connect Device → The Remote</b>.</div></li>
 <li><div>Quando la camera è in fase di abbinamento, premi <b>Scan now</b> e tocca la tua camera nell'elenco.</div></li>
 </ol>
+<p class="sm mut">Con GoPro Labs puoi invece inquadrare con la camera il codice nel configuratore. Poi premi record 3 volte sulla camera per approvare l'abbinamento.</p>
 <h3>DJI Osmo</h3>
 <ol class="steps">
 <li><div>Premi <b>Pair DJI</b>. Si apre la stessa finestra: accendi la Osmo e riattivane lo schermo, premi <b>Scan now</b>, tocca la tua camera, controlla che il codice coincida e <b>conferma la richiesta sul suo schermo</b>.</div></li>
@@ -254,12 +256,14 @@
 <tr><td>Lampeggio veloce</td><td class="wrap">Collegamento con la camera perso</td></tr>
 <tr><td>2 brevi lampeggi ogni 2 secondi</td><td class="wrap">Nessun collegamento con il flight controller</td></tr>
 </table></div>
+<p class="sm mut">Sulla SpeedyBee F7 V3 il LED verde mostra queste sequenze, e quello arancione è acceso quando il flight controller è collegato.</p>
 <h2 id="ref-2">Il pulsante<a aria-label="link" class="anchor" href="#ref-2">#</a></h2>
 <div class="tbl"><table>
 <tr><td>Tocco</td><td class="wrap">Collega subito la camera. Sveglia una camera spenta</td></tr>
-<tr><td>Tieni premuto 3 secondi</td><td class="wrap">Solo SuperMini e S3, in modalità "only after holding the button": accende o spegne il Wi-Fi</td></tr>
+<tr><td>Tieni premuto 3 secondi</td><td class="wrap">Solo SuperMini, S3 e F7 V3, in modalità "solo dopo aver tenuto premuto il pulsante": accende o spegne il Wi-Fi</td></tr>
 <tr><td>Tieni premuto 10 secondi</td><td class="wrap">Ripristino di fabbrica. Cancella impostazioni e abbinamenti delle camere. Non da armato. Dai 7 secondi il LED lampeggia rapido di rosso: lascia andare per annullare. Sulla scheda RecLink, metti in corto il pad di reset (sul retro della scheda, sopra GND) con GND</td></tr>
 </table></div>
+<p class="sm mut">Sulla SpeedyBee F7 V3 il pulsante è il filo di GPIO0: toccalo a GND con la scheda accesa.</p>
 <h2 id="ref-3">Se qualcosa non va<a aria-label="link" class="anchor" href="#ref-3">#</a></h2>
 <div class="tbl"><table>
 <tr><th>Problema</th><th>Prova così</th></tr>
@@ -274,7 +278,7 @@
 </section>
 </main>
 </div>
-<footer class="site-foot"><div><span>Firmware 0.4.2 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Codice su GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener">Software libero · GPL-3.0</a><a href="#top" class="to-top">Torna su</a></div></footer>
+<footer class="site-foot"><div><span>Firmware 0.5.1 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Codice su GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener">Software libero · GPL-3.0</a><a href="#top" class="to-top">Torna su</a></div></footer>
 <script src="../assets/stats.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

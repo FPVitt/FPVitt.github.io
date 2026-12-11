@@ -18,7 +18,7 @@
 <h2>Wi-Fi and the configurator</h2>
 <div class="tbl"><table>
 <tr><th>Problem</th><th>Try</th></tr>
-<tr><td class="wrap">I cannot see the RECLINK network</td><td class="wrap">The portal only runs while <b>disarmed</b> and with the flight controller link up. Check the drone is disarmed and the LED is not showing two short blinks every 2 seconds (no flight controller link). On the SuperMini and S3 set to "only after holding the button", hold the button for 3 seconds to open it by hand; it closes after 15 minutes idle, so hold again if it went away. The RecLink board has no such step: its portal is always on while disarmed.</td></tr>
+<tr><td class="wrap">I cannot see the RECLINK network</td><td class="wrap">The portal only runs while <b>disarmed</b> and with the flight controller link up. Check the drone is disarmed and the LED is not showing two short blinks every 2 seconds (no flight controller link). On the SuperMini, S3 and F7 V3 set to "only after holding the button", hold the button for 3 seconds to open it by hand; it closes after 15 minutes idle, so hold again if it went away. The RecLink board has no such step: its portal is always on while disarmed.</td></tr>
 <tr><td class="wrap">I joined, but the page will not load</td><td class="wrap">Type <code>http://10.0.0.1</code> in the address bar. Stay connected even if the phone warns about no internet. Turn off mobile data if the phone keeps switching away. Up to three devices can connect at once.</td></tr>
 <tr><td class="wrap">The password is rejected</td><td class="wrap">The factory password is <code>reclinkfpv</code>. If you changed it and lost it, hold the button for 10 seconds to factory reset (on the RecLink board, short the reset pad to GND for 10 seconds). That also erases camera pairings.</td></tr>
 <tr><td class="wrap">My changes disappeared</td><td class="wrap">Cam control and OSD save by themselves; on the other tabs press <b>Save settings</b>. Changes apply and persist only after saving. The bar says "Unsaved changes" until you do.</td></tr>
@@ -28,6 +28,8 @@
 <div class="tbl"><table>
 <tr><th>Problem</th><th>Try</th></tr>
 <tr><td class="wrap">Status shows a No FC link chip</td><td class="wrap">Check wiring: FC TX to RecLink RX and FC RX to RecLink TX. Check MSP is enabled on that UART at 115200. Try <b>Swap TX/RX pins</b> (advanced), save and reboot. If you changed the baud, match it on both sides.</td></tr>
+<tr><td class="wrap">No FC link on a SpeedyBee F7 V3</td><td class="wrap">Set the UART you soldered to MSP. Betaflight allows three MSP ports at most, USB included, so turn MSP off on one you do not use. If it still fails, turn on <b>Swap TX/RX pins</b>.</td></tr>
+<tr><td class="wrap">Betaflight cannot connect by USB on a SpeedyBee F7 V3</td><td class="wrap">Update RecLink to 0.5.1 or newer: version 0.5.0 took over the USB port of this board.</td></tr>
 <tr><td class="wrap">OSD shows nothing from RecLink</td><td class="wrap">Confirm Betaflight is <b>2025.12 or newer</b>, and that Custom message 1–4 are enabled and placed in the OSD tab. An <b>OSD_UNSUPPORTED</b> chip means the API is too old.</td></tr>
 <tr><td class="wrap">Placeholder names instead of text</td><td class="wrap">The line is empty or RecLink is not connected yet. Check the FC link first.</td></tr>
 <tr><td class="wrap">OSD symbols look wrong</td><td class="wrap">Match <b>OSD type</b> to your goggles. Digital filters to plain letters and digits. Use analog only for an analog OSD chip.</td></tr>
@@ -315,6 +317,8 @@
 [[svg:led]]
 <p class="sm mut">Timings are nominal. On the production board the LED is a single-colour LED, so patterns differ by rhythm only. Boards with an addressable LED use colour too (white booting, purple no flight controller, blue no camera paired, amber searching, yellow camera asleep, cyan ready, green recording, red lost). The LED shows the highest-priority pattern that applies: a recent watchdog recovery, then recording, then flight controller down, then the camera link state. A button tap flashes it white for a moment, and holding the button for 7 seconds or more strobes it red (the factory reset is coming).</p>
 
+<p class="sm mut">On the SpeedyBee F7 V3 the green LED shows these patterns, and the orange LED is on while the flight controller is connected.</p>
+
 <h2>Factory defaults</h2>
 <div class="tbl"><table>
 <tr><th>Setting</th><th>Default</th></tr>
@@ -346,7 +350,7 @@
 </table></div></div>
 <div class="grow"><div class="tbl"><table>
 <tr><td>Tap</td><td class="wrap">Connect the camera now (not while armed)</td></tr>
-<tr><td>Hold 3 s</td><td class="wrap">Open or close the portal (SuperMini, S3 in button mode only)</td></tr>
+<tr><td>Hold 3 s</td><td class="wrap">Open or close the portal (SuperMini, S3, F7 V3 in button mode only)</td></tr>
 <tr><td>Hold 10 s</td><td class="wrap">Factory reset (not while armed)</td></tr>
 <tr><td>Serial</td><td class="wrap">UART, 8N1, 115200, 3.3 V</td></tr>
 <tr><td>Pins</td><td class="wrap">RX GPIO20 · TX GPIO21 · reset pad (button) GPIO9 · LED GPIO10</td></tr>
@@ -392,5 +396,5 @@
 <tr><td>Portal</td><td class="wrap">RecLink's Wi-Fi network and configuration web page.</td></tr>
 <tr><td>Zone</td><td class="wrap">A slice of a radio switch's travel that selects a set of camera settings.</td></tr>
 </table></div>
-<p class="sm mut" style="margin-top:6mm">RecLink User Guide, firmware 0.4.2 (pre-release). Screenshots show the real configurator with example values. Menu names in Betaflight Configurator and on cameras can differ slightly between versions.</p>
+<p class="sm mut" style="margin-top:6mm">RecLink User Guide, firmware 0.5.1 (pre-release). Screenshots show the real configurator with example values. Menu names in Betaflight Configurator and on cameras can differ slightly between versions.</p>
 </section>

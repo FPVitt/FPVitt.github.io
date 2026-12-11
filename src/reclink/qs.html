@@ -7,16 +7,16 @@
 <p class="lead">RecLink links your flight controller to your action camera. The camera records when you arm, and its status appears on your OSD. This page takes you from the box to your first recording.</p>
 
 <div class="callout danger"><span class="tag">Pre-release firmware</span>
-<p>Firmware 0.4.2 is a <b>pre-release and may contain bugs</b>. Check that everything works before you fly.</p></div>
+<p>Firmware 0.5.1 is a <b>pre-release and may contain bugs</b>. Check that everything works before you fly.</p></div>
 
 <div class="cols">
 <div class="grow">
 <h3>You need</h3>
 <ul>
-<li>The RecLink board, or an ESP32-C3 SuperMini / ESP32-S3 dev board</li>
+<li>The RecLink board, an ESP32-C3 SuperMini or ESP32-S3 dev board, or a SpeedyBee F7 V3 flight controller (no extra board)</li>
 <li>A flight controller with <b>Betaflight 2025.12 or newer</b> and a free UART</li>
 <li>A GoPro (HERO 9 or newer) or a DJI Osmo, charged, with an SD card</li>
-<li>A phone or laptop, and for a dev board a computer with Chrome or Edge and a USB cable</li>
+<li>A phone or laptop, and for a dev board or the F7 V3 a computer with Chrome or Edge and a USB cable</li>
 </ul>
 </div>
 <div class="grow">
@@ -36,6 +36,7 @@
 <li><div>Plug the board in by USB, choose <b>USB</b>, press the flash button and pick the serial port. If the port is not found, hold <b>BOOT</b> while plugging it in.</div></li>
 <li><div>When it finishes, unplug and replug the board. It is ready: carry on with step 1.</div></li>
 </ol>
+<div class="callout tip"><span class="tag">SpeedyBee F7 V3: no extra board</span><p>RecLink can run on the Wi-Fi chip already inside this flight controller. Solder three wires and flash it by following <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">the SpeedyBee F7 V3 instructions</a>. Then skip step 1 and carry on with step 2.</p></div>
 </section>
 
 <section class="chapter">
@@ -158,6 +159,7 @@
 <li><div>On the camera: swipe down, <b>Preferences → Connections → Connect Device → The Remote</b>.</div></li>
 <li><div>When the camera is pairing, press <b>Scan now</b> and tap your camera in the list.</div></li>
 </ol>
+<p class="sm mut">With GoPro Labs you can point the camera at the code in the configurator instead. Then press record 3 times on the camera to approve the pairing.</p>
 <h3>DJI Osmo</h3>
 <ol class="steps">
 <li><div>Press <b>Pair DJI</b>. The same popup opens: switch the Osmo on and wake its screen, press <b>Scan now</b>, tap your camera, check that the code matches and <b>confirm the request on its screen</b>.</div></li>
@@ -244,13 +246,16 @@
 <tr><td>Fast blinking</td><td class="wrap">Camera link lost</td></tr>
 <tr><td>2 short blinks every 2 seconds</td><td class="wrap">No link to the flight controller</td></tr>
 </table></div>
+<p class="sm mut">On the SpeedyBee F7 V3 the green LED shows these patterns, and the orange LED is on while the flight controller is connected.</p>
 
 <h2>The button</h2>
 <div class="tbl"><table>
 <tr><td>Tap</td><td class="wrap">Connect the camera now. It wakes a camera that is switched off</td></tr>
-<tr><td>Hold 3 seconds</td><td class="wrap">SuperMini and S3 only, in "only after holding the button" mode: turns the Wi-Fi on or off</td></tr>
+<tr><td>Hold 3 seconds</td><td class="wrap">SuperMini, S3 and F7 V3 only, in "only after holding the button" mode: turns the Wi-Fi on or off</td></tr>
 <tr><td>Hold 10 seconds</td><td class="wrap">Factory reset. Erases settings and camera pairings. Not while armed. The LED strobes red from 7 seconds: let go to cancel. On the RecLink board, short the reset pad (back of the board, above GND) to GND</td></tr>
 </table></div>
+
+<p class="sm mut">On the SpeedyBee F7 V3 the button is your GPIO0 wire: touch it to GND while the board is running.</p>
 
 <h2>If something is wrong</h2>
 <div class="tbl"><table>
