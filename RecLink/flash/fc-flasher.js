@@ -26,7 +26,7 @@ const FCS = {
     boards: ['SPEEDYBEEF405MINI'],
     uarts: ['3'],                      // UART4 is already taken by the ESP itself
     chip: 'ESP32-C3',
-    photo: 'img/speedybee-f405mini.svg',
+    photo: 'img/speedybee-f405mini.webp',
     image: v => 'reclink-speedybee-f405mini-' + v + '.bin',
     passthrough: ' rxtx none',         // ignore DTR, which this board uses for something else
     romOnly: true,                     // this passthrough corrupts the large blocks of the flasher stub
