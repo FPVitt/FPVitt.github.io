@@ -221,7 +221,7 @@
 <tr><td>ESP32-C3 SuperMini</td><td class="wrap">USB: use Chrome or Edge on a computer, press the flash button in the installer and pick the serial port. Or OTA, once it already runs RecLink.</td><td class="wrap">USB flashing erases everything on the board. If the port is not detected, hold BOOT while plugging it in.</td></tr>
 <tr><td>ESP32-S3 dev board</td><td class="wrap">USB or OTA, the same way as the SuperMini.</td><td class="wrap">Development target: check the pin map below for your board.</td></tr>
 <tr><td>SpeedyBee F7 V3</td><td class="wrap">USB through the flight controller: pick <b>Flight controller</b> in the installer. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs the three-wire mod first. Replaces SpeedyBee's wireless firmware.</td></tr>
-<tr><td>SpeedyBee F405 Mini</td><td class="wrap">USB through the flight controller, as the F7 V3. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs two temporary wires the first time. Replaces SpeedyBee's wireless firmware.</td></tr>
+<tr><td>SpeedyBee F405 Mini</td><td class="wrap">USB through the flight controller, as the F7 V3. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs three temporary wires the first time. Replaces SpeedyBee's wireless firmware.</td></tr>
 </table></div>
 <p>After flashing, unplug and replug the board. It opens the Wi-Fi network <b>RECLINK-XXXX</b> (password <code>reclinkfpv</code>); open <b>http://10.0.0.1</b> in a browser.</p>
 <h2>Wiring by board</h2>
@@ -294,7 +294,7 @@
 <div class="callout warn"><span class="tag">What you give up</span><p>The SpeedyBee app no longer connects over Bluetooth or Wi-Fi. Flying, USB with Betaflight and the battery LEDs keep working. This is new and has had very little testing: you solder on your flight controller at your own risk.</p></div>
 
 <h2>No extra board: SpeedyBee F405 Mini</h2>
-<p>The ESP32 on this flight controller is already wired to one of its UARTs, so no wire stays soldered and Betaflight needs no change. The first flash needs two temporary wires and pin 15 of the chip held to ground: follow <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">the F405 Mini instructions</a>.</p>
+<p>The ESP32 on this flight controller is already wired to one of its UARTs, so no wire stays soldered and Betaflight needs no change. The first flash needs three temporary wires, one of them from the BOOT test pad to ground: follow <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">the F405 Mini instructions</a>.</p>
 <p>The board has no button RecLink can use, so the portal is always on while the drone is disarmed. Its status LED cannot be seen: use the portal. The four battery LEDs show the flight battery.</p>
 </section>
 

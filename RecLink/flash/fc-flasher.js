@@ -30,9 +30,9 @@ const FCS = {
     image: v => 'reclink-speedybee-f405mini-' + v + '.bin',
     passthrough: ' rxtx none',         // ignore DTR, which this board uses for something else
     romOnly: true,                     // this passthrough corrupts the large blocks of the flasher stub
-    enter: ['plug it back in while holding pin 15 (GPIO9) to GND', 'ricollegalo tenendo il pin 15 (GPIO9) a GND'],
-    done: ['Done. Unplug the flight controller, make sure nothing touches pin 15, and plug it back in. The battery LEDs play an animation.',
-           'Fatto. Scollega il flight controller, controlla che nulla tocchi il pin 15 e ricollegalo. I LED della batteria fanno un’animazione.'],
+    enter: ['hold BOOT to GND, plug it back in', 'tieni BOOT a GND, ricollegalo'],
+    done: ['Done. Disconnect BOOT, unplug the flight controller and plug it back in. The battery LEDs play an animation.',
+           'Fatto. Scollega BOOT, scollega il flight controller e ricollegalo. I LED della batteria fanno un’animazione.'],
   },
 };
 

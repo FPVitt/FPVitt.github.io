@@ -191,7 +191,7 @@
 <tr><td>ESP32-C3 SuperMini</td><td class="wrap">USB: usa Chrome o Edge da computer, premi il pulsante di flash nell'installer e scegli la porta seriale. Oppure OTA, quando esegue già RecLink.</td><td class="wrap">Il flash via USB cancella tutto sulla scheda. Se la porta non viene rilevata, tieni premuto BOOT mentre la colleghi.</td></tr>
 <tr><td>Scheda di sviluppo ESP32-S3</td><td class="wrap">USB oppure OTA, come per la SuperMini.</td><td class="wrap">Target di sviluppo: controlla qui sotto la mappa dei pin per la tua scheda.</td></tr>
 <tr><td>SpeedyBee F7 V3</td><td class="wrap">USB attraverso il flight controller: scegli <b>Flight controller</b> nell'installer. Oppure OTA, se ci gira già RecLink.</td><td class="wrap">Serve prima la modifica a tre fili. Sostituisce il firmware wireless di SpeedyBee.</td></tr>
-<tr><td>SpeedyBee F405 Mini</td><td class="wrap">USB attraverso il flight controller, come per la F7 V3. Oppure OTA, se esegue già RecLink.</td><td class="wrap">La prima volta servono due fili provvisori. Sostituisce il firmware wireless SpeedyBee.</td></tr>
+<tr><td>SpeedyBee F405 Mini</td><td class="wrap">USB attraverso il flight controller, come per la F7 V3. Oppure OTA, se esegue già RecLink.</td><td class="wrap">La prima volta servono tre fili provvisori. Sostituisce il firmware wireless SpeedyBee.</td></tr>
 </table></div>
 <p>Dopo il flash, scollega e ricollega la scheda. Crea la rete Wi-Fi <b>RECLINK-XXXX</b> (password <code>reclinkfpv</code>); apri <b>http://10.0.0.1</b> nel browser.</p>
 <h2 id="ch3-2">Cablaggio per scheda<a aria-label="link" class="anchor" href="#ch3-2">#</a></h2>
@@ -259,7 +259,7 @@
 </ol>
 <div class="callout warn"><span class="tag">Cosa perdi</span><p>L'app SpeedyBee non si collega più via Bluetooth o Wi-Fi. Volo, USB con Betaflight e LED della batteria continuano a funzionare. È una novità provata ancora pochissimo: saldi sul tuo flight controller a tuo rischio.</p></div>
 <h2 id="ch3-4">Senza schede aggiuntive: SpeedyBee F405 Mini<a aria-label="link" class="anchor" href="#ch3-4">#</a></h2>
-<p>L'ESP32 di questo flight controller è già collegato a una delle sue UART: nessun filo resta saldato e in Betaflight non cambia nulla. Il primo flash richiede due fili provvisori e il pin 15 del chip a massa: segui <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">le istruzioni per la F405 Mini</a>.</p>
+<p>L'ESP32 di questo flight controller è già collegato a una delle sue UART: nessun filo resta saldato e in Betaflight non cambia nulla. Il primo flash richiede tre fili provvisori, uno dei quali dalla piazzola BOOT a massa: segui <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">le istruzioni per la F405 Mini</a>.</p>
 <p>La scheda non ha un pulsante utilizzabile da RecLink, quindi il portale è sempre attivo quando il drone è disarmato. Il LED di stato non si vede: usa il portale. I quattro LED della batteria mostrano la batteria di volo.</p>
 </section><section class="chapter" id="ch4">
 <p class="chno">Capitolo 4</p>
