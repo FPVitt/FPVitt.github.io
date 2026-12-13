@@ -1,13 +1,13 @@
 {
  "name": "RecLink",
- "version": "0.5.2",
+ "version": "0.5.3",
  "new_install_prompt_erase": true,
  "builds": [
   {
    "chipFamily": "ESP32-S3",
    "parts": [
     {
-     "path": "reclink-esp32s3-zero-0.5.2.bin",
+     "path": "reclink-esp32s3-zero-0.5.3.bin",
      "offset": 0
     }
    ]

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeedyBee F405 Mini mod · RecLink</title>
+<meta name="description" content="Run RecLink on the ESP32 built into the SpeedyBee F405 Mini flight controller, with two temporary wires.">
+<meta name="theme-color" content="#0f1216">
+<link rel="canonical" href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">
+<meta property="og:title" content="SpeedyBee F405 Mini mod · RecLink"><meta property="og:description" content="Run RecLink on the ESP32 built into the SpeedyBee F405 Mini flight controller, with two temporary wires.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html"><meta property="og:site_name" content="RecLink">
+<meta property="og:image" content="https://fpvitt.github.io/RecLink/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=c93c17a4">
+<style>
+html[lang=en] .it,html[lang=it] .en{display:none}
+.board{text-align:center;cursor:pointer;font:inherit;color:var(--fg);padding:1rem}
+.board:hover{border-color:var(--acc)}.board[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.board .ph{height:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-lg);margin-bottom:.7rem}
+.board .ph img{max-height:138px;max-width:100%}.board b{display:block;font-size:1.05rem}.board span.s{font-size:.85rem;color:var(--mut)}
+.boards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#panels>div{display:none}#panels>div.on{display:block}
+select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.5rem .7rem;font:inherit}
+.mpick{display:flex;gap:.5rem;margin:.4rem 0 1rem}.mbtn{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-md);padding:.4rem 1.1rem;font:inherit;font-weight:600;cursor:pointer}
+.mbtn[aria-pressed=true]{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+esp-web-install-button{--esp-tools-button-color:var(--acc);--esp-tools-button-text-color:var(--acc-fg);--esp-tools-button-border-radius:8px}
+code{background:var(--well);padding:1px 5px;border-radius:4px}.card ol{padding-left:1.2rem;color:var(--mut)}
+.board .ph svg{height:118px;width:118px}
+.fcrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.2rem 0 1rem}
+#fc-go:disabled{opacity:.55;cursor:default}
+#fc-status{margin:1rem 0}#fc-status p{margin:.4rem 0}#fc-bar{width:100%;accent-color:var(--acc)}
+#fc-log{max-height:14rem;overflow:auto;background:var(--well);border-radius:var(--radius-md);padding:.6rem .8rem;font-size:.78rem;white-space:pre-wrap;word-break:break-word}
+pre{background:var(--well);border-radius:var(--radius-md);padding:.7rem .9rem;overflow-x:auto;font-size:.85rem}pre code{padding:0;background:none}
+.card table td,.card table th{text-align:left;padding:.4rem .6rem}ul,ol{padding-left:1.2rem}
+.pads{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;margin:.6rem 0 1rem}
+.pads figure{margin:0;flex:.94 1 240px}.pads figure+figure{flex:1.16 1 280px}
+.pads a{display:block;background:#fff;border-radius:var(--radius-lg);overflow:hidden}.pads img{display:block;width:100%;height:auto}
+.pads figcaption{color:var(--mut);font-size:.88rem;margin-top:.4rem}
+.chip{margin:.6rem 0 1rem;max-width:360px}.chip img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}.chip figcaption{color:var(--mut);font-size:.88rem;margin-top:.4rem}
+</style>
+</head>
+<body data-doc="flash-f405mini">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="bar">
+<a class="brand" href="../../" aria-label="FPVitt"><span>FPVitt</span></a>
+<nav class="tabs" aria-label="Pages"><a href="../en/index.html">RecLink</a><a href="../en/quick-start.html"><span class="en">Quick start</span><span class="it">Guida rapida</span></a><a href="../en/user-guide.html"><span class="en">User guide</span><span class="it">Guida utente</span></a><a href="../en/the-board.html"><span class="en">The board</span><span class="it">La scheda</span></a><a href="fc-mod.html" aria-current="page"><span class="en">FC mod</span><span class="it">Mod FC</span></a><a href="./"><span class="en">Install firmware</span><span class="it">Installa firmware</span></a></nav>
+<div class="tools"><div class="seg" role="group" aria-label="Language"><a href="#" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="#" hreflang="it" lang="it" data-lang="it">IT</a></div>
+<button class="icon theme-btn" type="button" title="Switch light / dark theme" aria-label="Switch light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+</div><div id="progress" aria-hidden="true"></div></header>
+<div class="layout">
+<main id="main" class="content">
+<div class="hero"><p class="eyebrow"><a href="fc-mod.html"><span class="en">FC mod</span><span class="it">Mod FC</span></a></p><h1>SpeedyBee F405 Mini</h1><p class="sub"><span class="en">Run RecLink on the flight controller's built-in ESP32, with no extra board. Two temporary wires, nothing left soldered.</span><span class="it">Fai girare RecLink sull'ESP32 integrato nel flight controller, senza schede aggiuntive. Due fili provvisori, nessuna saldatura che resta.</span></p></div>
+<div class="callout danger"><span class="tag"><span class="en">Experimental</span><span class="it">Sperimentale</span></span><p><span class="en">This is new and has been tried on one board. You work on a bare chip pin of your flight controller at your own risk; a mistake can damage it.</span><span class="it">È una novità, provata su una sola scheda. Lavori su un pin scoperto del chip del tuo flight controller a tuo rischio; un errore può danneggiarlo.</span></p></div>
+<div class="callout warn"><span class="tag"><span class="en">What you give up</span><span class="it">Cosa perdi</span></span><p><span class="en">RecLink replaces SpeedyBee's wireless firmware: the SpeedyBee app no longer connects over Bluetooth or Wi-Fi (no wireless setup or blackbox download). Flying, USB with Betaflight and the battery LEDs keep working.</span><span class="it">RecLink sostituisce il firmware wireless di SpeedyBee: l'app SpeedyBee non si collega più via Bluetooth o Wi-Fi (niente configurazione o download blackbox senza fili). Volo, USB con Betaflight e LED della batteria continuano a funzionare.</span></p></div>
+<h2 class="plain" id="need"><span class="en">What you need</span><span class="it">Cosa serve</span></h2>
+<ul><li><span class="en">SpeedyBee F405 Mini with Betaflight 2025.12 or newer.</span><span class="it">SpeedyBee F405 Mini con Betaflight 2025.12 o successivo.</span></li><li><span class="en">2 wires, a fine probe and a resistor between 330 ohm and 1 kohm.</span><span class="it">2 fili, un puntale sottile e una resistenza tra 330 ohm e 1 kohm.</span></li><li><span class="en">A computer with Chrome or Edge.</span><span class="it">Un computer con Chrome o Edge.</span></li></ul>
+<h2 class="plain" id="solder"><span class="en">1. Add two temporary wires</span><span class="it">1. Aggiungi due fili provvisori</span></h2>
+<p><span class="en">Remove the propellers and unpower the flight controller. They are only needed for the backup and the first flash.</span><span class="it">Togli le eliche e spegni il flight controller. Servono solo per il backup e il primo flash.</span></p>
+<div class="card"><table><thead><tr><th><span class="en">ESP32 pad</span><span class="it">Piazzola ESP32</span></th><th><span class="en">Flight controller pad</span><span class="it">Piazzola del flight controller</span></th></tr></thead><tbody><tr><td><b>TX0</b></td><td><b>R3</b></td></tr><tr><td><b>RX0</b></td><td><b>T3</b></td></tr></tbody></table></div>
+<h2 class="plain" id="download"><span class="en">2. Download mode</span><span class="it">2. Modalità download</span></h2>
+<p><span class="en">The chip waits for new firmware only if its <b>pin 15 (GPIO9)</b> is at ground when it gets power. This pin has no pad: count the chip's pins counter-clockwise, starting from the dot. The BOOT button on the board belongs to the flight controller's own processor, not to the ESP32.</span><span class="it">Il chip aspetta un nuovo firmware solo se il suo <b>pin 15 (GPIO9)</b> è a massa quando riceve alimentazione. Questo pin non ha una piazzola: conta i pin del chip in senso antiorario partendo dal puntino. Il pulsante BOOT sulla scheda appartiene al processore del flight controller, non all'ESP32.</span></p>
+<figure class="chip"><img src="img/f405mini-pin15.svg" width="360" height="340" alt="Pin 15 of the ESP32-C3, seventh along the bottom edge when the dot is at top left"><figcaption><span class="en">The ESP32-C3 with its dot at the top left. Turn the drawing to match the dot on your board.</span><span class="it">L'ESP32-C3 con il puntino in alto a sinistra. Ruota il disegno in base al puntino della tua scheda.</span></figcaption></figure>
+<ol><li><span class="en">Unplug USB (and the battery).</span><span class="it">Stacca la USB (e la batteria).</span></li><li><span class="en">Connect the probe to GND through the resistor and rest its tip on pin 15.</span><span class="it">Collega il puntale a GND attraverso la resistenza e appoggia la punta sul pin 15.</span></li><li><span class="en">Plug in USB, wait 5 seconds, then take the probe away.</span><span class="it">Collega la USB, aspetta 5 secondi, poi togli il puntale.</span></li></ol>
+<div class="callout danger"><span class="tag"><span class="en">Careful</span><span class="it">Attenzione</span></span><p><span class="en">Always use the resistor, and do not touch pin 14 next to it at the same time.</span><span class="it">Usa sempre la resistenza, e non toccare insieme il pin 14 accanto.</span></p></div>
+<p><span class="en">In download mode the battery LEDs play no animation.</span><span class="it">In modalità download i LED della batteria non fanno animazioni.</span></p>
+<h2 class="plain" id="backup"><span class="en">3. Back up the original firmware</span><span class="it">3. Salva il firmware originale</span></h2>
+<p><span class="en">This is the only way back to SpeedyBee's firmware, and each board needs its own copy. It takes about 20 minutes.</span><span class="it">È l'unico modo per tornare al firmware SpeedyBee, e ogni scheda ha bisogno della sua copia. Servono circa 20 minuti.</span></p>
+<ol><li><span class="en">Put the chip in download mode (step 2).</span><span class="it">Metti il chip in modalità download (passo 2).</span></li><li><span class="en">Open the Betaflight CLI, type <code>serialpassthrough uart3 115200 rxtx none</code>, then close Betaflight <b>without</b> typing <code>exit</code>.</span><span class="it">Apri la CLI di Betaflight, scrivi <code>serialpassthrough uart3 115200 rxtx none</code>, poi chiudi Betaflight <b>senza</b> scrivere <code>exit</code>.</span></li><li><span class="en">Install the flashing tool (<code>pip install esptool</code>) and run this, with your port in place of <code>PORT</code>:</span><span class="it">Installa lo strumento (<code>pip install esptool</code>) ed esegui questo comando, con la tua porta al posto di <code>PORT</code>:</span></li></ol>
+<pre><code>python -m esptool --chip esp32c3 --port PORT --baud 115200 --before no_reset --after no_reset --no-stub read_flash 0 0x400000 speedybee-backup.bin</code></pre>
+<p><span class="en">Keep the file private: it can contain the board's Wi-Fi password and Bluetooth keys. When it finishes, unplug the flight controller.</span><span class="it">Tieni il file per te: può contenere la password Wi-Fi e le chiavi Bluetooth della scheda. Alla fine, scollega il flight controller.</span></p>
+<h2 class="plain" id="flash"><span class="en">4. Flash RecLink</span><span class="it">4. Carica RecLink</span></h2>
+<p><span class="en">Put the chip in download mode again (step 2), then go to the installer, choose <b>SpeedyBee F405 Mini</b> and press the button. The page checks the board, starts passthrough and writes the firmware. Do not use <code>erase_flash</code>.</span><span class="it">Rimetti il chip in modalità download (passo 2), poi vai all'installer, scegli <b>SpeedyBee F405 Mini</b> e premi il pulsante. La pagina controlla la scheda, avvia il passthrough e scrive il firmware. Non usare <code>erase_flash</code>.</span></p>
+<p><a class="btn" href="./?fc=speedybeef405mini#fc"><span class="en">Open the installer</span><span class="it">Apri l'installer</span></a></p>
+<h2 class="plain" id="after"><span class="en">5. First start</span><span class="it">5. Primo avvio</span></h2>
+<p><span class="en">Unplug the flight controller, check that nothing touches pin 15 and plug it back in. The four battery LEDs play a short animation; with a battery connected they then show its level. Join the <b>RECLINK-XXXX</b> Wi-Fi (password <code>reclinkfpv</code>) and open <b>http://10.0.0.1</b>.</span><span class="it">Scollega il flight controller, controlla che nulla tocchi il pin 15 e ricollegalo. I quattro LED della batteria fanno una breve animazione; con una batteria collegata ne mostrano poi il livello. Collegati al Wi-Fi <b>RECLINK-XXXX</b> (password <code>reclinkfpv</code>) e apri <b>http://10.0.0.1</b>.</span></p>
+<p><span class="en">Betaflight needs no change: the board ships with UART4, the one wired to the ESP32, set to MSP. If the portal shows no flight controller, type this in the CLI:</span><span class="it">In Betaflight non serve cambiare nulla: la scheda esce di fabbrica con la UART4, quella collegata all'ESP32, impostata su MSP. Se il portale non vede il flight controller, scrivi nella CLI:</span></p>
+<pre><code>serial UART4 1 115200 57600 0 115200
+save</code></pre>
+<p><span class="en">Once it works, remove the two wires. Later updates go through the portal. The board has no button RecLink can use, so the portal is always on while the quad is disarmed.</span><span class="it">Quando funziona, togli i due fili. Gli aggiornamenti successivi si fanno dal portale. La scheda non ha un pulsante utilizzabile da RecLink, quindi il portale è sempre attivo quando il quad è disarmato.</span></p>
+<h2 class="plain" id="restore"><span class="en">Going back to SpeedyBee's firmware</span><span class="it">Tornare al firmware SpeedyBee</span></h2>
+<p><span class="en">Put the two wires back, enter download mode, start passthrough as in step 3, then write your backup. This has not been tried yet.</span><span class="it">Rimetti i due fili, entra in modalità download, avvia il passthrough come al passo 3, poi scrivi il tuo backup. Non è ancora stato provato.</span></p>
+<pre><code>python -m esptool --chip esp32c3 --port PORT --baud 115200 --before no_reset --after no_reset --no-stub write_flash 0 speedybee-backup.bin</code></pre>
+</main>
+</div>
+<footer class="site-foot"><div><span>Firmware 0.5.3 (pre-release) · Betaflight 2025.12+</span><a href="https://github.com/FPVitt/RecLink">Source on GitHub</a><a href="https://github.com/FPVitt/RecLink/blob/main/LICENSE" target="_blank" rel="noopener"><span class="en">Free software · GPL-3.0</span><span class="it">Software libero · GPL-3.0</span></a><a href="#top" class="to-top">Back to top</a></div></footer>
+<script src="../assets/stats.js" defer></script>
+<script src="../assets/site.js?v=4d9bf5c4" defer></script>
+<script>
+(function(){
+var L='en';try{L=localStorage.getItem('rl-lang')}catch(e){}
+if(L!=='en'&&L!=='it')L=(function(){var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<a.length;i++){if(/^it\b/i.test(a[i]))return 'it';if(/^en\b/i.test(a[i]))return 'en';}return 'en';})();
+var segs=document.querySelectorAll('.seg a[data-lang]');
+function setL(l){L=l;document.documentElement.lang=l;segs.forEach(function(a){if(a.dataset.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});try{localStorage.setItem('rl-lang',l)}catch(e){}}
+segs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setL(a.dataset.lang)})});setL(L);
+})();
+</script>
+</body></html>

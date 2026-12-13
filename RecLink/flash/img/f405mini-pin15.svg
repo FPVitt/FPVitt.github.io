@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" width="720" height="680" role="img" aria-label="ESP32-C3 chip seen from above, dot at top left: pin 15 is the seventh pin along the bottom edge">
+  <rect width="360" height="340" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" font-size="13" fill="#333">
+    <g fill="#b9bfc6">
+      <path d="M64 70h26v10H64zm0 20h26v10H64zm0 20h26v10H64zm0 20h26v10H64zm0 20h26v10H64zm0 20h26v10H64zm0 20h26v10H64zm0 20h26v10H64z"/>
+      <path d="M270 70h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26zm0 20h26v10h-26z"/>
+      <path d="M105 29h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10z"/>
+      <path d="M105 245h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10zm20 0h10v26h-10z"/>
+      <path d="M245 245h10v26h-10z"/>
+    </g>
+    <path d="M225 245h10v26h-10z" fill="#e5484d"/>
+    <rect x="90" y="55" width="180" height="190" rx="6" fill="#20262d"/>
+    <circle cx="112" cy="77" r="8" fill="#fff"/>
+    <text x="180" y="145" fill="#fff" text-anchor="middle" font-size="18">ESP32-C3</text>
+    <text x="180" y="168" fill="#aab4bd" text-anchor="middle">seen from above</text>
+    <text x="54" y="80" text-anchor="end">1</text><text x="54" y="220" text-anchor="end">8</text>
+    <text x="110" y="290" text-anchor="middle">9</text>
+    <text x="210" y="290" text-anchor="middle" fill="#8a6100">14</text>
+    <text x="230" y="290" text-anchor="middle" fill="#c62a2f" font-weight="700">15</text>
+    <text x="250" y="290" text-anchor="middle">16</text>
+    <path d="M230 298v18" stroke="#c62a2f" stroke-width="2" fill="none"/>
+    <text x="230" y="332" text-anchor="middle" fill="#c62a2f" font-weight="700">pin 15 = GPIO9</text>
+    <text x="112" y="22" text-anchor="middle">dot</text>
+    <path d="M112 26v40" stroke="#888" stroke-width="1" fill="none"/>
+  </g>
+</svg>

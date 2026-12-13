@@ -3,7 +3,7 @@
 //   1. open the flight controller's serial port, enter the Betaflight CLI and read board_name;
 //   2. start `serialpassthrough` to the UART the user soldered the chip to;
 //   3. talk to the chip's ROM bootloader through it (esptool-js), without any DTR/RTS reset --
-//      those lines do not reach the chip, so the user puts it in download mode by hand (the BOOT pad, GPIO0).
+//      those lines do not reach the chip, so the user puts it in download mode by hand.
 const ESPTOOL_URL = 'https://unpkg.com/esptool-js@0.7.1/bundle.js';
 
 // Supported flight controllers. `boards` are Betaflight board_name values.
@@ -15,6 +15,24 @@ const FCS = {
     chip: 'ESP32-S3',
     photo: 'img/speedybee-f7v3.webp',
     image: v => 'reclink-speedybee-f7v3-' + v + '.bin',
+    passthrough: '',
+    handshake: true,                   // a running RecLink restarts into download mode when asked
+    enter: ['hold BOOT to GND, plug it back in', 'tieni BOOT a GND, ricollegalo'],
+    done: ['Done. Disconnect BOOT, unplug the flight controller and plug it back in. Then set up UART{u} (see below).',
+           'Fatto. Scollega BOOT, scollega il flight controller e ricollegalo. Poi configura la UART{u} (vedi sotto).'],
+  },
+  speedybeef405mini: {
+    name: 'SpeedyBee F405 Mini',
+    boards: ['SPEEDYBEEF405MINI'],
+    uarts: ['3'],                      // UART4 is already taken by the ESP itself
+    chip: 'ESP32-C3',
+    photo: 'img/speedybee-f405mini.svg',
+    image: v => 'reclink-speedybee-f405mini-' + v + '.bin',
+    passthrough: ' rxtx none',         // ignore DTR, which this board uses for something else
+    romOnly: true,                     // this passthrough corrupts the large blocks of the flasher stub
+    enter: ['plug it back in while holding pin 15 (GPIO9) to GND', 'ricollegalo tenendo il pin 15 (GPIO9) a GND'],
+    done: ['Done. Unplug the flight controller, make sure nothing touches pin 15, and plug it back in. The battery LEDs play an animation.',
+           'Fatto. Scollega il flight controller, controlla che nulla tocchi il pin 15 e ricollegalo. I LED della batteria fanno un’animazione.'],
   },
 };
 
@@ -113,11 +131,6 @@ async function startPassthrough(port, wanted, uart, ui) {
     await cli.send('board_name\r\n');
     const m = await cli.waitFor(/board_name[ \t]+([A-Za-z0-9_-]+)\s*\n/, 3000);
     if (!m) {
-      if (wanted === 'auto') {
-        throw new FlashError('no-cli',
-          'The flight controller didn’t answer. Close Betaflight, unplug it, hold BOOT to GND, plug it back in and try again.',
-          'Il flight controller non risponde. Chiudi Betaflight, scollegalo, tieni BOOT a GND, ricollegalo e riprova.');
-      }
       // Passthrough may still be active from an earlier attempt: try the chip directly.
       ui.log('No CLI answer; assuming passthrough is already active.');
       return wanted;
@@ -125,7 +138,7 @@ async function startPassthrough(port, wanted, uart, ui) {
     const board = m[1].toUpperCase();
     ui.log('Flight controller: ' + board);
     const key = Object.keys(FCS).find(k => FCS[k].boards.includes(board));
-    if (!key || (wanted !== 'auto' && key !== wanted)) {
+    if (key !== wanted) {
       await cli.send('exit\r\n');    // reboots the flight controller out of the CLI; nothing was changed
       throw new FlashError('unsupported',
         'This flight controller reports “' + board + '”, which doesn’t match a supported board. Nothing was flashed.',
@@ -135,7 +148,7 @@ async function startPassthrough(port, wanted, uart, ui) {
     ui.step(t('Found ' + FCS[key].name + '. Starting passthrough on UART' + uart + '…',
       'Trovato ' + FCS[key].name + '. Avvio del passthrough sulla UART' + uart + '…'));
     cli.text = '';
-    await cli.send('serialpassthrough uart' + uart + ' 115200\r\n');
+    await cli.send('serialpassthrough uart' + uart + ' 115200' + FCS[key].passthrough + '\r\n');
     if (!await cli.waitFor(/Forwarding/, 3000)) {
       ui.log(cli.text.trim());
       throw new FlashError('passthrough',
@@ -191,13 +204,14 @@ async function writeChip(port, esptool, fc, uart, image, ui) {
       transport, baudrate: 115200, romBaudrate: 115200,
       terminal: { clean() {}, writeLine: s => ui.log(s), write: s => ui.log(s) },
     });
+    if (fc.romOnly) useRomLoader(loader);
     try {
       await loader.main('no_reset');
     } catch (e) {
       ui.log(String(e && e.message || e));
       throw new FlashError('no-chip',
-        'The Wi-Fi chip didn’t answer. Check that you soldered to UART' + uart + '. Unplug the flight controller, hold BOOT to GND, plug it back in and try again. If it still fails, swap the two UART' + uart + ' wires.',
-        'Il chip Wi-Fi non risponde. Controlla di aver saldato sulla UART' + uart + '. Scollega il flight controller, tieni BOOT a GND, ricollegalo e riprova. Se non funziona ancora, inverti i due fili della UART' + uart + '.');
+        'The Wi-Fi chip didn’t answer. Check that you soldered to UART' + uart + '. Unplug the flight controller, ' + fc.enter[0] + ' and try again. If it still fails, swap the two UART' + uart + ' wires.',
+        'Il chip Wi-Fi non risponde. Controlla di aver saldato sulla UART' + uart + '. Scollega il flight controller, ' + fc.enter[1] + ' e riprova. Se non funziona ancora, inverti i due fili della UART' + uart + '.');
     }
     if (loader.chip.CHIP_NAME !== fc.chip) {
       throw new FlashError('wrong-chip',
@@ -209,7 +223,7 @@ async function writeChip(port, esptool, fc, uart, image, ui) {
     await loader.writeFlash({
       fileArray: [{ data: image, address: 0 }],
       flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep',
-      eraseAll: false, compress: true,
+      eraseAll: false, compress: !fc.romOnly,
       calculateMD5Hash: md5,
       reportProgress: (i, done, total) => ui.progress(done / total),
     });
@@ -218,12 +232,27 @@ async function writeChip(port, esptool, fc, uart, image, ui) {
   }
 }
 
+// What `esptool.py --no-stub` does: keep the chip's ROM loader and write 1 KB blocks. esptool-js has no
+// option for it, so three things are set here: the SPI flash is attached by hand, the block size is
+// the ROM's, and the ROM's checksum (32 text characters, not 16 bytes) is read back as text.
+function useRomLoader(loader) {
+  loader.runStub = async function () {
+    await this.checkCommand('configure SPI flash pins', this.ESP_SPI_ATTACH, new Uint8Array(8));
+    this.FLASH_WRITE_SIZE = 0x400;
+    return this.chip;
+  };
+  const md5sum = loader.flashMd5sum.bind(loader);
+  loader.flashMd5sum = async (addr, size) => {
+    const hex = await md5sum(addr, size);
+    return hex.length === 64 ? String.fromCharCode(...hex.match(/../g).map(b => parseInt(b, 16))) : hex;
+  };
+}
+
 async function run(ui, wanted, uart, version) {
   const port = await navigator.serial.requestPort();   // must be first: needs the click
   ui.step(t('Downloading the firmware…', 'Download del firmware…'));
-  // Only one board is supported today, so the image is known before detection. Fetch it and the
-  // flashing library now, before the flight controller is put in passthrough.
-  const imageName = FCS[wanted === 'auto' ? Object.keys(FCS)[0] : wanted].image(version);
+  // Fetch the image and the flashing library now, before the flight controller is put in passthrough.
+  const imageName = FCS[wanted].image(version);
   let image, esptool;
   try {
     const r = await fetch(imageName);
@@ -247,7 +276,7 @@ async function run(ui, wanted, uart, version) {
   }
   try {
     const key = await startPassthrough(port, wanted, uart, ui);
-    await enterDownload(port, ui);
+    if (FCS[key].handshake) await enterDownload(port, ui);
     await writeChip(port, esptool, FCS[key], uart, image, ui);
   } finally {
     try { await port.close(); } catch (e) { /* unplugged */ }
@@ -267,19 +296,24 @@ if (root && button) {
     button.disabled = true;
     $('fc-nosupport').hidden = false;
   }
-  const auto = $('fc-sel').options[0];          // <option> can't hold the page's two-language spans
-  const label = () => { auto.textContent = t('Auto-detect', 'Rileva automaticamente'); };
-  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  label();
-  // The card shows the chosen flight controller (the first one while on auto-detect).
-  $('fc-sel').addEventListener('change', () => showPhoto($('fc-sel').value));
-  showPhoto($('fc-sel').value);                 // the browser may restore the last choice
+  // The chosen flight controller sets the card's picture and, where only one UART can be used, the UART.
+  const chosen = () => {
+    const fc = FCS[$('fc-sel').value], sel = $('fc-uart');
+    showPhoto($('fc-sel').value);
+    let saved = '';
+    try { saved = localStorage.getItem('rl-fc-uart') || ''; } catch (e) { /* private mode */ }
+    sel.value = fc.uarts.length === 1 ? fc.uarts[0] : (fc.uarts.includes(saved) ? saved : '');
+    sel.disabled = fc.uarts.length === 1;
+  };
+  $('fc-sel').addEventListener('change', chosen);
+  chosen();                                     // the browser may restore the last choice
   let busy = false;
   window.addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
   button.addEventListener('click', async () => {
     if (busy) return;
     const uart = $('fc-uart').value;
-    if (!Object.values(FCS).some(f => f.uarts.includes(uart))) {   // before anything touches the port
+    const fc = FCS[$('fc-sel').value];
+    if (!fc.uarts.includes(uart)) {             // before anything touches the port
       box.hidden = false;
       bar.hidden = true;
       stepEl.textContent = t('First choose the UART you soldered the wires to.', 'Scegli prima la UART su cui hai saldato i fili.');
@@ -298,10 +332,10 @@ if (root && button) {
     track('flash/fc/start/' + wanted + '/uart' + uart);
     try {
       $('fc-uart').disabled = true;
+      $('fc-sel').disabled = true;
       await run(ui, wanted, uart, root.dataset.version);
       ui.progress(1);
-      ui.step(t('Done. Disconnect BOOT, unplug the flight controller and plug it back in. Then set up UART' + uart + ' (see below).',
-        'Fatto. Scollega BOOT, scollega il flight controller e ricollegalo. Poi configura la UART' + uart + ' (vedi sotto).'));
+      ui.step(t(fc.done[0], fc.done[1]).replace('{u}', uart));
       stepEl.className = 'ok';
       track('flash/fc/done');
     } catch (e) {
@@ -311,15 +345,16 @@ if (root && button) {
         const known = e instanceof FlashError;
         if (!known) ui.log(String(e && e.stack || e));
         stepEl.textContent = known ? t(e.message, e.it)
-          : t('Flashing failed. Unplug the flight controller, hold BOOT to GND, plug it back in and try again.',
-            'Flash non riuscito. Scollega il flight controller, tieni BOOT a GND, ricollegalo e riprova.');
+          : t('Flashing failed. Unplug the flight controller, ' + fc.enter[0] + ' and try again.',
+            'Flash non riuscito. Scollega il flight controller, ' + fc.enter[1] + ' e riprova.');
         stepEl.className = 'bad';
         track('flash/fc/error/' + (known ? e.code : 'other'));
       }
     } finally {
       busy = false;
       button.disabled = false;
-      $('fc-uart').disabled = false;
+      $('fc-sel').disabled = false;
+      $('fc-uart').disabled = fc.uarts.length === 1;
     }
   });
 }
