@@ -36,6 +36,8 @@ const FCS = {
   },
 };
 
+const ENTER = ['hold BOOT to GND, plug it back in', 'tieni BOOT a GND, ricollegalo'];   // the same on every board so far
+
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const t = (en, it) => (document.documentElement.lang === 'it' ? it : en);
@@ -118,9 +120,12 @@ function showPhoto(key) {
   $('fc-photo').alt = fc.name;
 }
 
-// Returns the key in FCS of the connected flight controller and leaves it in passthrough.
-async function startPassthrough(port, wanted, uart, ui) {
+// Reads the flight controller's board name and checks it against the user's choice ('auto' = take whatever is
+// found), gets the matching firmware, and leaves the flight controller in passthrough. Every check runs before
+// anything is written; a refusal leaves the CLI with `exit`, which restarts the flight controller unchanged.
+async function startPassthrough(port, wanted, uart, version, ui) {
   const cli = new Cli(port);
+  let inCli = false;
   try {
     ui.step(t('Talking to the flight controller…', 'Comunicazione con il flight controller…'));
     await cli.send('#');             // enters the CLI (Betaflight waits 100 ms before acting on it)
@@ -131,33 +136,69 @@ async function startPassthrough(port, wanted, uart, ui) {
     await cli.send('board_name\r\n');
     const m = await cli.waitFor(/board_name[ \t]+([A-Za-z0-9_-]+)\s*\n/, 3000);
     if (!m) {
-      // Passthrough may still be active from an earlier attempt: try the chip directly.
+      if (wanted === 'auto') {
+        throw new FlashError('no-cli',
+          'The flight controller didn’t answer, so it couldn’t be detected. Close Betaflight, unplug the flight controller, ' + ENTER[0] + ' and try again.',
+          'Il flight controller non risponde, quindi non è stato possibile rilevarlo. Chiudi Betaflight, scollega il flight controller, ' + ENTER[1] + ' e riprova.');
+      }
+      // Passthrough may still be active from an earlier attempt: try the chip directly. The chip type is
+      // still checked before writing.
       ui.log('No CLI answer; assuming passthrough is already active.');
-      return wanted;
+      return { key: wanted, uart, image: await fetchImage(wanted, version) };
     }
+    inCli = true;
     const board = m[1].toUpperCase();
     ui.log('Flight controller: ' + board);
     const key = Object.keys(FCS).find(k => FCS[k].boards.includes(board));
-    if (key !== wanted) {
-      await cli.send('exit\r\n');    // reboots the flight controller out of the CLI; nothing was changed
+    if (!key) {
       throw new FlashError('unsupported',
-        'This flight controller reports “' + board + '”, which doesn’t match a supported board. Nothing was flashed.',
-        'Questo flight controller si identifica come “' + board + '”, che non corrisponde a una scheda supportata. Non è stato caricato nulla.');
+        'This flight controller reports “' + board + '”, which is not a supported board. Nothing was flashed.',
+        'Questo flight controller si identifica come “' + board + '”, che non è una scheda supportata. Non è stato caricato nulla.');
+    }
+    const fc = FCS[key];
+    if (wanted !== 'auto' && key !== wanted) {
+      throw new FlashError('mismatch',
+        'You chose ' + FCS[wanted].name + ', but the connected flight controller is a ' + fc.name + '. Nothing was flashed. Choose ' + fc.name + ' or Auto-detect, check its wiring and try again.',
+        'Hai scelto ' + FCS[wanted].name + ', ma il flight controller collegato è una ' + fc.name + '. Non è stato caricato nulla. Scegli ' + fc.name + ' o il rilevamento automatico, controlla i collegamenti e riprova.');
     }
     showPhoto(key);
-    ui.step(t('Found ' + FCS[key].name + '. Starting passthrough on UART' + uart + '…',
-      'Trovato ' + FCS[key].name + '. Avvio del passthrough sulla UART' + uart + '…'));
+    ui.detected(key);
+    const port_uart = fc.uarts.length === 1 ? fc.uarts[0] : uart;
+    if (!fc.uarts.includes(port_uart)) {
+      throw new FlashError('no-uart',
+        'Found a ' + fc.name + '. Choose the UART you soldered the wires to, then press the button again.',
+        'Trovata una ' + fc.name + '. Scegli la UART su cui hai saldato i fili, poi premi di nuovo il pulsante.');
+    }
+    const image = await fetchImage(key, version);
+    ui.step(t('Found ' + fc.name + '. Starting passthrough on UART' + port_uart + '…',
+      'Trovato ' + fc.name + '. Avvio del passthrough sulla UART' + port_uart + '…'));
     cli.text = '';
-    await cli.send('serialpassthrough uart' + uart + ' 115200' + FCS[key].passthrough + '\r\n');
+    await cli.send('serialpassthrough uart' + port_uart + ' 115200' + fc.passthrough + '\r\n');
     if (!await cli.waitFor(/Forwarding/, 3000)) {
       ui.log(cli.text.trim());
       throw new FlashError('passthrough',
-        'Passthrough didn’t start. Unplug the flight controller and try again.',
-        'Il passthrough non si è avviato. Scollega il flight controller e riprova.');
+        'Passthrough didn’t start on UART' + port_uart + '. Unplug the flight controller and try again.',
+        'Il passthrough sulla UART' + port_uart + ' non si è avviato. Scollega il flight controller e riprova.');
     }
-    return key;
+    inCli = false;
+    return { key, uart: port_uart, image };
   } finally {
+    if (inCli) { try { await cli.send('exit\r\n'); } catch (e) { /* unplugged */ } }
     await cli.close();
+  }
+}
+
+async function fetchImage(key, version) {
+  try {
+    const r = await fetch(FCS[key].image(version));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const image = new Uint8Array(await r.arrayBuffer());
+    if (image[0] !== 0xe9) throw new Error('not a firmware image');
+    return image;
+  } catch (e) {
+    throw new FlashError('download',
+      'Couldn’t download the version ' + version + ' firmware for the ' + FCS[key].name + '. Check your internet connection, or pick a newer version.',
+      'Impossibile scaricare il firmware ' + version + ' per ' + FCS[key].name + '. Controlla la connessione, o scegli una versione più recente.');
   }
 }
 
@@ -215,9 +256,10 @@ async function writeChip(port, esptool, fc, uart, image, ui) {
     }
     if (loader.chip.CHIP_NAME !== fc.chip) {
       throw new FlashError('wrong-chip',
-        'Found a ' + loader.chip.CHIP_NAME + ', expected a ' + fc.chip + '. Nothing was flashed.',
+        'Found an ' + loader.chip.CHIP_NAME + ', expected an ' + fc.chip + '. Nothing was flashed.',
         'Trovato un ' + loader.chip.CHIP_NAME + ', atteso un ' + fc.chip + '. Non è stato caricato nulla.');
     }
+    ui.writing = true;
     ui.step(t('Writing the firmware. This takes a few minutes; don’t unplug anything.',
       'Scrittura del firmware. Servono alcuni minuti; non scollegare nulla.'));
     await loader.writeFlash({
@@ -250,21 +292,15 @@ function useRomLoader(loader) {
 
 async function run(ui, wanted, uart, version) {
   const port = await navigator.serial.requestPort();   // must be first: needs the click
-  ui.step(t('Downloading the firmware…', 'Download del firmware…'));
-  // Fetch the image and the flashing library now, before the flight controller is put in passthrough.
-  const imageName = FCS[wanted].image(version);
-  let image, esptool;
+  ui.step(t('Loading the flashing tool…', 'Caricamento dello strumento di flash…'));
+  let esptool;
   try {
-    const r = await fetch(imageName);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    image = new Uint8Array(await r.arrayBuffer());
-    if (image[0] !== 0xe9) throw new Error('not a firmware image');
-    esptool = await import(ESPTOOL_URL);
+    esptool = await import(ESPTOOL_URL);        // before the flight controller is touched
   } catch (e) {
     ui.log(String(e && e.message || e));
     throw new FlashError('download',
-      'Couldn’t download the firmware or the flashing tool. Check your internet connection and try again.',
-      'Impossibile scaricare il firmware o lo strumento di flash. Controlla la connessione e riprova.');
+      'Couldn’t download the flashing tool. Check your internet connection and try again.',
+      'Impossibile scaricare lo strumento di flash. Controlla la connessione e riprova.');
   }
   try {
     await port.open({ baudRate: 115200 });
@@ -275,9 +311,11 @@ async function run(ui, wanted, uart, version) {
       'Impossibile aprire la porta. Chiudi Betaflight e gli altri programmi che la usano, poi riprova.');
   }
   try {
-    const key = await startPassthrough(port, wanted, uart, ui);
-    if (FCS[key].handshake) await enterDownload(port, ui);
-    await writeChip(port, esptool, FCS[key], uart, image, ui);
+    const found = await startPassthrough(port, wanted, uart, version, ui);
+    const fc = FCS[found.key];
+    if (fc.handshake) await enterDownload(port, ui);
+    await writeChip(port, esptool, fc, found.uart, found.image, ui);
+    return found;
   } finally {
     try { await port.close(); } catch (e) { /* unplugged */ }
   }
@@ -287,24 +325,45 @@ const root = $('p-fc');
 const button = $('fc-go');
 if (root && button) {
   const stepEl = $('fc-step'), bar = $('fc-bar'), logEl = $('fc-log'), box = $('fc-status');
+  const pop = $('fc-pop');
+  const popup = (title, message) => {
+    $('fc-pop-t').textContent = title;
+    $('fc-pop-m').textContent = message;
+    if (pop.open) pop.close();
+    pop.showModal();
+  };
   const ui = {
+    writing: false,
     step(s) { stepEl.textContent = s; stepEl.className = ''; this.log('· ' + s); },
     log(s) { if (!s) return; logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; },
     progress(f) { bar.hidden = false; bar.value = f; },
+    detected(key) { root.dispatchEvent(new CustomEvent('rl-fc-detected', { detail: key })); },
+  };
+  // Every failure ends here: said in the status line and in a popup.
+  const fail = (message) => {
+    box.hidden = false;
+    stepEl.textContent = message;
+    stepEl.className = 'bad';
+    popup(ui.writing ? t('Flashing didn’t finish', 'Flash non completato') : t('Nothing was flashed', 'Non è stato caricato nulla'), message);
   };
   if (!('serial' in navigator)) {
     button.disabled = true;
     $('fc-nosupport').hidden = false;
   }
-  // The chosen flight controller sets the card's picture and, where only one UART can be used, the UART.
+  // The choice sets the card's picture and, where only one UART can be used, the UART.
+  const oneUart = () => (FCS[$('fc-sel').value] || {}).uarts?.length === 1;
   const chosen = () => {
     const fc = FCS[$('fc-sel').value], sel = $('fc-uart');
     showPhoto($('fc-sel').value);
     let saved = '';
     try { saved = localStorage.getItem('rl-fc-uart') || ''; } catch (e) { /* private mode */ }
-    sel.value = fc.uarts.length === 1 ? fc.uarts[0] : (fc.uarts.includes(saved) ? saved : '');
-    sel.disabled = fc.uarts.length === 1;
+    sel.value = oneUart() ? fc.uarts[0] : (!fc || fc.uarts.includes(saved) ? saved : '');
+    sel.disabled = oneUart();
   };
+  const auto = $('fc-sel').options[0];          // <option> can't hold the page's two-language spans
+  const label = () => { auto.textContent = t('Auto-detect', 'Rileva automaticamente'); };
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  label();
   $('fc-sel').addEventListener('change', chosen);
   chosen();                                     // the browser may restore the last choice
   let busy = false;
@@ -312,51 +371,53 @@ if (root && button) {
   button.addEventListener('click', async () => {
     if (busy) return;
     const uart = $('fc-uart').value;
-    const fc = FCS[$('fc-sel').value];
-    if (!fc.uarts.includes(uart)) {             // before anything touches the port
-      box.hidden = false;
-      bar.hidden = true;
-      stepEl.textContent = t('First choose the UART you soldered the wires to.', 'Scegli prima la UART su cui hai saldato i fili.');
-      stepEl.className = 'bad';
-      $('fc-uart').focus();
+    const wanted = $('fc-sel').value;
+    ui.writing = false;
+    logEl.textContent = '';
+    bar.hidden = true;
+    // With a named board the UART is checked before anything touches the port; with Auto-detect, after.
+    if (FCS[wanted] && !FCS[wanted].uarts.includes(uart)) {
+      fail(t('First choose the UART you soldered the wires to.', 'Scegli prima la UART su cui hai saldato i fili.'));
+      $('fc-uart').dataset.focus = '1';
       return;
     }
     busy = true;
     button.disabled = true;
     box.hidden = false;
-    bar.hidden = true;
-    logEl.textContent = '';
     stepEl.textContent = t('Pick the flight controller’s port…', 'Scegli la porta del flight controller…');
     stepEl.className = '';
-    const wanted = $('fc-sel').value;
-    track('flash/fc/start/' + wanted + '/uart' + uart);
+    track('flash/fc/start/' + wanted + '/uart' + (uart || 'none'));
     try {
       $('fc-uart').disabled = true;
       $('fc-sel').disabled = true;
-      await run(ui, wanted, uart, root.dataset.version);
+      const found = await run(ui, wanted, uart, root.dataset.version);
       ui.progress(1);
-      ui.step(t(fc.done[0], fc.done[1]).replace('{u}', uart));
+      ui.step(t(FCS[found.key].done[0], FCS[found.key].done[1]).replace('{u}', found.uart));
       stepEl.className = 'ok';
       track('flash/fc/done');
     } catch (e) {
-      if (e && e.name === 'NotFoundError') {
-        box.hidden = true;                       // the port picker was cancelled
+      if (e && e.name === 'NotFoundError') {    // the port picker was closed without a port
+        stepEl.textContent = t('No port was picked, nothing was flashed. If the flight controller isn’t listed, try another USB cable or port.',
+          'Nessuna porta scelta, non è stato caricato nulla. Se il flight controller non è in elenco, prova un altro cavo o un’altra porta USB.');
+        stepEl.className = 'bad';
       } else {
         const known = e instanceof FlashError;
         if (!known) ui.log(String(e && e.stack || e));
-        stepEl.textContent = known ? t(e.message, e.it)
-          : t('Flashing failed. Unplug the flight controller, ' + fc.enter[0] + ' and try again.',
-            'Flash non riuscito. Scollega il flight controller, ' + fc.enter[1] + ' e riprova.');
-        stepEl.className = 'bad';
+        fail(known ? t(e.message, e.it)
+          : ui.writing ? t('Writing the firmware failed, so it is incomplete. Unplug the flight controller, ' + ENTER[0] + ' and flash it again. The Log has the details.',
+            'La scrittura del firmware non è riuscita, quindi è incompleto. Scollega il flight controller, ' + ENTER[1] + ' e caricalo di nuovo. I dettagli sono nel Log.')
+          : t('Something went wrong. Unplug the flight controller, ' + ENTER[0] + ' and try again. The Log has the details.',
+            'Qualcosa è andato storto. Scollega il flight controller, ' + ENTER[1] + ' e riprova. I dettagli sono nel Log.'));
         track('flash/fc/error/' + (known ? e.code : 'other'));
       }
     } finally {
       busy = false;
       button.disabled = false;
       $('fc-sel').disabled = false;
-      $('fc-uart').disabled = fc.uarts.length === 1;
+      $('fc-uart').disabled = oneUart();
     }
   });
+  pop.addEventListener('close', () => { if ($('fc-uart').dataset.focus) { delete $('fc-uart').dataset.focus; $('fc-uart').focus(); } });
 }
 
 export { md5, enterDownload };
