@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RecLink guides · RecLink"><meta name="twitter:description" content="RecLink links your Betaflight flight controller to your GoPro or DJI Osmo. It runs on its own tiny custom board, on a common ESP32 dev board you may already have, or inside a supported flight controller with no extra board. It starts and stops recording from your radio, shows the camera status in your OSD and syncs the camera clock from GPS, without ever affecting how your quad flies."><meta name="twitter:image" content="https://fpvitt.github.io/RecLink/assets/og.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecLink", "applicationCategory": "DeveloperApplication", "operatingSystem": "ESP32 (ESP-IDF)", "softwareVersion": "0.5.3", "description": "RecLink links your Betaflight flight controller to your GoPro or DJI Osmo. It runs on its own tiny custom board, on a common ESP32 dev board you may already have, or inside a supported flight controller with no extra board. It starts and stops recording from your radio, shows the camera status in your OSD and syncs the camera clock from GPS, without ever affecting how your quad flies.", "url": "https://fpvitt.github.io/RecLink/en/", "image": "https://fpvitt.github.io/RecLink/assets/og.png", "downloadUrl": "https://github.com/FPVitt/RecLink/releases", "codeRepository": "https://github.com/FPVitt/RecLink", "license": "https://github.com/FPVitt/RecLink", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=d746b0a8">
+<link rel="stylesheet" href="../assets/site.css?v=acb45eba">
 </head>
 <body data-doc="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -93,7 +93,7 @@
     stop(); if(reduce) return;
     restartProg();
     tick=setInterval(function(){ sim=(sim+1)%600; paint(); },1000);
-    rot=setInterval(function(){ go((layout+1)%T.length); },7000);
+    rot=setInterval(function(){ go((layout+1)%T.length); },3500);
   }
   function stop(){ if(tick){clearInterval(tick);tick=null;} if(rot){clearInterval(rot);rot=null;} clearInterval(raf); if(anim){ anim=false; paint(); } }
   for(var d=0;d<dots.length;d++) dots[d].addEventListener('click',function(){ start(); go(+this.getAttribute('data-i')); });

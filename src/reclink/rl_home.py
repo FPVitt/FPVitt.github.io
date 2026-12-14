@@ -383,7 +383,7 @@ OSD_JS = r"""<script>
     stop(); if(reduce) return;
     restartProg();
     tick=setInterval(function(){ sim=(sim+1)%600; paint(); },1000);
-    rot=setInterval(function(){ go((layout+1)%T.length); },7000);
+    rot=setInterval(function(){ go((layout+1)%T.length); },3500);
   }
   function stop(){ if(tick){clearInterval(tick);tick=null;} if(rot){clearInterval(rot);rot=null;} clearInterval(raf); if(anim){ anim=false; paint(); } }
   for(var d=0;d<dots.length;d++) dots[d].addEventListener('click',function(){ start(); go(+this.getAttribute('data-i')); });

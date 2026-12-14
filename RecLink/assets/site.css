@@ -469,7 +469,7 @@ a.cam{display:block;color:inherit;text-decoration:none;transition:border-color .
 .osd-lines i{font-style:normal;color:#7dffb0;opacity:.55}
 .osd-screen.blip{animation:osdblip .5s ease-out}
 @keyframes osdblip{0%{filter:brightness(1.7) saturate(1.3)}100%{filter:none}}
-.osd-prog{position:absolute;left:0;bottom:0;height:3px;width:0;z-index:2;background:linear-gradient(90deg,transparent,var(--acc-ink));border-radius:0 2px 2px 0;animation:osdprog 7s linear forwards}
+.osd-prog{position:absolute;left:0;bottom:0;height:3px;width:0;z-index:2;background:linear-gradient(90deg,transparent,var(--acc-ink));border-radius:0 2px 2px 0;animation:osdprog 3.5s linear forwards}
 @keyframes osdprog{to{width:100%}}
 .osd-label{transition:opacity .18s}
 @media (prefers-reduced-motion:reduce){.osd-prog{display:none}.osd-screen.blip{animation:none}}
