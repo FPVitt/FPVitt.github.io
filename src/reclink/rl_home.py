@@ -115,11 +115,12 @@ C = {
              ("Flash it", "Install the firmware from your browser over USB."),
              ("Pair the camera", "Open the configurator and pair your GoPro or DJI."),
              ("Set your switches", "Pick when to record, build your zones, lay out the OSD.")],
-        brd_h="Runs on the board you have", brd_s="The same firmware runs on three kinds of board, and on supported flight controllers themselves. You do not need the custom RecLink board to use RecLink.",
+        brd_h="Runs on the board you have", brd_s="The same firmware runs on three kinds of board, and on the SpeedyBee F7 V3 and F405 Mini flight controllers themselves. You do not need the custom RecLink board to use RecLink.",
         brds=[("ESP32-C3", "RecLink board", "dev", "In development", "0.68 g and built to be light. Made for cinewhoops, small like a receiver, with four pads and nothing else."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supported", "A tiny, cheap and easy to find dev board. Flash it from your browser over USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supported", "The Waveshare ESP32-S3-Zero. Flash it from your browser over USB. Its RGB LED shows the status in colour."),
-              ("ESP32-S3 / C3", "Supported flight controllers", "sup", "No extra board", "RecLink runs on the ESP32 already inside the flight controller. Which ones, and how hard each mod is, are on the FC mod page.")],
+              ("ESP32-S3", "SpeedyBee F7 V3", "easy", "Easy mod", "No extra board: RecLink runs on the ESP32 already inside this flight controller, after a three-wire solder mod."),
+              ("ESP32-C3", "SpeedyBee F405 Mini", "hard", "Hard mod", "No extra board: RecLink runs on the ESP32 already inside this flight controller and already wired to it. Only the first flash needs three wires.")],
         brd_cta="Open the installer",
         rid_h="Remote ID: see other drones", rid_tag="New in 0.3.0", soon_tag="New in 0.3.0", soon_text="Remote ID · ⚠︎ Receive only",
         rid_s="The same tiny, lightweight board now also listens for the Remote ID of other drones in the air and warns you on your OSD, next to the camera control it already does. It is off until you switch it on.",
@@ -197,11 +198,12 @@ C = {
              ("Caricala", "Installa il firmware dal browser via USB."),
              ("Abbina la camera", "Apri il configuratore e abbina la GoPro o la DJI."),
              ("Imposta gli interruttori", "Scegli quando registrare, crea le zone, disegna l'OSD.")],
-        brd_h="Funziona sulla scheda che hai", brd_s="Lo stesso firmware funziona su tre tipi di scheda, e anche sui flight controller supportati. Non ti serve la scheda RecLink personalizzata per usare RecLink.",
+        brd_h="Funziona sulla scheda che hai", brd_s="Lo stesso firmware funziona su tre tipi di scheda, e anche sui flight controller SpeedyBee F7 V3 e F405 Mini. Non ti serve la scheda RecLink personalizzata per usare RecLink.",
         brds=[("ESP32-C3", "Scheda RecLink", "dev", "In sviluppo", "0,68 g e costruita per essere leggera. Pensata per i cinewhoop, piccola come un ricevitore, con quattro pad e nient'altro."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supportata", "Una scheda di sviluppo minuscola, economica e facile da trovare. Caricala dal browser via USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supportata", "La Waveshare ESP32-S3-Zero. Caricala dal browser via USB. Il suo LED RGB mostra lo stato a colori."),
-              ("ESP32-S3 / C3", "Flight controller supportati", "sup", "Senza schede", "RecLink gira sull'ESP32 che è già dentro il flight controller. Quali sono, e quanto è difficile ogni modifica, è nella pagina Mod FC.")],
+              ("ESP32-S3", "SpeedyBee F7 V3", "easy", "Mod facile", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, dopo una modifica a tre fili."),
+              ("ESP32-C3", "SpeedyBee F405 Mini", "hard", "Mod difficile", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, e già collegato. Solo il primo flash richiede tre fili.")],
         brd_cta="Apri l'installer",
         rid_h="Remote ID: vedere gli altri droni", rid_tag="Novità 0.3.0", soon_tag="Novità 0.3.0", soon_text="Remote ID · ⚠︎ Solo ricezione",
         rid_s="La stessa scheda minuscola e leggera ora ascolta anche il Remote ID degli altri droni in volo e ti avvisa nell'OSD, oltre al controllo della camera che già fa. Resta spento finché non lo attivi.",
@@ -284,11 +286,11 @@ def render(lang, ctx, cards_html):
            f'<h3 class="mx-h">{c["mx_h"]}</h3><div class="mx-wrap"><table class="mx"><thead><tr><th>{c["mx_cols"][0]}</th><th>{c["mx_cols"][1]}</th><th>{c["mx_cols"][2]}</th></tr></thead><tbody>{rows}</tbody></table></div>'
            f'<ul class="mx-leg">{legend}</ul></section>')
 
-    brd_imgs = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp")      # same order as c["brds"]
+    brd_imgs = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp", "hero-f405mini.webp")      # same order as c["brds"]
     brds = "".join(
         f'<article class="cam"><div class="cam-img"><img src="../assets/board/{img}" alt="{esc(n)}" width="640" height="640" loading="lazy" decoding="async"></div>'
         f'<div class="cam-top"><span class="brand-t">{esc(chip)}</span><span class="badge {BADGE_CLS[k]}">{esc(bt)}</span></div>'
-        f'<h3>' + (f'<a href="../flash/fc-mod.html">{esc(n)}</a>' if img == "hero-f7v3.webp" else esc(n)) + f'</h3><p>{esc(d)}</p></article>'
+        f'<h3>{esc(n)}</h3><p>{esc(d)}</p></article>'
         for (chip, n, k, bt, d), img in zip(c["brds"], brd_imgs))
     brd = (f'<section class="rl-sec" id="boards"><h2 class="sec">{c["brd_h"]}</h2><p class="sec-s">{c["brd_s"]}</p>'
            f'<div class="cams brds">{brds}</div><p class="cta-row"><a class="btn" href="../flash/">{ctx["icons"]["fw"]}{c["brd_cta"]}</a></p></section>')
