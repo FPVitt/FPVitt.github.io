@@ -57,7 +57,7 @@ NO = '<span class="cm no" title="{t}"><svg viewBox="0 0 16 16" aria-hidden="true
 C = {
     "en": dict(
         cta_fw="Install the firmware", cta_qs="Quick start",
-        stats=[("12", "camera models supported"), ("26", "custom OSD tokens"), ("6", "selectable camera presets, from one switch"), ("8", "drones identified at once, via Remote ID"), ("0.68 g", "custom board weight")],
+        stats=[("12", "camera models supported"), ("26", "custom OSD tokens"), ("6", "selectable camera presets, from one switch"), ("8", "drones identified at once, via Remote ID"), ("5", "boards supported and expanding")],
         act_h="How it works", act_s="Record on arm, read the camera on your OSD, and set it all up from your phone.",
         acts=[("rec", "Arm to record", "Recording starts the moment you arm, or from a radio switch, or both. Every command is checked against what the camera actually reports."),
               ("osd", "Status in your goggles", "Recording state, timers, battery, SD space and settings drawn on your Betaflight OSD, on four lines you design."),
@@ -98,7 +98,6 @@ C = {
                  ("Clock sync from FC GPS", UN, PA, "", "Blind: no read-back"),
                  ("Drone GPS position to camera", NO, UN, "Not available", "")],
         mx_leg=[("ok", "Supported, bench-tested"), ("un", "Implemented, not confirmed on hardware"), ("pa", "Works with limits"), ("no", "Not available")],
-        safe_h="Built to stay out of the way", safe_s="RecLink is a passenger. If it fails, the worst that happens is stale OSD text.",
         safes=[("shield", "Passenger, not pilot", "It only reads from the flight controller and writes OSD text. Arming, RC, PIDs and navigation are out of reach, and the code refuses those commands on its own."),
                ("fail", "Fail open, fail quiet", "Any fault leaves the drone fully flyable. After a fault the board reboots in about 300 ms and the camera reconnects by itself."),
                ("wifi", "Wi-Fi only on the ground", "The access point is down within 100 ms of arming. In flight only Bluetooth is active."),
@@ -112,16 +111,15 @@ C = {
              ("Network", "Wi-Fi credentials, MSP baud rate, TX/RX swap and radio power."),
              ("System", "LED brightness, firmware update over Wi-Fi, factory reset, the log.")],
         go_h="From the box to recording", go_s="About fifteen minutes. The quick start walks through each step with pictures.",
-        gos=[("Wire it", "Connect the board to a free UART on your flight controller. On a SpeedyBee F7 V3, solder three wires instead."),
+        gos=[("Wire it", "Connect the board to a free UART on your flight controller. On a supported flight controller, follow the FC mod page instead."),
              ("Flash it", "Install the firmware from your browser over USB."),
              ("Pair the camera", "Open the configurator and pair your GoPro or DJI."),
              ("Set your switches", "Pick when to record, build your zones, lay out the OSD.")],
-        brd_h="Runs on the board you have", brd_s="The same firmware runs on three kinds of board, and on the SpeedyBee F7 V3 and F405 Mini flight controllers themselves. You do not need the custom RecLink board to use RecLink.",
+        brd_h="Runs on the board you have", brd_s="The same firmware runs on three kinds of board, and on supported flight controllers themselves. You do not need the custom RecLink board to use RecLink.",
         brds=[("ESP32-C3", "RecLink board", "dev", "In development", "0.68 g and built to be light. Made for cinewhoops, small like a receiver, with four pads and nothing else."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supported", "A tiny, cheap and easy to find dev board. Flash it from your browser over USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supported", "The Waveshare ESP32-S3-Zero. Flash it from your browser over USB. Its RGB LED shows the status in colour."),
-              ("ESP32-S3", "SpeedyBee F7 V3", "exp", "Experimental", "No extra board: RecLink runs on the ESP32 already inside this flight controller, after a three-wire solder mod."),
-              ("ESP32-C3", "SpeedyBee F405 Mini", "exp", "Experimental", "No extra board: RecLink runs on the ESP32 already inside this flight controller and already wired to it. Only the first flash needs three wires.")],
+              ("ESP32-S3 / C3", "Supported flight controllers", "sup", "No extra board", "RecLink runs on the ESP32 already inside the flight controller. Which ones, and how hard each mod is, are on the FC mod page.")],
         brd_cta="Open the installer",
         rid_h="Remote ID: see other drones", rid_tag="New in 0.3.0", soon_tag="New in 0.3.0", soon_text="Remote ID · ⚠︎ Receive only",
         rid_s="The same tiny, lightweight board now also listens for the Remote ID of other drones in the air and warns you on your OSD, next to the camera control it already does. It is off until you switch it on.",
@@ -132,7 +130,7 @@ C = {
         rid_warn_t="Receive only", rid_warn="This does not transmit Remote ID and won't make you compliant with regulations.",
         rid_note="Pre-release: off by default and not yet proven in flight. It is an aid, not collision avoidance.",
         need_h="What you need", need_s="Four things.",
-        needs=[("An ESP32 board", "The RecLink board (in development), an ESP32-C3 SuperMini, a Waveshare ESP32-S3-Zero, or the one built into a SpeedyBee F7 V3 or F405 Mini."),
+        needs=[("An ESP32 board", "The RecLink board (in development), an ESP32-C3 SuperMini, a Waveshare ESP32-S3-Zero, or the one built into a supported flight controller."),
                ("Betaflight 2025.12 or newer", "MSP API 1.47 or later, for custom OSD messages."),
                ("A supported camera", "GoPro HERO 9 or newer, or a DJI Osmo."),
                ("A free UART", "One spare serial port on the flight controller.")],
@@ -141,7 +139,7 @@ C = {
     ),
     "it": dict(
         cta_fw="Installa il firmware", cta_qs="Guida rapida",
-        stats=[("12", "modelli di camera supportati"), ("26", "token OSD personalizzabili"), ("6", "preset camera selezionabili, da un interruttore"), ("8", "droni identificati insieme, via Remote ID"), ("0,68 g", "peso della scheda personalizzata")],
+        stats=[("12", "modelli di camera supportati"), ("26", "token OSD personalizzabili"), ("6", "preset camera selezionabili, da un interruttore"), ("8", "droni identificati insieme, via Remote ID"), ("5", "schede supportate, e in aumento")],
         act_h="Come funziona", act_s="Registra all'arm, leggi la camera nell'OSD e configura tutto dal telefono.",
         acts=[("rec", "Arma e registra", "La registrazione parte quando armi, da un interruttore della radio, o con entrambi. Ogni comando viene verificato su ciò che la camera riporta davvero."),
               ("osd", "Lo stato nei goggles", "Stato di registrazione, tempi, batteria, spazio SD e impostazioni sull'OSD di Betaflight, su quattro righe che disegni tu."),
@@ -182,7 +180,6 @@ C = {
                  ("Sincronizzazione orologio dal GPS", UN, PA, "", "Alla cieca: senza verifica"),
                  ("Posizione GPS del drone alla camera", NO, UN, "Non disponibile", "")],
         mx_leg=[("ok", "Supportato, provato a banco"), ("un", "Implementato, non confermato su hardware"), ("pa", "Funziona con limiti"), ("no", "Non disponibile")],
-        safe_h="Fatto per non dare fastidio", safe_s="RecLink è un passeggero. Se si guasta, il peggio che succede è un testo OSD non aggiornato.",
         safes=[("shield", "Passeggero, non pilota", "Legge solo dal flight controller e scrive testo OSD. Arming, RC, PID e navigazione sono fuori portata, e il codice rifiuta quei comandi da solo."),
                ("fail", "Se si rompe, si spegne in silenzio", "Qualsiasi guasto lascia il drone perfettamente pilotabile. Dopo un guasto la scheda si riavvia in circa 300 ms e la camera si ricollega da sola."),
                ("wifi", "Wi-Fi solo a terra", "Il punto di accesso si spegne entro 100 ms dall'arm. In volo è attivo solo il Bluetooth."),
@@ -200,12 +197,11 @@ C = {
              ("Caricala", "Installa il firmware dal browser via USB."),
              ("Abbina la camera", "Apri il configuratore e abbina la GoPro o la DJI."),
              ("Imposta gli interruttori", "Scegli quando registrare, crea le zone, disegna l'OSD.")],
-        brd_h="Funziona sulla scheda che hai", brd_s="Lo stesso firmware funziona su tre tipi di scheda, e anche sui flight controller SpeedyBee F7 V3 e F405 Mini. Non ti serve la scheda RecLink personalizzata per usare RecLink.",
+        brd_h="Funziona sulla scheda che hai", brd_s="Lo stesso firmware funziona su tre tipi di scheda, e anche sui flight controller supportati. Non ti serve la scheda RecLink personalizzata per usare RecLink.",
         brds=[("ESP32-C3", "Scheda RecLink", "dev", "In sviluppo", "0,68 g e costruita per essere leggera. Pensata per i cinewhoop, piccola come un ricevitore, con quattro pad e nient'altro."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supportata", "Una scheda di sviluppo minuscola, economica e facile da trovare. Caricala dal browser via USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supportata", "La Waveshare ESP32-S3-Zero. Caricala dal browser via USB. Il suo LED RGB mostra lo stato a colori."),
-              ("ESP32-S3", "SpeedyBee F7 V3", "exp", "Sperimentale", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, dopo una modifica a tre fili."),
-              ("ESP32-C3", "SpeedyBee F405 Mini", "exp", "Sperimentale", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, e già collegato. Solo il primo flash richiede tre fili.")],
+              ("ESP32-S3 / C3", "Flight controller supportati", "sup", "Senza schede", "RecLink gira sull'ESP32 che è già dentro il flight controller. Quali sono, e quanto è difficile ogni modifica, è nella pagina Mod FC.")],
         brd_cta="Apri l'installer",
         rid_h="Remote ID: vedere gli altri droni", rid_tag="Novità 0.3.0", soon_tag="Novità 0.3.0", soon_text="Remote ID · ⚠︎ Solo ricezione",
         rid_s="La stessa scheda minuscola e leggera ora ascolta anche il Remote ID degli altri droni in volo e ti avvisa nell'OSD, oltre al controllo della camera che già fa. Resta spento finché non lo attivi.",
@@ -216,7 +212,7 @@ C = {
         rid_warn_t="Solo ricezione", rid_warn="Non trasmette il Remote ID e non ti rende conforme alle normative.",
         rid_note="Pre-release: spento per impostazione predefinita e non ancora provato in volo. È un aiuto, non un sistema anticollisione.",
         need_h="Cosa ti serve", need_s="Quattro cose.",
-        needs=[("Una scheda ESP32", "La scheda RecLink (in sviluppo), una ESP32-C3 SuperMini, una Waveshare ESP32-S3-Zero, oppure quella integrata in una SpeedyBee F7 V3 o F405 Mini."),
+        needs=[("Una scheda ESP32", "La scheda RecLink (in sviluppo), una ESP32-C3 SuperMini, una Waveshare ESP32-S3-Zero, oppure quella integrata in un flight controller supportato."),
                ("Betaflight 2025.12 o successivo", "MSP API 1.47 o superiore, per i messaggi OSD personalizzati."),
                ("Una camera supportata", "GoPro HERO 9 o successiva, oppure una DJI Osmo."),
                ("Una UART libera", "Una porta seriale libera sul flight controller.")],
@@ -225,7 +221,7 @@ C = {
     ),
 }
 
-BADGE_CLS = {"bench": "good", "unv": "warn", "exp": "warn", "sup": "good", "dev": "warn"}
+BADGE_CLS = {"bench": "good", "unv": "warn", "exp": "warn", "sup": "good", "dev": "warn", "easy": "good", "hard": "bad"}
 
 
 WARN = "\u26a0\ufe0e"
@@ -238,7 +234,8 @@ def render(lang, ctx, cards_html):
     esc = E
 
     # The hero picture rotates (pure CSS crossfade) between the boards RecLink runs on.
-    caps = (("RecLink board" if lang == "en" else "Scheda RecLink"), "ESP32-C3 SuperMini", "ESP32-S3-Zero", "SpeedyBee F7 V3", "SpeedyBee F405 Mini")
+    fcs = "Supported flight controllers" if lang == "en" else "Flight controller supportati"
+    caps = (("RecLink board" if lang == "en" else "Scheda RecLink"), "ESP32-C3 SuperMini", "ESP32-S3-Zero", fcs, fcs)
     files = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp", "hero-f405mini.webp")
     hero_imgs = "".join(
         f'<figure class="hs" style="--i:{i}"><img src="../assets/board/{f}" alt="{esc(cap)}" width="640" height="640" '
@@ -287,11 +284,11 @@ def render(lang, ctx, cards_html):
            f'<h3 class="mx-h">{c["mx_h"]}</h3><div class="mx-wrap"><table class="mx"><thead><tr><th>{c["mx_cols"][0]}</th><th>{c["mx_cols"][1]}</th><th>{c["mx_cols"][2]}</th></tr></thead><tbody>{rows}</tbody></table></div>'
            f'<ul class="mx-leg">{legend}</ul></section>')
 
-    brd_imgs = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp", "hero-f405mini.webp")      # same order as c["brds"]
+    brd_imgs = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp")      # same order as c["brds"]
     brds = "".join(
         f'<article class="cam"><div class="cam-img"><img src="../assets/board/{img}" alt="{esc(n)}" width="640" height="640" loading="lazy" decoding="async"></div>'
         f'<div class="cam-top"><span class="brand-t">{esc(chip)}</span><span class="badge {BADGE_CLS[k]}">{esc(bt)}</span></div>'
-        f'<h3>{esc(n)}</h3><p>{esc(d)}</p></article>'
+        f'<h3>' + (f'<a href="../flash/fc-mod.html">{esc(n)}</a>' if img == "hero-f7v3.webp" else esc(n)) + f'</h3><p>{esc(d)}</p></article>'
         for (chip, n, k, bt, d), img in zip(c["brds"], brd_imgs))
     brd = (f'<section class="rl-sec" id="boards"><h2 class="sec">{c["brd_h"]}</h2><p class="sec-s">{c["brd_s"]}</p>'
            f'<div class="cams brds">{brds}</div><p class="cta-row"><a class="btn" href="../flash/">{ctx["icons"]["fw"]}{c["brd_cta"]}</a></p></section>')
@@ -300,8 +297,6 @@ def render(lang, ctx, cards_html):
     rid = (f'<section class="rl-sec" id="remote-id"><h2 class="sec">{c["rid_h"]} <span class="badge warn">{c["rid_tag"]}</span></h2><p class="sec-s">{c["rid_s"]}</p>'
            f'<div class="feats">{rids}</div><div class="callout warn"><span class="tag">{WARN}\u00a0{c["rid_warn_t"]}</span><p>{c["rid_warn"]}</p></div><p class="cta-row"><a class="btn" href="{p["guide"]}#ch15">{c["rid_cta"]}</a></p><p class="fine">{c["rid_note"]}</p></section>')
 
-    safes = "".join(f'<article class="safe"><span class="ico">{I[k]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for k, t, d in c["safes"])
-    safe = f'<section class="rl-sec" id="safety"><h2 class="sec">{c["safe_h"]}</h2><p class="sec-s">{c["safe_s"]}</p><div class="safes">{safes}</div></section>'
 
     pts = "".join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in c["pts"])
     portal = f'<section class="rl-sec" id="portal"><h2 class="sec">{c["pt_h"]}</h2><p class="sec-s">{c["pt_s"]}</p><ul class="tabs-list">{pts}</ul></section>'
@@ -319,7 +314,7 @@ def render(lang, ctx, cards_html):
            f'<a class="btn lg" href="../flash/">{ctx["icons"]["fw"]}{c["cta_fw"]}</a>'
            f'<a class="btn lg alt" href="{ctx["gh_url"]}" target="_blank" rel="noopener">{ctx["gh_svg"]}{ctx["gh"]}</a></p></section>')
 
-    return hero + callout + stats + show + feat + cam + brd + rid + safe + portal + go + need + more + end + OSD_JS
+    return hero + callout + stats + show + feat + cam + brd + rid + portal + go + need + more + end + OSD_JS
 
 
 # Live OSD preview: a simulated camera (connects, arms, records) feeds the same %tokens the firmware uses,

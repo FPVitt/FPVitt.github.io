@@ -74,7 +74,7 @@
 <section class="chapter np">
 <p class="chno">Chapter 1</p>
 <h1 class="ch">What RecLink is</h1>
-<p class="lead">A small ESP32 board, or the ESP32 already inside a SpeedyBee F7 V3 or F405 Mini, that sits between your flight controller and your action camera, so the camera is controlled by the drone and reports back on your OSD.</p>
+<p class="lead">A small ESP32 board, or the ESP32 already inside a supported flight controller, that sits between your flight controller and your action camera, so the camera is controlled by the drone and reports back on your OSD.</p>
 
 <div class="diagram"><svg viewBox="0 0 700 262" role="img" aria-label="System overview">
   <defs>
@@ -131,7 +131,7 @@
 <tr><td>Flight controller</td><td class="wrap">Betaflight 2025.12.0 or newer (MSP API 1.47+). Older versions cannot show custom OSD messages.</td><td>MSP over a spare UART</td></tr>
 <tr><td>GoPro</td><td class="wrap">HERO 9, 10, 11, 12, 13, and newer models that use the same Open GoPro Bluetooth API (HERO11 Black is the one bench-tested; Mission 1 is expected but unverified)</td><td>Bluetooth LE</td></tr>
 <tr><td>DJI</td><td class="wrap">Osmo Action 4, 5 Pro and 6, Osmo 360 (the Osmo Action 6 is the one bench-tested). Osmo Nano: experimental, never tried on a Nano</td><td>Bluetooth LE</td></tr>
-<tr><td>RecLink hardware</td><td class="wrap">RecLink board, ESP32-C3 SuperMini, ESP32-S3 dev board, or the ESP32 built into a SpeedyBee F7 V3 (after a three-wire mod) or F405 Mini</td><td>Serial to the FC</td></tr>
+<tr><td>RecLink hardware</td><td class="wrap">RecLink board, ESP32-C3 SuperMini, ESP32-S3 dev board, or the ESP32 built into a supported flight controller</td><td>Serial to the FC</td></tr>
 <tr><td>OSD</td><td class="wrap">Analog and digital. Digital mode limits output to the glyphs DJI-style goggles can draw.</td><td>via the FC</td></tr>
 </table></div>
 </section>
@@ -146,7 +146,7 @@
 <div class="grow">
 <h3>Checklist</h3>
 <ul>
-<li>RecLink board (ESP32-C3) with its harness, a dev board, or a SpeedyBee F7 V3 or F405 Mini, which need no extra board (chapter 3).</li>
+<li>RecLink board (ESP32-C3) with its harness, a dev board, or a supported flight controller, which needs no extra board (chapter 3).</li>
 <li>Flight controller running <b>Betaflight 2025.12.0 or newer</b>, with an OSD chip or HD OSD working.</li>
 <li>A <b>free UART</b> on the FC with its TX, RX, 5 V and GND pads accessible.</li>
 <li>A supported camera, charged, with an SD card.</li>
@@ -187,13 +187,13 @@
   <text x="412" y="30" text-anchor="middle" class="b t10">Long press</text>
   <text x="629" y="30" text-anchor="middle" class="b t10" style="fill:var(--dng)">Hold</text>
   <text x="40" y="112" class="t10">Connect the camera now</text>
-  <text x="226" y="112" class="t10">Open or close the portal (SuperMini, S3, F7 V3)</text>
+  <text x="226" y="112" class="t10">Open or close the portal (SuperMini, S3, some FCs)</text>
   <text x="660" y="132" class="t10" text-anchor="end" style="fill:var(--dng)">Strobes from 7 s: let go to cancel. Factory reset at 10 s (not while armed)</text>
 </svg>
 <p class="cap">Button gestures. Presses between 1 and 3 seconds do nothing.</p></div>
-<p><b>Tap</b> (while disarmed) wakes the camera if it is switched off, skips the wait before the next reconnect attempt and looks for it at once. The LED flashes white once to say it heard you. <b>Hold 3 s</b> only does something on the SuperMini, S3 and F7 V3, and only when <b>Network → Open the portal</b> is set to "Only after holding the button". <b>Hold 10 s</b> erases all settings and camera pairings. From 7 seconds the LED strobes red: let go now and nothing happens.</p>
+<p><b>Tap</b> (while disarmed) wakes the camera if it is switched off, skips the wait before the next reconnect attempt and looks for it at once. The LED flashes white once to say it heard you. <b>Hold 3 s</b> only does something on the SuperMini, S3 and some supported flight controllers, and only when <b>Network → Open the portal</b> is set to "Only after holding the button". <b>Hold 10 s</b> erases all settings and camera pairings. From 7 seconds the LED strobes red: let go now and nothing happens.</p>
 
-<p>On the <b>SpeedyBee F7 V3</b> the button is your BOOT wire: touch it to GND while the board is running. The green LED is the status LED, and the orange LED is on while the flight controller is connected.</p>
+<p>On a <b>supported flight controller</b> the button is its BOOT wire or pad: touch it to GND while the board is running. Its status LED may differ or not be visible: the portal always shows the status.</p>
 
 <h2>The reset pad on the RecLink board</h2>
 <div class="cols">
@@ -211,7 +211,7 @@
 <section class="chapter">
 <p class="chno">Chapter 3</p>
 <h1 class="ch">Wiring to the flight controller</h1>
-<p class="lead">Four wires: two for serial data, two for power. The serial link is 3.3 V logic on both sides, so connect it directly with no level shifter. A SpeedyBee F7 V3 or F405 Mini needs no board at all: see the end of this chapter.</p>
+<p class="lead">Four wires: two for serial data, two for power. The serial link is 3.3 V logic on both sides, so connect it directly with no level shifter. A supported flight controller needs no board at all: see the end of this chapter.</p>
 
 <h2>Install the firmware</h2>
 <p>Open the <b>web installer</b> at https://fpvitt.github.io/RecLink/flash/, pick your board and a firmware version, and follow the steps. Do this on the bench, with the flight battery disconnected.</p>
@@ -220,8 +220,7 @@
 <tr><td>RecLink board</td><td class="wrap">Update over Wi-Fi (OTA): download the file in the installer, join the board's network, open System → Firmware update and upload it.</td><td class="wrap">Needs firmware already on the board. Leave "erase settings" off to keep your settings and camera pairing.</td></tr>
 <tr><td>ESP32-C3 SuperMini</td><td class="wrap">USB: use Chrome or Edge on a computer, press the flash button in the installer and pick the serial port. Or OTA, once it already runs RecLink.</td><td class="wrap">USB flashing erases everything on the board. If the port is not detected, hold BOOT while plugging it in.</td></tr>
 <tr><td>ESP32-S3 dev board</td><td class="wrap">USB or OTA, the same way as the SuperMini.</td><td class="wrap">Development target: check the pin map below for your board.</td></tr>
-<tr><td>SpeedyBee F7 V3</td><td class="wrap">USB through the flight controller: pick <b>Flight controller</b> in the installer. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs the three-wire mod first. Replaces SpeedyBee's wireless firmware.</td></tr>
-<tr><td>SpeedyBee F405 Mini</td><td class="wrap">USB through the flight controller, as the F7 V3. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs three temporary wires the first time. Replaces SpeedyBee's wireless firmware.</td></tr>
+<tr><td>Supported flight controller</td><td class="wrap">USB through the flight controller: pick <b>Flight controller</b> in the installer. Or OTA, once it already runs RecLink.</td><td class="wrap">Needs a few wires the first time: see the FC mod page. Replaces the maker's wireless firmware.</td></tr>
 </table></div>
 <p>After flashing, unplug and replug the board. It opens the Wi-Fi network <b>RECLINK-XXXX</b> (password <code>reclinkfpv</code>); open <b>http://10.0.0.1</b> in a browser.</p>
 <h2>Wiring by board</h2>
@@ -278,24 +277,9 @@
 <div class="callout warn"><span class="tag">Power</span>
 <p>The board takes 5 V from the flight controller through its onboard regulator. Check that the pad you use is 5 V and not battery voltage before you connect. The board has a brown-out detector: a dip in supply resets it and it recovers on its own within about 300 ms, but the OSD text freezes for that moment.</p></div>
 
-<h2>No extra board: SpeedyBee F7 V3</h2>
-<p>This flight controller has an ESP32 of its own, used by the SpeedyBee app. RecLink can run on it instead, so there is nothing to add to the quad. Three wires do it:</p>
-<div class="tbl"><table>
-<tr><th>ESP32 pad</th><th>Connect to</th></tr>
-<tr><td>BOOT</td><td class="wrap">GND, only while flashing</td></tr>
-<tr><td>RX</td><td class="wrap">TX of a free UART: 1, 2, 3 or 6</td></tr>
-<tr><td>TX</td><td class="wrap">RX of the same UART</td></tr>
-</table></div>
-<ol class="steps">
-<li><div><b>Solder the wires</b>, following <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">the mod instructions</a>.</div></li>
-<li><div><b>Flash RecLink</b> from the web installer: pick <b>Flight controller</b>, choose your UART and keep BOOT on GND until it finishes.</div></li>
-<li><div><b>Disconnect BOOT from GND</b>, unplug the flight controller and plug it back in. Then set up that UART as in chapter 4.</div></li>
-</ol>
-<div class="callout warn"><span class="tag">What you give up</span><p>The SpeedyBee app no longer connects over Bluetooth or Wi-Fi. Flying, USB with Betaflight and the battery LEDs keep working. This is new and has had very little testing: you solder on your flight controller at your own risk.</p></div>
-
-<h2>No extra board: SpeedyBee F405 Mini</h2>
-<p>The ESP32 on this flight controller is already wired to one of its UARTs, so no wire stays soldered and Betaflight needs no change. The first flash needs three temporary wires, one of them from the BOOT test pad to ground: follow <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">the F405 Mini instructions</a>.</p>
-<p>The board has no button RecLink can use, so the portal is always on while the drone is disarmed. Its status LED cannot be seen: use the portal. The four battery LEDs show the flight battery.</p>
+<h2>No extra board: supported flight controllers</h2>
+<p>Some flight controllers have an ESP32 of their own, used by the maker's app. RecLink can run on it instead, so there is nothing to add to the quad. Which ones are supported, how hard each mod is and the steps are on the <a href="https://fpvitt.github.io/RecLink/flash/fc-mod.html">FC mod page</a>.</p>
+<div class="callout warn"><span class="tag">What you give up</span><p>The maker's app no longer connects over Bluetooth or Wi-Fi. Flying, USB with Betaflight and the battery LEDs keep working. You solder on your flight controller at your own risk.</p></div>
 </section>
 
 <!-- ================= 4 BETAFLIGHT ================= -->

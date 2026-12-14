@@ -13,7 +13,7 @@
 <div class="grow">
 <h3>You need</h3>
 <ul>
-<li>The RecLink board, an ESP32-C3 SuperMini or ESP32-S3 dev board, or a SpeedyBee F7 V3 or F405 Mini flight controller (no extra board)</li>
+<li>The RecLink board, an ESP32-C3 SuperMini or ESP32-S3 dev board, or a supported flight controller (no extra board)</li>
 <li>A flight controller with <b>Betaflight 2025.12 or newer</b> and a free UART</li>
 <li>A GoPro (HERO 9 or newer) or a DJI Osmo, charged, with an SD card</li>
 <li>A phone or laptop, and for a dev board or a flight controller a computer with Chrome or Edge and a USB cable</li>
@@ -36,7 +36,7 @@
 <li><div>Plug the board in by USB, choose <b>USB</b>, press the flash button and pick the serial port. If the port is not found, hold <b>BOOT</b> while plugging it in.</div></li>
 <li><div>When it finishes, unplug and replug the board. It is ready: carry on with step 1.</div></li>
 </ol>
-<div class="callout tip"><span class="tag">SpeedyBee F7 V3: no extra board</span><p>RecLink can run on the Wi-Fi chip already inside this flight controller. Solder three wires and flash it by following <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f7v3.html">the SpeedyBee F7 V3 instructions</a>. Then skip step 1 and carry on with step 2.</p><p>On a SpeedyBee F405 Mini, follow <a href="https://fpvitt.github.io/RecLink/flash/speedybee-f405mini.html">the F405 Mini instructions</a> instead: three temporary wires, then carry on with step 2.</p></div>
+<div class="callout tip"><span class="tag">Supported flight controller: no extra board</span><p>RecLink can run on the Wi-Fi chip already inside a supported flight controller. Follow <a href="https://fpvitt.github.io/RecLink/flash/fc-mod.html">the FC mod page</a> for yours. Then skip step 1 and carry on with step 2.</p></div>
 </section>
 
 <section class="chapter">
@@ -246,16 +246,16 @@
 <tr><td>Fast blinking</td><td class="wrap">Camera link lost</td></tr>
 <tr><td>2 short blinks every 2 seconds</td><td class="wrap">No link to the flight controller</td></tr>
 </table></div>
-<p class="sm mut">On the SpeedyBee F7 V3 the green LED shows these patterns, and the orange LED is on while the flight controller is connected.</p>
+<p class="sm mut">On a supported flight controller the status LED may be a different colour or not visible: the portal always shows the status.</p>
 
 <h2>The button</h2>
 <div class="tbl"><table>
 <tr><td>Tap</td><td class="wrap">Connect the camera now. It wakes a camera that is switched off</td></tr>
-<tr><td>Hold 3 seconds</td><td class="wrap">SuperMini, S3 and F7 V3 only, in "only after holding the button" mode: turns the Wi-Fi on or off</td></tr>
+<tr><td>Hold 3 seconds</td><td class="wrap">SuperMini, S3 and some flight controllers only, in "only after holding the button" mode: turns the Wi-Fi on or off</td></tr>
 <tr><td>Hold 10 seconds</td><td class="wrap">Factory reset. Erases settings and camera pairings. Not while armed. The LED strobes red from 7 seconds: let go to cancel. On the RecLink board, short the reset pad (back of the board, above GND) to GND</td></tr>
 </table></div>
 
-<p class="sm mut">On the SpeedyBee F7 V3 the button is your BOOT wire: touch it to GND while the board is running.</p>
+<p class="sm mut">On a supported flight controller the button is its BOOT wire or pad: touch it to GND while the board is running.</p>
 
 <h2>If something is wrong</h2>
 <div class="tbl"><table>

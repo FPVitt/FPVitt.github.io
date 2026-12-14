@@ -41,10 +41,10 @@ S = {
         theme="Switch light / dark theme", menu="Contents", top="Back to top", skip="Skip to content",
         github="Source on GitHub", lic="Free software · GPL-3.0", fwline=f"Firmware {FW} (pre-release) · Betaflight 2025.12+",
         pre_tag="Pre-release", pre=f"Firmware {FW} is a <b>pre-release and may contain bugs</b>.",
-        home_sub="RecLink links your Betaflight flight controller to your GoPro or DJI Osmo. It runs on its own tiny custom board, on a common ESP32 dev board you may already have, or inside a SpeedyBee F7 V3 or F405 Mini with no extra board. It starts and stops recording from your radio, shows the camera status in your OSD and syncs the camera clock from GPS, without ever affecting how your quad flies.",
+        home_sub="RecLink links your Betaflight flight controller to your GoPro or DJI Osmo. It runs on its own tiny custom board, on a common ESP32 dev board you may already have, or inside a supported flight controller with no extra board. It starts and stops recording from your radio, shows the camera status in your OSD and syncs the camera clock from GPS, without ever affecting how your quad flies.",
         qs_t="Quick start", qs_d="From the box to your first recording in about 15 minutes. Seven short steps, in plain wording.",
         gd_t="User guide", gd_d="Every feature, setting and indicator, explained with diagrams and screenshots of the web configurator. 15 chapters and a reference.",
-        read="Read online", meta=["Betaflight 2025.12+", "GoPro HERO 9–13", "DJI Osmo", "ESP32-C3 / S3", "SpeedyBee F7 V3", "SpeedyBee F405 Mini"],
+        read="Read online", meta=["Betaflight 2025.12+", "GoPro HERO 9–13", "DJI Osmo", "ESP32-C3 / S3", "Supported flight controllers"],
         lang_label="Language", on_page="On this page", gh="View on GitHub", gh_t="Source code", gh_d="Browse the firmware, read the spec, report an issue or download releases.",
         which_h="Which one do I need?", which=["New to RecLink? Start with the <b>Quick start</b>.", "Want every detail, or something is not working? Open the <b>User guide</b>.", "Curious about the hardware? See <b>The board</b> (in development)."],
         desc_qs="RecLink quick start: wire the board, set up Betaflight, pair your GoPro or DJI camera, record from arm or a radio switch.",
@@ -56,10 +56,10 @@ S = {
         theme="Passa al tema chiaro / scuro", menu="Indice", top="Torna su", skip="Vai al contenuto",
         github="Codice su GitHub", lic="Software libero · GPL-3.0", fwline=f"Firmware {FW} (pre-release) · Betaflight 2025.12+",
         pre_tag="Pre-release", pre=f"Il firmware {FW} è una <b>pre-release e può contenere bug</b>.",
-        home_sub="RecLink collega il flight controller Betaflight alla tua GoPro o DJI Osmo. Funziona sulla sua piccola scheda personalizzata, su una comune scheda di sviluppo ESP32 che magari hai già, oppure dentro una SpeedyBee F7 V3 o F405 Mini senza schede aggiuntive. Avvia e ferma la registrazione dalla radio, mostra lo stato della camera nell'OSD e sincronizza l'orologio dal GPS, senza mai influire sul volo del quad.",
+        home_sub="RecLink collega il flight controller Betaflight alla tua GoPro o DJI Osmo. Funziona sulla sua piccola scheda personalizzata, su una comune scheda di sviluppo ESP32 che magari hai già, oppure dentro un flight controller supportato, senza schede aggiuntive. Avvia e ferma la registrazione dalla radio, mostra lo stato della camera nell'OSD e sincronizza l'orologio dal GPS, senza mai influire sul volo del quad.",
         qs_t="Guida rapida", qs_d="Dalla scatola alla prima registrazione in circa 15 minuti. Sette passaggi brevi, in parole semplici.",
         gd_t="Guida utente", gd_d="Ogni funzione, impostazione e indicatore, spiegati con diagrammi e schermate del configuratore web. 15 capitoli e un riferimento.",
-        read="Leggi online", meta=["Betaflight 2025.12+", "GoPro HERO 9–13", "DJI Osmo", "ESP32-C3 / S3", "SpeedyBee F7 V3", "SpeedyBee F405 Mini"],
+        read="Leggi online", meta=["Betaflight 2025.12+", "GoPro HERO 9–13", "DJI Osmo", "ESP32-C3 / S3", "Flight controller supportati"],
         lang_label="Lingua", on_page="In questa pagina", gh="Vedi su GitHub", gh_t="Codice sorgente", gh_d="Sfoglia il firmware, leggi le specifiche, segnala un problema o scarica le release.",
         which_h="Quale mi serve?", which=["Sei nuovo con RecLink? Parti dalla <b>Guida rapida</b>.", "Vuoi ogni dettaglio, oppure qualcosa non funziona? Apri la <b>Guida utente</b>.", "Curioso dell'hardware? Guarda <b>La scheda</b> (in sviluppo)."],
         desc_qs="Guida rapida RecLink: cabla la scheda, configura Betaflight, abbina la GoPro o la DJI, registra con l'arm o con un interruttore della radio.",
@@ -403,11 +403,11 @@ def build_doc(doc, lang):
 
 BOARD = {
     "en": dict(
-        title="The board", eyebrow="RecLink hardware", note="Work in progress: the design may still change. You do not need it: RecLink also runs on the ESP32-C3 SuperMini, the ESP32-S3-Zero and the SpeedyBee F7 V3 and F405 Mini flight controllers.", pts=("Made for cinewhoops", "Just 0.68 g", "Essential board: no unnecessary components"),
+        title="The board", eyebrow="RecLink hardware", note="Work in progress: the design may still change. You do not need it: RecLink also runs on the ESP32-C3 SuperMini, the ESP32-S3-Zero and supported flight controllers.", pts=("Made for cinewhoops", "Just 0.68 g", "Essential board: no unnecessary components"),
         sub="The custom RecLink PCB: an ESP32-C3 with its own antenna, about the size of a fingernail, with four solder pads to the flight controller.",
         desc="The RecLink board: made for cinewhoops, just 0.68 g, an essential 12 x 13 mm four-layer PCB with an ESP32-C3, chip antenna and four solder pads (GND, 5V, TX, RX). Currently in development.",
         tag="In development",
-        warn="The RecLink board is <b>currently in development</b>. What you see here is the work-in-progress design: dimensions, pad layout and components may still change, and it is not a finished product yet. Until then, an ESP32-C3 SuperMini, an ESP32-S3-Zero or a SpeedyBee F7 V3 or F405 Mini flight controller works (see the Quick start).",
+        warn="The RecLink board is <b>currently in development</b>. What you see here is the work-in-progress design: dimensions, pad layout and components may still change, and it is not a finished product yet. Until then, an ESP32-C3 SuperMini, an ESP32-S3-Zero or a supported flight controller works (see the Quick start).",
         h3d="Explore the board", hint="Scroll to take the board apart. Drag to look around.", alt3d="The RecLink board",
         steps=[("The assembled board", "12 × 13 mm, one ESP32-C3 and a handful of tiny parts. Keep scrolling to take it apart."),
                ("The main chip: ESP32-C3FH4", "32-bit RISC-V core up to 160 MHz, Wi-Fi and Bluetooth 5 LE, and 4 MB of flash inside the package, in a 5 × 5 mm QFN32. It runs the whole firmware: Bluetooth to the camera, UART to the flight controller, Wi-Fi only for the setup portal on the ground."),
@@ -434,11 +434,11 @@ BOARD = {
         hnext="Next steps", next=['Wiring step by step: <a href="quick-start.html">Quick start</a>.', 'Put the firmware on the board, or update it over Wi-Fi: <a href="../flash/">Install firmware</a>.'],
         foot="Dimensions and part list are taken from the current design files and may change while the board is in development."),
     "it": dict(
-        title="La scheda", eyebrow="Hardware RecLink", note="Progetto in corso: può ancora cambiare. Non è obbligatoria: RecLink funziona anche su ESP32-C3 SuperMini, ESP32-S3-Zero e sui flight controller SpeedyBee F7 V3 e F405 Mini.", pts=("Pensata per i cinewhoop", "Solo 0,68 g", "Scheda essenziale: nessun componente superfluo"),
+        title="La scheda", eyebrow="Hardware RecLink", note="Progetto in corso: può ancora cambiare. Non è obbligatoria: RecLink funziona anche su ESP32-C3 SuperMini, ESP32-S3-Zero e sui flight controller supportati.", pts=("Pensata per i cinewhoop", "Solo 0,68 g", "Scheda essenziale: nessun componente superfluo"),
         sub="Il PCB personalizzato RecLink: un ESP32-C3 con la sua antenna, grande quanto un'unghia, con quattro pad da saldare al flight controller.",
         desc="La scheda RecLink: pensata per i cinewhoop, solo 0,68 g, un PCB essenziale a quattro strati di 12 x 13 mm con ESP32-C3, antenna ceramica e quattro pad (GND, 5V, TX, RX). Attualmente in sviluppo.",
         tag="In sviluppo",
-        warn="La scheda RecLink è <b>attualmente in sviluppo</b>. Quello che vedi qui è il progetto in corso d'opera: dimensioni, disposizione dei pad e componenti possono ancora cambiare, e non è ancora un prodotto finito. Nel frattempo vanno bene una ESP32-C3 SuperMini, una ESP32-S3-Zero o un flight controller SpeedyBee F7 V3 o F405 Mini (vedi la Guida rapida).",
+        warn="La scheda RecLink è <b>attualmente in sviluppo</b>. Quello che vedi qui è il progetto in corso d'opera: dimensioni, disposizione dei pad e componenti possono ancora cambiare, e non è ancora un prodotto finito. Nel frattempo vanno bene una ESP32-C3 SuperMini, una ESP32-S3-Zero o un flight controller supportato (vedi la Guida rapida).",
         h3d="Esplora la scheda", hint="Scorri per smontare la scheda. Trascina per guardarla da altre angolazioni.", alt3d="La scheda RecLink",
         steps=[("La scheda assemblata", "12 × 13 mm, un ESP32-C3 e pochi componenti minuscoli. Continua a scorrere per smontarla."),
                ("Il chip principale: ESP32-C3FH4", "Core RISC-V a 32 bit fino a 160 MHz, Wi-Fi e Bluetooth 5 LE, e 4 MB di flash dentro il package, in un QFN32 da 5 × 5 mm. Esegue tutto il firmware: Bluetooth verso la camera, UART verso il flight controller, Wi-Fi solo per il portale di configurazione a terra."),
@@ -554,8 +554,8 @@ def build_home():
     """Landing page of the whole site (https://fpvitt.github.io/): one featured card per project."""
     projects = [
         dict(href="RecLink/", title="RecLink", img="RecLink/assets/board/board-iso.webp",
-             desc="Firmware that links your Betaflight flight controller to your GoPro or DJI Osmo, on a tiny custom board, any common ESP32 dev board or inside a SpeedyBee F7 V3 or F405 Mini: record control from your radio, camera status on the OSD and GPS clock sync. Guides, a 3D board explorer and the firmware installer.",
-             tags=("Betaflight", "GoPro", "DJI Osmo", "ESP32-C3 / S3", "SpeedyBee F7 V3", "SpeedyBee F405 Mini"), src="https://github.com/FPVitt/RecLink"),
+             desc="Firmware that links your Betaflight flight controller to your GoPro or DJI Osmo, on a tiny custom board, any common ESP32 dev board or inside a supported flight controller: record control from your radio, camera status on the OSD and GPS clock sync. Guides, a 3D board explorer and the firmware installer.",
+             tags=("Betaflight", "GoPro", "DJI Osmo", "ESP32-C3 / S3", "Supported flight controllers"), src="https://github.com/FPVitt/RecLink"),
     ]
     cards = ""
     for p in projects:
