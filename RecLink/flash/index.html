@@ -13,7 +13,7 @@
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <script>try{var t=localStorage.getItem('rl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=0b799232">
+<link rel="stylesheet" href="../assets/site.css?v=d746b0a8">
 <style>
 html[lang=en] .it,html[lang=it] .en{display:none}
 .board{text-align:center;cursor:pointer;font:inherit;color:var(--fg);padding:1rem}
@@ -75,6 +75,7 @@ code{background:var(--well);padding:1px 5px;border-radius:4px}.card ol{padding-l
 <div class="fcrow"><label for="fc-sel"><b><span class="en">Your flight controller</span><span class="it">Il tuo flight controller</span></b></label><select id="fc-sel"><option value="auto">Auto-detect</option><option value="speedybeef7v3">SpeedyBee F7 V3 (F722)</option><option value="speedybeef405mini">SpeedyBee F405 Mini</option></select></div>
 <p class="mut"><span class="en">How do you want to install it?</span><span class="it">Come vuoi installarlo?</span></p><div class="mpick" role="group"><button type="button" class="mbtn" data-m="usb" aria-pressed="true">USB</button><button type="button" class="mbtn" data-m="ota" aria-pressed="false">OTA (Wi-Fi)</button></div>
 <div class="meth m-usb">
+<div class="callout warn" data-fc="auto" hidden><span class="tag"><span class="en">First time: solder mod needed</span><span class="it">La prima volta: serve una modifica</span></span><p><span class="en">Your flight controller needs a few wires before the first flash. Flashing replaces SpeedyBee's wireless firmware, so the SpeedyBee app stops working over Bluetooth and Wi-Fi.</span><span class="it">Prima del primo flash al tuo flight controller servono alcuni fili. Il flash sostituisce il firmware wireless SpeedyBee, quindi l'app SpeedyBee non funzionerà più via Bluetooth e Wi-Fi.</span></p><p><a class="btn ghost" href="fc-mod.html"><span class="en">Go to the FC mod page →</span><span class="it">Vai alla pagina Mod FC →</span></a></p></div>
 <div class="callout warn" data-fc="speedybeef405mini" hidden><span class="tag"><span class="en">First time: three temporary wires</span><span class="it">La prima volta: tre fili provvisori</span></span><p><span class="en">No permanent solder. <a href="speedybee-f405mini.html"><b>How to do it</b></a>. Flashing replaces SpeedyBee's wireless firmware, so the SpeedyBee app stops working over Bluetooth and Wi-Fi.</span><span class="it">Nessuna saldatura permanente. <a href="speedybee-f405mini.html"><b>Come si fa</b></a>. Il flash sostituisce il firmware wireless SpeedyBee, quindi l'app SpeedyBee non funzionerà più via Bluetooth e Wi-Fi.</span></p></div>
 <div class="callout warn" data-fc="speedybeef7v3"><span class="tag"><span class="en">First time: solder mod needed</span><span class="it">La prima volta: serve una modifica</span></span><p><span class="en">Three wires on the flight controller, once. <a href="speedybee-f7v3.html"><b>How to do the mod</b></a>. Flashing replaces SpeedyBee's wireless firmware, so the SpeedyBee app stops working over Bluetooth and Wi-Fi.</span><span class="it">Tre fili sul flight controller, una volta sola. <a href="speedybee-f7v3.html"><b>Come fare la modifica</b></a>. Il flash sostituisce il firmware wireless SpeedyBee, quindi l'app SpeedyBee non funzionerà più via Bluetooth e Wi-Fi.</span></p></div>
 <div class="usbfc">

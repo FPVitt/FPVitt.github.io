@@ -119,10 +119,10 @@ C = {
         brds=[("ESP32-C3", "RecLink board", "dev", "In development", "0.68 g and built to be light. Made for cinewhoops, small like a receiver, with four pads and nothing else."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supported", "A tiny, cheap and easy to find dev board. Flash it from your browser over USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supported", "The Waveshare ESP32-S3-Zero. Flash it from your browser over USB. Its RGB LED shows the status in colour."),
-              ("ESP32-S3", "SpeedyBee F7 V3", "easy", "Easy mod", "No extra board: RecLink runs on the ESP32 already inside this flight controller, after a three-wire solder mod."),
-              ("ESP32-C3", "SpeedyBee F405 Mini", "hard", "Hard mod", "No extra board: RecLink runs on the ESP32 already inside this flight controller and already wired to it. Only the first flash needs three wires.")],
+              ("ESP32-S3", "SpeedyBee F7 V3", "sup", "Supported", "No extra board: RecLink runs on the ESP32 already inside this flight controller, after a three-wire solder mod."),
+              ("ESP32-C3", "SpeedyBee F405 Mini", "sup", "Supported", "No extra board: RecLink runs on the ESP32 already inside this flight controller and already wired to it. Only the first flash needs three wires.")],
         brd_cta="Open the installer",
-        rid_h="Remote ID: see other drones", rid_tag="New in 0.3.0", soon_tag="New in 0.3.0", soon_text="Remote ID · ⚠︎ Receive only",
+        rid_h="Remote ID: see other drones", soon_text="Now receives Remote ID",
         rid_s="The same tiny, lightweight board now also listens for the Remote ID of other drones in the air and warns you on your OSD, next to the camera control it already does. It is off until you switch it on.",
         rid=[("eye", "Receive", "See other drones in the air around you, and get warnings when it matters the most."),
              ("osd", "A warning in your goggles", "One short line gives the distance and the direction of the drone, and blinks faster as it gets closer."),
@@ -202,10 +202,10 @@ C = {
         brds=[("ESP32-C3", "Scheda RecLink", "dev", "In sviluppo", "0,68 g e costruita per essere leggera. Pensata per i cinewhoop, piccola come un ricevitore, con quattro pad e nient'altro."),
               ("ESP32-C3", "ESP32-C3 SuperMini", "sup", "Supportata", "Una scheda di sviluppo minuscola, economica e facile da trovare. Caricala dal browser via USB."),
               ("ESP32-S3", "ESP32-S3-Zero", "sup", "Supportata", "La Waveshare ESP32-S3-Zero. Caricala dal browser via USB. Il suo LED RGB mostra lo stato a colori."),
-              ("ESP32-S3", "SpeedyBee F7 V3", "easy", "Mod facile", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, dopo una modifica a tre fili."),
-              ("ESP32-C3", "SpeedyBee F405 Mini", "hard", "Mod difficile", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, e già collegato. Solo il primo flash richiede tre fili.")],
+              ("ESP32-S3", "SpeedyBee F7 V3", "sup", "Supportata", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, dopo una modifica a tre fili."),
+              ("ESP32-C3", "SpeedyBee F405 Mini", "sup", "Supportata", "Senza schede aggiuntive: RecLink gira sull'ESP32 che è già dentro questo flight controller, e già collegato. Solo il primo flash richiede tre fili.")],
         brd_cta="Apri l'installer",
-        rid_h="Remote ID: vedere gli altri droni", rid_tag="Novità 0.3.0", soon_tag="Novità 0.3.0", soon_text="Remote ID · ⚠︎ Solo ricezione",
+        rid_h="Remote ID: vedere gli altri droni", soon_text="Ora riceve il Remote ID",
         rid_s="La stessa scheda minuscola e leggera ora ascolta anche il Remote ID degli altri droni in volo e ti avvisa nell'OSD, oltre al controllo della camera che già fa. Resta spento finché non lo attivi.",
         rid=[("eye", "Ricevi", "Vedi gli altri droni in volo intorno a te e ricevi avvisi quando conta di più."),
              ("osd", "Un avviso nei tuoi occhiali", "Una breve riga indica distanza e direzione del drone e lampeggia più in fretta man mano che si avvicina."),
@@ -223,7 +223,7 @@ C = {
     ),
 }
 
-BADGE_CLS = {"bench": "good", "unv": "warn", "exp": "warn", "sup": "good", "dev": "warn", "easy": "good", "hard": "bad"}
+BADGE_CLS = {"bench": "good", "unv": "warn", "exp": "warn", "sup": "good", "dev": "warn"}
 
 
 WARN = "\u26a0\ufe0e"
@@ -244,7 +244,7 @@ def render(lang, ctx, cards_html):
         f'loading="{"eager" if i == 0 else "lazy"}" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>'
         for i, (f, cap) in enumerate(zip(files, caps)))
 
-    hero = (f'<div class="hero rl-hero"><div class="rl-hero-txt"><a class="soon-pill" href="#remote-id"><b>{c["soon_tag"]}</b><span>{c["soon_text"]}</span><i aria-hidden="true">→</i></a><h1 class="logo-h1">{ctx["mark"]}RecLink</h1>'
+    hero = (f'<div class="hero rl-hero"><div class="rl-hero-txt"><a class="soon-pill" href="#remote-id"><span>{c["soon_text"]}</span><i aria-hidden="true">→</i></a><h1 class="logo-h1">{ctx["mark"]}RecLink</h1>'
             f'<p class="sub">{ctx["home_sub"]}</p><div class="meta">{meta}</div>'
             f'<p class="cta-row"><a class="btn lg" href="../flash/">{ctx["icons"]["fw"]}{c["cta_fw"]}</a>'
             f'<a class="btn lg alt" href="{p["qs"]}">{ctx["icons"]["qs"]}{c["cta_qs"]}</a>'
@@ -287,16 +287,19 @@ def render(lang, ctx, cards_html):
            f'<ul class="mx-leg">{legend}</ul></section>')
 
     brd_imgs = ("board-iso.webp", "hero-supermini.webp", "hero-s3zero.webp", "hero-f7v3.webp", "hero-f405mini.webp")      # same order as c["brds"]
+    # where a card leads, same order: the board page, then each flight controller's own mod page
+    brd_links = (p["board"], None, None, "../flash/speedybee-f7v3.html", "../flash/speedybee-f405mini.html")
     brds = "".join(
-        f'<article class="cam"><div class="cam-img"><img src="../assets/board/{img}" alt="{esc(n)}" width="640" height="640" loading="lazy" decoding="async"></div>'
+        (f'<a class="cam" href="{href}">' if href else '<article class="cam">') +
+        f'<div class="cam-img"><img src="../assets/board/{img}" alt="{esc(n)}" width="640" height="640" loading="lazy" decoding="async"></div>'
         f'<div class="cam-top"><span class="brand-t">{esc(chip)}</span><span class="badge {BADGE_CLS[k]}">{esc(bt)}</span></div>'
-        f'<h3>{esc(n)}</h3><p>{esc(d)}</p></article>'
-        for (chip, n, k, bt, d), img in zip(c["brds"], brd_imgs))
+        f'<h3>{esc(n)}</h3><p>{esc(d)}</p>' + ('</a>' if href else '</article>')
+        for (chip, n, k, bt, d), img, href in zip(c["brds"], brd_imgs, brd_links))
     brd = (f'<section class="rl-sec" id="boards"><h2 class="sec">{c["brd_h"]}</h2><p class="sec-s">{c["brd_s"]}</p>'
            f'<div class="cams brds">{brds}</div><p class="cta-row"><a class="btn" href="../flash/">{ctx["icons"]["fw"]}{c["brd_cta"]}</a></p></section>')
 
     rids = "".join(f'<article class="feat"><span class="ico">{I[k]}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></article>' for k, t, d in c["rid"])
-    rid = (f'<section class="rl-sec" id="remote-id"><h2 class="sec">{c["rid_h"]} <span class="badge warn">{c["rid_tag"]}</span></h2><p class="sec-s">{c["rid_s"]}</p>'
+    rid = (f'<section class="rl-sec" id="remote-id"><h2 class="sec">{c["rid_h"]}</h2><p class="sec-s">{c["rid_s"]}</p>'
            f'<div class="feats">{rids}</div><div class="callout warn"><span class="tag">{WARN}\u00a0{c["rid_warn_t"]}</span><p>{c["rid_warn"]}</p></div><p class="cta-row"><a class="btn" href="{p["guide"]}#ch15">{c["rid_cta"]}</a></p><p class="fine">{c["rid_note"]}</p></section>')
 
 
