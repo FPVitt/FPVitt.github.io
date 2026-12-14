@@ -326,7 +326,8 @@ const button = $('fc-go');
 if (root && button) {
   const stepEl = $('fc-step'), bar = $('fc-bar'), logEl = $('fc-log'), box = $('fc-status');
   const pop = $('fc-pop');
-  const popup = (title, message) => {
+  const popup = (title, message, ok) => {
+    pop.classList.toggle('ok', !!ok);
     $('fc-pop-t').textContent = title;
     $('fc-pop-m').textContent = message;
     if (pop.open) pop.close();
@@ -394,6 +395,9 @@ if (root && button) {
       ui.progress(1);
       ui.step(t(FCS[found.key].done[0], FCS[found.key].done[1]).replace('{u}', found.uart));
       stepEl.className = 'ok';
+      popup(t('Flashed. Now disconnect BOOT', 'Caricato. Ora scollega BOOT'),
+        t('Disconnect the wire between BOOT and GND, then unplug the flight controller and plug it back in. While BOOT is still on GND, RecLink never starts.',
+          'Scollega il filo tra BOOT e GND, poi scollega il flight controller e ricollegalo. Finché BOOT resta a GND, RecLink non parte.'), true);
       track('flash/fc/done');
     } catch (e) {
       if (e && e.name === 'NotFoundError') {    // the port picker was closed without a port

@@ -29,6 +29,7 @@ esp-web-install-button{--esp-tools-button-color:var(--acc);--esp-tools-button-te
 code{background:var(--well);padding:1px 5px;border-radius:4px}.card ol{padding-left:1.2rem;color:var(--mut)}
 .pop{max-width:min(30rem,92vw);background:var(--card);color:var(--fg);border:1px solid var(--dng);border-radius:var(--radius-xl);padding:1.2rem 1.4rem}
 .pop::backdrop{background:rgba(0,0,0,.65)}.pop h3{margin:0 0 .6rem;color:var(--dng)}.pop form{text-align:right;margin:0}
+.pop.ok{border-color:var(--acc)}.pop.ok h3{color:var(--acc-ink)}
 .fcrow{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.2rem 0 1rem}
 #fc-go:disabled{opacity:.55;cursor:default}
 #fc-status{margin:1rem 0}#fc-status p{margin:.4rem 0}#fc-bar{width:100%;accent-color:var(--acc)}
@@ -158,5 +159,5 @@ fetch('https://api.github.com/repos/FPVitt/RecLink/releases?per_page=20').then(f
 </script>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module" onerror="document.querySelectorAll('.ewt-noload').forEach(function(e){e.hidden=false})"></script>
 <script src="uart-pick.js"></script>
-<script type="module" src="fc-flasher.js?v=0.5.3-4" onerror="document.getElementById('fc-noload').hidden=false;document.getElementById('fc-go').disabled=true"></script>
+<script type="module" src="fc-flasher.js?v=0.5.3-5" onerror="document.getElementById('fc-noload').hidden=false;document.getElementById('fc-go').disabled=true"></script>
 </body></html>
