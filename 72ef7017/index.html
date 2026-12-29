@@ -51,7 +51,7 @@
   #ch-testo{font-size:20px;font-weight:700;min-height:3.8em;margin-top:8px}
   #ch-tasti{display:flex;justify-content:space-around;width:100%;max-width:420px;min-height:110px;align-items:center}
   #ch-tasti button{width:104px;height:104px;border-radius:50%;font-size:15px;transition:transform .15s}
-  #ch-rifiuta{background:#d9202a}
+  #ch-rifiuta{background:#d9202a;position:relative;z-index:2}
   #chiamata.risposta #ch-rispondi{display:none}
   #menu{position:fixed;inset:0;z-index:15;background:radial-gradient(#fff3b0,#f9da31 60%,#ef7d1a);color:#151515;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:150px 18px calc(16px + env(safe-area-inset-bottom));overflow:auto}
   #menu.via{display:none}
@@ -402,7 +402,7 @@ const inChiamata = () => chiamata.classList.contains('arriva');
 let prossima = 18, squillo = 0, scansate = 0, parlata = null;
 const chTesto = t => $('ch-testo').textContent = t;
 const rispondi = $('ch-rispondi');
-let trucchi = [], resistenze = 3;
+let trucchi = [], resistenze = 3, sordoFino = 0;
 const tra = (a, b) => a + Math.random() * (b - a);
 const mescola = l => l.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function ripulisci() {                      // i tasti tornano come nuovi
@@ -424,11 +424,6 @@ const TRUCCHI = {
     rifiuta.style.transform = `translateX(${d}px)`; rispondi.style.transform = `translateX(${-d}px)`;
     return 'Occhio a dove metti il dito.';
   },
-  travestito: () => {                       // i colori mentono
-    rifiuta.style.background = '#58ae4d'; rifiuta.innerHTML = '📞<br>Rispondi';
-    rispondi.style.background = '#d9202a'; rispondi.innerHTML = '✖<br>Rifiuta';
-    return 'Ne sei proprio sicuro?';
-  },
   fantasma: () => {
     vola(rifiuta); rifiuta.style.opacity = 0; setTimeout(() => rifiuta.style.opacity = '', tra(600, 1400));
     return 'Dov’è finito? Boh.';
@@ -447,13 +442,14 @@ function chiama() {
   for (const k in premuti) premuti[k] = false;
   chiamata.className = 'arriva'; scansate = 0; squillo = 0; ripulisci();
   trucchi = mescola(Object.keys(TRUCCHI)); resistenze = 2 + Math.floor(Math.random() * 3);
+  sordoFino = 0;
   chTesto('chiamata in arrivo...');
 }
 function riaggancia() {
   clearInterval(parlata); parlata = null; chiamata.className = ''; prossima = 20 + Math.random() * 25; ripulisci();
 }
 function scansa() {
-  const nome = trucchi[scansate++]; tot++; boing(); ripulisci(); chTesto(TRUCCHI[nome]());
+  const nome = trucchi[scansate++]; sordoFino = performance.now() + 600; tot++; boing(); ripulisci(); chTesto(TRUCCHI[nome]());
 }
 tocco(rifiuta, () => {
   if (parlata) return riaggancia();
@@ -461,6 +457,7 @@ tocco(rifiuta, () => {
   trombone(); riaggancia(); prossima = tra(3, 9);      // e infatti richiama
 });
 tocco($('ch-rispondi'), () => {
+  if (performance.now() < sordoFino) return;
   tot++; boing(); ripulisci(); chiamata.classList.add('risposta');
   const frasi = caso([
     ['Dove sei?', 'Hai mangiato?', 'E mettiti la maglia della salute.'],
