@@ -401,24 +401,67 @@ const chiamata = $('chiamata'), rifiuta = $('ch-rifiuta');
 const inChiamata = () => chiamata.classList.contains('arriva');
 let prossima = 18, squillo = 0, scansate = 0, parlata = null;
 const chTesto = t => $('ch-testo').textContent = t;
+const rispondi = $('ch-rispondi');
+let trucchi = [], resistenze = 3;
+const tra = (a, b) => a + Math.random() * (b - a);
+const mescola = l => l.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+function ripulisci() {                      // i tasti tornano come nuovi
+  chiamata.querySelectorAll('.falso').forEach(e => e.remove());
+  for (const b of [rifiuta, rispondi]) b.style.cssText = '';
+  rifiuta.innerHTML = '✖<br>Rifiuta'; rispondi.innerHTML = '📞<br>Rispondi';
+}
+// sposta un tasto in un punto qualsiasi dello schermo
+function vola(b, scala = 1, giro = tra(-25, 25)) {
+  const x = tra(8, chiamata.clientWidth - b.offsetWidth - 8), y = tra(120, chiamata.clientHeight - b.offsetHeight - 16);
+  const base = {x: b.offsetLeft, y: b.offsetTop};
+  b.style.transform = `translate(${x - base.x}px, ${y - base.y}px) rotate(${giro}deg) scale(${scala})`;
+}
+const TRUCCHI = {
+  fuga: () => { vola(rifiuta); return 'Troppo lento.'; },
+  nano: () => { vola(rifiuta, tra(.3, .5)); return 'Ti serve una lente?'; },
+  scambio: () => {
+    const d = rispondi.offsetLeft - rifiuta.offsetLeft;
+    rifiuta.style.transform = `translateX(${d}px)`; rispondi.style.transform = `translateX(${-d}px)`;
+    return 'Occhio a dove metti il dito.';
+  },
+  travestito: () => {                       // i colori mentono
+    rifiuta.style.background = '#58ae4d'; rifiuta.innerHTML = '📞<br>Rispondi';
+    rispondi.style.background = '#d9202a'; rispondi.innerHTML = '✖<br>Rifiuta';
+    return 'Ne sei proprio sicuro?';
+  },
+  fantasma: () => {
+    vola(rifiuta); rifiuta.style.opacity = 0; setTimeout(() => rifiuta.style.opacity = '', tra(600, 1400));
+    return 'Dov’è finito? Boh.';
+  },
+  gemelli: () => {                          // copie finte, quella vera e' una sola
+    for (let i = 0; i < 4; i++) {
+      const c = document.createElement('button'); c.className = 'falso'; c.innerHTML = '✖<br>Rifiuta';
+      c.style.cssText = 'position:absolute;left:0;top:0;width:104px;height:104px;border-radius:50%;font-size:15px;background:#d9202a';
+      chiamata.appendChild(c); vola(c);
+      tocco(c, () => { tot++; trombone(); c.remove(); chTesto('Era finto. Ora è offesa.'); });
+    }
+    vola(rifiuta); return 'Uno solo è quello vero.';
+  }
+};
 function chiama() {
   for (const k in premuti) premuti[k] = false;
-  chiamata.className = 'arriva'; scansate = 0; squillo = 0;
-  rifiuta.style.transform = ''; rifiuta.innerHTML = '✖<br>Rifiuta';
+  chiamata.className = 'arriva'; scansate = 0; squillo = 0; ripulisci();
+  trucchi = mescola(Object.keys(TRUCCHI)); resistenze = 2 + Math.floor(Math.random() * 3);
   chTesto('chiamata in arrivo...');
 }
 function riaggancia() {
-  clearInterval(parlata); parlata = null; chiamata.className = ''; prossima = 20 + Math.random() * 25;
+  clearInterval(parlata); parlata = null; chiamata.className = ''; prossima = 20 + Math.random() * 25; ripulisci();
+}
+function scansa() {
+  const nome = trucchi[scansate++]; tot++; boing(); ripulisci(); chTesto(TRUCCHI[nome]());
 }
 tocco(rifiuta, () => {
   if (parlata) return riaggancia();
-  if (++scansate < 3) {                      // il tasto scappa due volte
-    tot++; boing(); rifiuta.style.transform = `translate(${scansate === 1 ? 190 : 40}px, ${scansate === 1 ? -20 : -110}px)`;
-    chTesto(scansate === 1 ? 'Rifiuti tua madre?? Cioè, la sua.' : 'Guarda che richiama.');
-  } else { trombone(); riaggancia(); prossima = 4; }   // e infatti richiama
+  if (scansate < resistenze) return scansa();
+  trombone(); riaggancia(); prossima = tra(3, 9);      // e infatti richiama
 });
 tocco($('ch-rispondi'), () => {
-  tot++; boing(); chiamata.classList.add('risposta'); rifiuta.style.transform = '';
+  tot++; boing(); ripulisci(); chiamata.classList.add('risposta');
   const frasi = caso([
     ['Dove sei?', 'Hai mangiato?', 'E mettiti la maglia della salute.'],
     ['Il letto chi lo rifà, la Panterona?', 'Ah, sono io la Panterona.', 'Rifallo comunque.'],
