@@ -410,20 +410,22 @@ function ripulisci() {                      // i tasti tornano come nuovi
   for (const b of [rifiuta, rispondi]) b.style.cssText = '';
   rifiuta.innerHTML = '✖<br>Rifiuta'; rispondi.innerHTML = '📞<br>Rispondi';
 }
-// sposta un tasto in un punto qualsiasi dello schermo
+// sposta un tasto in un punto a caso, ma sempre lontano da Rispondi (che non si muove mai):
+// fra i due restano almeno 50px, cosi' un dito sul rosso non puo' prendere il verde
 function vola(b, scala = 1, giro = tra(-25, 25)) {
-  const x = tra(8, chiamata.clientWidth - b.offsetWidth - 8), y = tra(120, chiamata.clientHeight - b.offsetHeight - 16);
-  const base = {x: b.offsetLeft, y: b.offsetTop};
-  b.style.transform = `translate(${x - base.x}px, ${y - base.y}px) rotate(${giro}deg) scale(${scala})`;
+  const verde = rispondi.getBoundingClientRect(), schermo = chiamata.getBoundingClientRect();
+  const gx = verde.x - schermo.x + verde.width / 2, gy = verde.y - schermo.y + verde.height / 2;
+  const minima = (verde.width + b.offsetWidth * scala) / 2 + 50;
+  let x, y, n = 0;
+  do {
+    x = tra(8, chiamata.clientWidth - b.offsetWidth - 8); y = tra(120, chiamata.clientHeight - b.offsetHeight - 16);
+  } while (Math.hypot(x + b.offsetWidth / 2 - gx, y + b.offsetHeight / 2 - gy) < minima && ++n < 200);
+  if (n >= 200) { x = 8; y = 120; }
+  b.style.transform = `translate(${x - b.offsetLeft}px, ${y - b.offsetTop}px) rotate(${giro}deg) scale(${scala})`;
 }
 const TRUCCHI = {
   fuga: () => { vola(rifiuta); return 'Troppo lento.'; },
-  nano: () => { vola(rifiuta, tra(.3, .5)); return 'Ti serve una lente?'; },
-  scambio: () => {
-    const d = rispondi.offsetLeft - rifiuta.offsetLeft;
-    rifiuta.style.transform = `translateX(${d}px)`; rispondi.style.transform = `translateX(${-d}px)`;
-    return 'Occhio a dove metti il dito.';
-  },
+  nano: () => { vola(rifiuta, tra(.55, .7)); return 'Ti serve una lente?'; },
   fantasma: () => {
     vola(rifiuta); rifiuta.style.opacity = 0; setTimeout(() => rifiuta.style.opacity = '', tra(600, 1400));
     return 'Dov’è finito? Boh.';
