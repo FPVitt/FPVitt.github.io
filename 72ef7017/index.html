@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Arriva al punto</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+  body{display:flex;flex-direction:column;height:100dvh;background:#151515;color:#fff;
+    font:16px/1.25 -apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#ef7d1a;font-weight:900;font-size:18px;padding:calc(7px + env(safe-area-inset-top)) 12px 7px}
+  button{font:inherit;font-weight:900;border:0;border-radius:14px;background:#58ae4d;color:#fff;padding:10px 14px;touch-action:none}
+  header button{background:#0003;padding:6px 10px}
+  main{flex:1;min-height:0;position:relative}
+  section{display:none;position:absolute;inset:0;flex-direction:column;gap:8px;padding:8px 10px}
+  section.attiva{display:flex}
+  .stato{display:flex;justify-content:space-between;font-weight:900;color:#f9da31}
+  .frase{min-height:2.5em;text-align:center;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .quadro{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;border-radius:14px;touch-action:none;max-width:100%;max-height:100%}
+  .tasti{display:flex;gap:8px}.tasti button{flex:1;min-height:68px;font-size:30px;background:#333}
+  .tasti button.salto{flex:1.4;background:#ef7d1a}
+  #campo{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(#fff3b0,#f9da31);color:#151515;touch-action:none}
+  #campo button{position:absolute;white-space:nowrap}
+  #salta{font-size:21px;min-height:56px;transition:left .1s,top .1s,transform .15s;z-index:3;box-shadow:0 5px 0 #2d6b27}
+  .mosca{background:#8bc483!important;z-index:2;box-shadow:0 5px 0 #5a8d55}
+  .banner{position:absolute;left:6%;right:6%;background:#fff;border:3px solid #d9202a;border-radius:12px;padding:14px 10px;text-align:center;font-weight:900;z-index:4;animation:pop .25s}
+  #campo .banner button{right:3px;top:3px;background:#bbb;padding:1px 6px;font-size:11px;border-radius:5px}
+  .finestra{position:absolute;inset:0;background:#000a;z-index:5;display:flex;align-items:center;justify-content:center}
+  .scheda{position:relative;width:88%;height:260px;background:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:900;overflow:hidden}
+  #campo .scheda button{transition:left .12s,top .12s}
+  .barra{height:20px;background:#ddd;border-radius:10px;overflow:hidden;margin:26px 0 12px}.barra i{display:block;height:100%;width:0;background:#58ae4d}
+  #crono{font:900 76px/1 ui-monospace,Menlo,monospace;color:#f9da31;font-variant-numeric:tabular-nums}
+  #ferma{width:190px;height:190px;border-radius:50%;background:#d9202a;font-size:34px;box-shadow:0 10px 0 #7d1017}
+  #ferma:active{transform:translateY(8px);box-shadow:0 2px 0 #7d1017}
+  .centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+  .attestato{flex:1;background:#fff;color:#151515;border:8px double #ef7d1a;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:14px}
+  .grande{font-size:30px;font-weight:900}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:4px 12px calc(8px + env(safe-area-inset-bottom));font-weight:800}
+  .scossa{animation:scossa .3s}
+  @keyframes scossa{25%{transform:translate(-8px,3px)}75%{transform:translate(8px,-3px)}}
+  @keyframes pop{from{transform:scale(.3)}}
+  #radio{position:absolute;left:8px;right:8px;top:6px;z-index:20;background:#fff;color:#151515;border-radius:14px;padding:8px;box-shadow:0 8px 30px #000a;text-align:center;font-weight:900}
+  #radio.chiusa{visibility:hidden;pointer-events:none;transform:translateY(-200%)}
+  #radio iframe{display:block;width:100%;height:120px;border:0;margin-top:6px}
+</style>
+</head>
+<body>
+<header><span>PENSI DI FARCELA?</span><span><button id="musica" aria-label="Musica">🎵</button> <button id="muto" aria-label="Suoni">🔊</button></span></header>
+<main>
+  <div id="radio">
+    Colonna sonora: Kek119 · premi ▶
+    <iframe id="sc" title="Lettore SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkek119%2Fscherzi-di-merda&visual=false&show_comments=false&hide_related=true&show_teaser=false&color=%23ef7d1a"></iframe>
+  </div>
+  <section class="attiva" id="s-salta">
+    <div class="stato"><span>Salta il vocale</span><span id="fase">fase 1/4</span></div>
+    <div id="campo"><button id="salta">SALTA L’AUDIO ⏭</button></div>
+    <div class="frase" id="f-salta">Dura 27 minuti. Un tocco e sei libero.</div>
+  </section>
+
+  <section id="s-platform">
+    <div class="stato"><span id="livello">Livello 1/3</span><span id="morti">💀 0</span></div>
+    <div class="quadro"><canvas id="c-platform" width="720" height="880"></canvas></div>
+    <div class="frase" id="f-platform">Porta il succo fino al PUNTO. È lì davanti.</div>
+    <div class="tasti"><button id="sx">◀</button><button id="dx">▶</button><button class="salto" id="su">SALTA</button></div>
+  </section>
+
+  <section id="s-volo">
+    <div class="stato"><span>Vola fino al punto</span><span id="record">record 0/10</span></div>
+    <div class="quadro"><canvas id="c-volo" width="720" height="1000"></canvas></div>
+    <div class="frase" id="f-volo">Tocca per volare. Ne bastano 10.</div>
+  </section>
+
+  <section id="s-crono">
+    <div class="stato"><span>Fermalo a 27,00</span><span id="prove">prove 0</span></div>
+    <div class="centro">
+      <div id="crono">00,00</div>
+      <button id="ferma">VIA</button>
+      <div class="frase" id="f-crono">27 minuti, 27 secondi. Stessa fatica.</div>
+    </div>
+  </section>
+
+  <section id="s-fine">
+    <div class="attestato">
+      <div class="grande">ATTESTATO DI PAZIENZA</div>
+      <div>Morti sul percorso</div><div class="grande" id="a-morti">0</div>
+      <div>Vocali saltati davvero</div><div class="grande">0</div>
+      <div>Tentativi inutili</div><div class="grande" id="a-tot">0</div>
+      <div><i>Ma si, niente...</i></div>
+    </div>
+    <button id="condividi" style="min-height:56px">Mandalo nel gruppo</button>
+  </section>
+</main>
+<nav><span id="passo">1 di 5</span><button id="avanti">Mi arrendo →</button></nav>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const caso = l => l[Math.floor(Math.random() * l.length)];
+let attuale = 0, tot = 0, morti = 0, muto = false, audio;
+
+/* ---------- suoni ---------- */
+function nota(f, quando = 0, durata = .12, tipo = 'square', fine = f) {
+  if (muto) return;
+  audio ||= new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + quando;
+  o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(fine, t + durata);
+  g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + durata);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + durata);
+}
+const boing = () => nota(300, 0, .15, 'sine', 800);
+const botto = () => { nota(220, 0, .35, 'sawtooth', 50); navigator.vibrate?.(90); };
+const trombone = () => [233, 220, 208, 175].forEach((f, i) => nota(f, i * .2, i === 3 ? .5 : .18, 'sawtooth'));
+const scuoti = el => { el.classList.remove('scossa'); void el.offsetWidth; el.classList.add('scossa'); };
+const tocco = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(e); });
+
+/* =============== 1: SALTA IL VOCALE =============== */
+const campo = $('campo'), salta = $('salta');
+let prese = 0, fase = 1, mosche = [], banner = 0;
+const dire = t => $('f-salta').textContent = t;
+const posa = (b, dentro = campo) => {
+  b.style.left = Math.random() * Math.max(0, dentro.clientWidth - b.offsetWidth) + 'px';
+  b.style.top = Math.random() * Math.max(0, dentro.clientHeight - b.offsetHeight - 6) + 'px';
+};
+function crea(tag, classe, testo, dentro = campo) {
+  const e = document.createElement(tag); e.className = classe; e.textContent = testo; dentro.appendChild(e); return e;
+}
+function mosca() {
+  if (mosche.length > 9) return;
+  const b = crea('button', 'mosca', caso(['SALTA L’AUDIO ⏭', 'SALTA L’AUDlO ⏭', 'SALTA LO ZIO ⏭', 'ALLUNGA L’AUDIO ⏭', 'SALSA L’AUDIO 🍅']));
+  posa(b);
+  const m = {b, x: b.offsetLeft, y: b.offsetTop, vx: (Math.random() < .5 ? -1 : 1) * (50 + Math.random() * 70), vy: (Math.random() < .5 ? -1 : 1) * (50 + Math.random() * 70)};
+  mosche.push(m);
+  tocco(b, () => { tot++; trombone(); scuoti(campo); dire('Era finto. +4 minuti e sono arrivati i parenti.'); b.remove(); mosche = mosche.filter(n => n !== m); mosca(); mosca(); });
+}
+function pubblicita() {
+  const d = crea('div', 'banner', caso(['🔔 HAI VINTO un secondo vocale!', '⚠️ Il tuo orecchio ha un virus (è lui)', '📞 Mamma ti chiama. Ah no, è ancora lui.', '🧃 Succo del Discorso: ora in offerta']));
+  d.style.top = 10 + Math.random() * 60 + '%';
+  tocco(d, () => { tot++; nota(150); dire('La X era quella piccola. Piccolissima.'); });
+  tocco(crea('button', '', '✕', d), () => { boing(); d.remove(); banner--; });
+  banner++;
+}
+function finestra(html) {
+  const f = crea('div', 'finestra', ''), s = crea('div', 'scheda', '', f); s.innerHTML = html; return [f, s];
+}
+function bottone(s, testo, x, y, fn, stile = '') {
+  const b = crea('button', '', testo, s); b.style.cssText = `left:${x}px;top:${y}px;${stile}`; tocco(b, () => fn(b)); return b;
+}
+function sicuro() {                     // fase 2
+  fase = 2; $('fase').textContent = 'fase 2/4';
+  const [f, s] = finestra('Sei SICURO di voler saltare?<br>Ci teneva tanto.'); let n = 0;
+  bottone(s, 'NO, ascolto tutto', 40, 90, () => { tot++; trombone(); dire('Che persona splendida. +12 minuti.'); scuoti(s); }, 'width:210px;height:80px;font-size:19px');
+  bottone(s, 'sì', 120, 200, b => {
+    tot++; boing();
+    if (++n < 5) { posa(b, s); b.style.transform = `scale(${1 - n * .1})`; dire(['Sicuro sicuro?', 'Guarda che si offende.', 'Ha già iniziato a piangere.', 'Ultima possibilità (bugia).'][n - 1]); }
+    else { f.remove(); cursore(); }
+  }, 'padding:4px 12px;font-size:13px;background:#999');
+}
+function cursore() {                    // fase 3
+  fase = 3; $('fase').textContent = 'fase 3/4';
+  dire('Tieni premuto. Fino in fondo. Senza mollare.');
+  const [f, s] = finestra('Tieni premuto per saltare<div class="barra"><i></i></div>');
+  const i = s.querySelector('i'); let p = 0, giu = false, tradito = false;
+  const b = bottone(s, '⏭ TIENI PREMUTO', 30, 120, () => giu = true, 'width:230px;height:100px;font-size:20px');
+  const lascia = () => giu = false;
+  addEventListener('pointerup', lascia); addEventListener('pointercancel', lascia);
+  const t = setInterval(() => {
+    p = Math.max(0, Math.min(100, p + (giu ? 1.3 : -4))); i.style.width = p + '%';
+    if (giu) nota(200 + p * 6, 0, .04, 'sine');
+    if (p > 92 && !tradito) { tradito = true; p = 4; giu = false; botto(); scuoti(s); tot++; b.textContent = 'DI NUOVO. Scusa.'; dire('Al 93% ha detto «aspetta, un’ultima cosa».'); }
+    if (p >= 100) { clearInterval(t); removeEventListener('pointerup', lascia); f.remove(); finale(); }
+  }, 40);
+}
+function finale() {                     // fase 4
+  fase = 4; $('fase').textContent = 'fase 4/4';
+  const [f, s] = finestra('Salto in corso...<div class="barra"><i></i></div><p></p>'); let p = 0;
+  const t = setInterval(() => {
+    p += p < 90 ? 3 : .15; s.querySelector('i').style.width = p + '%'; s.querySelector('p').textContent = p.toFixed(1) + '%';
+    if (p >= 99.4) {
+      clearInterval(t); trombone(); scuoti(s);
+      s.innerHTML = '✅ VOCALE SALTATO!<br><br>Prossimo vocale in coda:<br><span style="font-size:40px">54:12</span><br>«allora, riguardo a prima...»';
+      bottone(s, 'NOOOO', 70, 190, () => {
+        tot++; f.remove(); mosche.forEach(m => m.b.remove()); mosche = []; campo.querySelectorAll('.banner').forEach(d => d.remove());
+        prese = banner = 0; fase = 1; $('fase').textContent = 'fase 1/4'; salta.style.transform = ''; dire('Si ricomincia. Come i suoi discorsi.');
+      }, 'width:150px;background:#d9202a');
+    }
+  }, 60);
+}
+tocco(salta, () => {
+  if (fase !== 1) return;
+  tot++; boing(); prese++; posa(salta); salta.style.transform = `rotate(${Math.random() * 40 - 20}deg) scale(${Math.max(.65, 1 - prese * .05)})`;
+  dire(['Preso! Cioè, quasi.', 'Scappa come lui dalle conclusioni.', 'Sono arrivati i cloni. Uno solo è vero.', 'Dai che ci sei. (No.)', 'Ora anche la pubblicità.', 'Mira meglio, non dormire.'][Math.min(prese - 1, 5)]);
+  if (prese >= 2) { mosca(); mosca(); }
+  if (prese >= 4 && banner < 2) pubblicita();
+  if (prese >= 8) sicuro();
+});
+
+/* =============== 2: PLATFORM DELLE TRAPPOLE =============== */
+const g = $('c-platform').getContext('2d');
+const premuti = {sx: false, dx: false, su: false};
+for (const id of ['sx', 'dx', 'su']) {
+  const b = $(id);
+  tocco(b, e => { premuti[id] = true; b.setPointerCapture?.(e.pointerId); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => premuti[id] = false);
+}
+const tasti = {ArrowLeft: 'sx', ArrowRight: 'dx', ArrowUp: 'su', ' ': 'su'};
+addEventListener('keydown', e => tasti[e.key] && (premuti[tasti[e.key]] = true));
+addEventListener('keyup', e => tasti[e.key] && (premuti[tasti[e.key]] = false));
+
+const suolo = (x, w) => ({x, y: 360, w, h: 80});
+const LIVELLI = [
+  () => ({p: [20, 332], meta: {x: 318, y: 326}, solidi: [suolo(0, 150), suolo(150, 62), suolo(212, 148)], spine: [],
+    trappole: [
+      {se: p => p.x + p.w > 142, fai: L => { L.solidi[1].cade = 1; }, frase: 'Il pavimento aveva un impegno.'},
+      {se: p => p.x + p.w > 232 && p.y > 300, fai: L => L.spine.push({x: 268, y: 342, w: 28, h: 18}), frase: 'Spine. Come le sue premesse.'}]}),
+  () => ({p: [20, 332], meta: {x: 318, y: 326}, solidi: [suolo(0, 360)], spine: [],
+    trappole: [
+      {se: p => p.x + p.w > 270, fai: L => { L.meta.x = 14; L.scappata = 1; }, frase: 'Il punto si è spostato. Classico.'},
+      {se: (p, L) => L.scappata && p.x < 222, fai: L => L.solidi.push({x: 138, y: 90, w: 48, h: 46, cade: 1, pesa: 1}), frase: 'Ti è caduta addosso una digressione.'}]}),
+  () => ({p: [14, 332], meta: {x: 318, y: 326}, solidi: [suolo(0, 100), suolo(150, 70), suolo(275, 85)], spine: [], fantasma: {x: 226, y: 285, w: 36, h: 18},
+    trappole: [{se: p => p.x + p.w > 296, fai: L => L.spine.push({x: 292, y: 342, w: 22, h: 18}), frase: 'Proprio sul più bello.'}]})
+];
+let liv = 0, L, p, pausa = 0;
+const dici2 = t => $('f-platform').textContent = t;
+function carica() {
+  L = LIVELLI[liv](); p = {x: L.p[0], y: L.p[1], w: 22, h: 28, vx: 0, vy: 0, terra: false, verso: 1};
+  $('livello').textContent = `Livello ${liv + 1}/3`;
+}
+const tocca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+function muori(frase) {
+  morti++; tot++; botto(); scuoti($('c-platform')); $('morti').textContent = '💀 ' + morti;
+  const memoria = L.visto; carica(); L.visto = memoria; pausa = .35;
+  dici2(frase || caso(['Morto. Ma si, niente.', 'Ti sei perso nel discorso.', 'Ci eri quasi. Non è vero.', 'Lui intanto sta ancora parlando.', 'Skill issue, direbbe la Panterona.']));
+}
+function passoPlatform(dt) {
+  if (pausa > 0) { pausa -= dt; return; }
+  p.vx = (premuti.dx ? 150 : 0) - (premuti.sx ? 150 : 0); if (p.vx) p.verso = Math.sign(p.vx);
+  if (premuti.su && p.terra) { p.vy = -520; nota(300, 0, .12, 'square', 600); }
+  p.vy = Math.min(700, p.vy + 1500 * dt);
+
+  for (const t of L.trappole) if (!t.fatta && t.se(p, L)) { t.fatta = true; t.fai(L); dici2(t.frase); nota(90, 0, .2, 'sawtooth'); }
+  for (const s of L.solidi) if (s.cade) {
+    s.v = (s.v || 0) + 2400 * dt; s.y += s.v * dt;
+    if (s.pesa && tocca(p, s)) return muori('Schiacciato da una digressione. Aspetta che finisca.');
+    if (s.pesa && s.y >= 360 - s.h) { s.y = 360 - s.h; s.cade = 0; botto(); }
+  }
+  const fermi = L.solidi.filter(s => !s.cade);
+  p.x = Math.max(0, Math.min(360 - p.w, p.x + p.vx * dt));
+  for (const s of fermi) if (tocca(p, s)) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w;
+  const testa = p.y; p.y += p.vy * dt; p.terra = false;
+  // blocco invisibile: esiste solo quando ci sbatti
+  const F = L.fantasma;
+  if (F && !F.visto && p.vy < 0 && testa >= F.y + F.h && tocca(p, F)) { F.visto = true; L.solidi.push(F); fermi.push(F); nota(700); dici2('Un blocco invisibile. Giustissimo.'); }
+  for (const s of fermi) if (tocca(p, s)) {
+    if (p.vy > 0) { p.y = s.y - p.h; p.terra = true; } else p.y = s.y + s.h;
+    p.vy = 0;
+  }
+  if (p.y > 450 || L.spine.some(s => tocca(p, s))) return muori();
+  if (tocca(p, {x: L.meta.x, y: L.meta.y, w: 24, h: 34})) {
+    boing();
+    if (liv < 2) { liv++; carica(); dici2(liv === 1 ? 'Bravo. Questo è facilissimo, giuro.' : 'Ultimo livello. Il punto è vicino.'); }
+    else { liv = 0; carica(); trombone(); dici2('CE L’HAI FATTA! Il punto era: «ma si, niente». Rifallo.'); }
+    pausa = .8;
+  }
+}
+function succo(c, x, y, verso) {        // il personaggio: un brick con gli occhi
+  c.fillStyle = '#ef7d1a'; c.fillRect(x, y + 6, 22, 22);
+  c.fillStyle = '#f9da31'; c.beginPath(); c.moveTo(x, y + 6); c.lineTo(x + 5, y); c.lineTo(x + 17, y); c.lineTo(x + 22, y + 6); c.fill();
+  c.fillStyle = '#58ae4d'; c.fillRect(x, y + 20, 22, 5);
+  c.fillStyle = '#fff'; c.fillRect(x + 4 + verso * 2, y + 9, 6, 7); c.fillRect(x + 13 + verso * 2, y + 9, 6, 7);
+  c.fillStyle = '#151515'; c.fillRect(x + 6 + verso * 3, y + 11, 3, 4); c.fillRect(x + 15 + verso * 3, y + 11, 3, 4);
+}
+function disegnaPlatform() {
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  g.fillStyle = '#fbeeaa'; g.fillRect(0, 0, 360, 440);
+  g.fillStyle = '#f0dc7a'; g.font = '900 54px sans-serif'; g.textAlign = 'center';
+  g.fillText(['BLA BLA', 'CIOÈ...', 'QUINDI'][liv], 180, 130); g.fillText(['BLA BLA', 'NIENTE', 'NIENTE'][liv], 180, 190);
+  for (const s of L.solidi) {
+    g.fillStyle = '#8a5a2b'; g.fillRect(s.x, s.y, s.w + .5, s.h);
+    g.fillStyle = s.pesa ? '#d9202a' : s.y === 285 ? '#999' : '#58ae4d'; g.fillRect(s.x, s.y, s.w + .5, s.pesa ? s.h : s.y === 285 ? s.h : 10);
+    if (s.pesa) { g.fillStyle = '#fff'; g.font = '900 11px sans-serif'; g.fillText('CIOÈ', s.x + s.w / 2, s.y + 27); }
+  }
+  g.fillStyle = '#151515';
+  for (const s of L.spine) for (let i = 0; i < s.w - 1; i += s.w / 3) { g.beginPath(); g.moveTo(s.x + i, s.y + s.h); g.lineTo(s.x + i + s.w / 6, s.y); g.lineTo(s.x + i + s.w / 3, s.y + s.h); g.fill(); }
+  const m = L.meta;
+  g.fillRect(m.x + 2, m.y - 4, 3, 38); g.fillStyle = '#d9202a'; g.beginPath(); g.moveTo(m.x + 5, m.y - 4); g.lineTo(m.x + 30, m.y + 5); g.lineTo(m.x + 5, m.y + 14); g.fill();
+  g.font = '900 12px sans-serif'; g.fillText('PUNTO', m.x + 8, m.y - 10);
+  succo(g, p.x, p.y, p.verso);
+}
+
+/* =============== 3: VOLO =============== */
+const cv = $('c-volo'), v = cv.getContext('2d');
+let V, record = 0;
+function nuovoVolo() { V = {y: 220, vy: 0, muri: [], t: 0, punti: 0, via: false, stop: 0}; }
+tocco(cv, () => {
+  if (V.stop > 0) return;
+  if (!V.via) V.via = true;
+  V.vy = -330; nota(420, 0, .08, 'sine', 700);
+});
+addEventListener('keydown', e => { if (attuale === 2 && e.key === ' ') { V.via = true; V.vy = -330; } });
+function schianto() {
+  tot++; morti++; botto(); scuoti(cv);
+  const n = V.punti;
+  $('f-volo').textContent = n >= 9 ? '9 su 10!!! Il decimo si è chiuso. Coincidenza.' : n >= 5 ? `${n} su 10. Stavi quasi capendo il discorso.` : caso([`${n}. Imbarazzante.`, `${n} su 10. Anche lui fa di meglio.`, 'Hai sbattuto contro un «praticamente».']);
+  nuovoVolo(); V.stop = .7;
+}
+function passoVolo(dt) {
+  if (V.stop > 0) { V.stop -= dt; return; }
+  if (!V.via) return;
+  V.vy += 1000 * dt; V.y += V.vy * dt; V.t -= dt;
+  if (V.t <= 0) { V.t = 1.45; V.muri.push({x: 370, c: 130 + Math.random() * 220, gap: 135, n: V.muri.length + 1, parola: caso(['CIOÈ', 'TIPO', 'BOH', 'NIENTE', 'ALLORA'])}); }
+  for (const m of V.muri) {
+    m.x -= 135 * dt;
+    if (m.n === 10 && m.x < 160) m.gap = Math.max(0, m.gap - 700 * dt);              // il decimo si chiude
+    if (m.n % 4 === 0 && m.x < 210) m.c += Math.sin(m.x / 14) * 110 * dt;            // alcuni si muovono
+    if (!m.passato && m.x + 46 < 70) { m.passato = true; V.punti++; nota(880, 0, .1); if (V.punti > record) { record = V.punti; $('record').textContent = `record ${record}/10`; } }
+    if (92 > m.x && 70 < m.x + 46 && (V.y + 2 < m.c - m.gap / 2 || V.y + 26 > m.c + m.gap / 2)) return schianto();
+  }
+  if (V.y > 480 || V.y < -10) schianto();
+}
+function disegnaVolo() {
+  v.setTransform(2, 0, 0, 2, 0, 0);
+  v.fillStyle = '#e7ded3'; v.fillRect(0, 0, 360, 500);
+  v.textAlign = 'center'; v.fillStyle = '#0002'; v.font = '900 150px sans-serif'; v.fillText(V.punti, 180, 200);
+  for (const m of V.muri) {
+    for (const [y, h] of [[0, m.c - m.gap / 2], [m.c + m.gap / 2, 500 - m.c - m.gap / 2]]) {
+      if (h <= 0) continue;
+      v.fillStyle = '#58ae4d'; v.fillRect(m.x, y, 46, h);
+      v.fillStyle = '#fff8'; for (let k = 8; k < h - 6; k += 9) { const w = 8 + Math.abs(Math.sin(k + m.n)) * 28; v.fillRect(m.x + 23 - w / 2, y + k, w, 3); }
+    }
+    v.fillStyle = '#151515'; v.font = '900 12px sans-serif'; v.fillText(m.parola, m.x + 23, m.c - m.gap / 2 - 6);
+  }
+  succo(v, 70, V.y, 1);
+  if (!V.via) { v.fillStyle = '#151515'; v.font = '900 26px sans-serif'; v.fillText('TOCCA PER VOLARE', 180, 340); }
+}
+
+/* =============== 4: CRONOMETRO TRUCCATO =============== */
+let corre = false, t0 = 0, prove = 0;
+const formato = x => x.toFixed(2).padStart(5, '0').replace('.', ',');
+tocco($('ferma'), () => {
+  if (!corre) { corre = true; t0 = performance.now(); $('ferma').textContent = 'STOP'; boing(); return; }
+  corre = false; prove++; tot++; $('ferma').textContent = 'RIPROVA';
+  const vero = (performance.now() - t0) / 1000 * 3, vicino = Math.abs(vero - 27) < 2.5;
+  const finto = vicino ? caso([26.99, 27.01, 26.98, 27.02]) : vero;
+  $('crono').textContent = formato(finto); $('prove').textContent = 'prove ' + prove; trombone(); scuoti($('crono'));
+  if (vicino && prove >= 5 && prove % 5 === 0) { $('crono').textContent = '27,00'; setTimeout(() => { $('crono').textContent = '27,0001'; botto(); $('f-crono').textContent = 'Eh no. C’era anche un decimillesimo.'; }, 900); return; }
+  $('f-crono').textContent = vicino ? caso(['UN CENTESIMO. Che peccato enorme.', 'Così vicino. Riprova, stavolta è tua.', 'Il dito ha esitato. Il tuo, non il gioco.', 'Giuriamo che non è truccato.'])
+    : vero < 27 ? 'Fretta? Lui non ne ha mai avuta.' : 'Ti sei addormentato a metà. Comprensibile.';
+});
+
+/* =============== navigazione e ciclo =============== */
+const schermate = [...document.querySelectorAll('section')];
+function vai(i) {
+  attuale = i; schermate.forEach((s, k) => s.classList.toggle('attiva', k === i));
+  $('passo').textContent = `${i + 1} di ${schermate.length}`;
+  $('avanti').textContent = i === schermate.length - 1 ? 'Soffri ancora ↺' : 'Mi arrendo →';
+  for (const k in premuti) premuti[k] = false; corre = false; nuovoVolo();
+  if (i === 4) { $('a-morti').textContent = morti; $('a-tot').textContent = tot; trombone(); }
+}
+tocco($('avanti'), () => vai((attuale + 1) % schermate.length));
+tocco($('muto'), () => { muto = !muto; $('muto').textContent = muto ? '🔇' : '🔊'; });
+$('condividi').onclick = async () => {
+  const text = `Sono morto ${morti} volte e non ho saltato neanche un vocale. Ma si, niente...`;
+  try { if (navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); $('condividi').textContent = 'Copiato!'; } }
+  catch { $('condividi').textContent = 'Non è partito. Coerente.'; }
+};
+
+/* ---------- colonna sonora (lettore ufficiale SoundCloud) ---------- */
+const TRACCE = ['scherzi-di-merda', 'i-topi', 'basta'];
+const radio = $('radio');
+let traccia = 0, suona = false;
+tocco($('musica'), () => radio.classList.toggle('chiusa'));
+if (window.SC) {
+  const sc = SC.Widget($('sc')), E = SC.Widget.Events;
+  const carica_traccia = () => sc.load('https://soundcloud.com/kek119/' + TRACCE[traccia],
+    {auto_play: true, visual: false, show_comments: false, hide_related: true, show_teaser: false, color: '#ef7d1a'});
+  sc.bind(E.PLAY, () => { suona = true; radio.classList.add('chiusa'); });
+  sc.bind(E.PAUSE, () => suona = false);
+  sc.bind(E.FINISH, () => { traccia = (traccia + 1) % TRACCE.length; carica_traccia(); });
+  tocco($('muto'), () => muto ? sc.pause() : sc.play());
+} else {
+  radio.textContent = 'Musica non disponibile senza connessione.';
+  setTimeout(() => radio.classList.add('chiusa'), 2500);
+}
+// se non preme play, il riquadro si toglie al primo cambio di gioco
+$('avanti').addEventListener('pointerdown', () => radio.classList.add('chiusa'));
+
+carica(); nuovoVolo();
+let prima = performance.now(), resto = 0;
+function ciclo(ora) {
+  resto += Math.min(.1, (ora - prima) / 1000); prima = ora;
+  while (resto >= 1 / 120) {
+    if (attuale === 1) passoPlatform(1 / 120);
+    if (attuale === 2) passoVolo(1 / 120);
+    resto -= 1 / 120;
+  }
+  if (attuale === 0) for (const m of mosche) {
+    const W = campo.clientWidth - m.b.offsetWidth, H = campo.clientHeight - m.b.offsetHeight;
+    m.x += m.vx / 60; m.y += m.vy / 60;
+    if (m.x < 0 || m.x > W) { m.vx *= -1; m.x = Math.max(0, Math.min(W, m.x)); }
+    if (m.y < 0 || m.y > H) { m.vy *= -1; m.y = Math.max(0, Math.min(H, m.y)); }
+    m.b.style.left = m.x + 'px'; m.b.style.top = m.y + 'px';
+  }
+  if (attuale === 1) disegnaPlatform();
+  if (attuale === 2) disegnaVolo();
+  if (attuale === 3 && corre) $('crono').textContent = formato((ora - t0) / 1000 * 3);
+  requestAnimationFrame(ciclo);
+}
+posa(salta); salta.style.left = '18%'; salta.style.top = '45%';
+requestAnimationFrame(ciclo);
+</script>
+</body>
+</html>
