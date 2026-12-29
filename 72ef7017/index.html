@@ -42,15 +42,17 @@
   .scossa{animation:scossa .3s}
   @keyframes scossa{25%{transform:translate(-8px,3px)}75%{transform:translate(8px,-3px)}}
   @keyframes pop{from{transform:scale(.3)}}
-  #stanza{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px;background:#fbeeaa;color:#151515;display:flex;align-items:center;justify-content:center;transition:background .1s}
-  #stanza.guarda{background:#ff8f8f}
-  #pantera{height:72%;max-width:80%}
-  #fumetto{position:absolute;top:10px;left:10px;right:10px;background:#fff;border-radius:14px;padding:8px;text-align:center;font-weight:900}
-  #ciabatta{position:absolute;font-size:110px;left:50%;top:50%;opacity:0;pointer-events:none}
-  #ciabatta.vola{animation:vola .6s ease-in}
-  @keyframes vola{from{opacity:1;transform:translate(-50%,-260px) rotate(0) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) rotate(720deg) scale(2)}}
-  #ascolta{min-height:88px;font-size:22px;background:#ef7d1a;flex:none}
-  #ascolta.giu{background:#136c3c;transform:scale(.97)}
+  #chiamata{position:fixed;inset:0;z-index:18;background:linear-gradient(#3a2a12,#151515);display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));overflow:hidden}
+  #chiamata.arriva{display:flex;animation:pop .25s}
+  #chiamata svg{width:170px;height:200px;animation:squilla .5s infinite}
+  #chiamata.risposta svg{animation:none}
+  @keyframes squilla{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+  #ch-nome{font-size:32px;font-weight:900;color:#f9da31}
+  #ch-testo{font-size:20px;font-weight:700;min-height:3.8em;margin-top:8px}
+  #ch-tasti{display:flex;justify-content:space-around;width:100%;max-width:420px;min-height:110px;align-items:center}
+  #ch-tasti button{width:104px;height:104px;border-radius:50%;font-size:15px;transition:transform .15s}
+  #ch-rifiuta{background:#d9202a}
+  #chiamata.risposta #ch-rispondi{display:none}
   #menu{position:fixed;inset:0;z-index:15;background:radial-gradient(#fff3b0,#f9da31 60%,#ef7d1a);color:#151515;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:150px 18px calc(16px + env(safe-area-inset-bottom));overflow:auto}
   #menu.via{display:none}
   #menu h1{margin:0;font-size:32px;line-height:1;color:#136c3c}
@@ -75,9 +77,14 @@
   <h1>IL SUCCO<br>DEL DISCORSO</h1>
   <img class="testa" data-faccia="testa" alt="">
   <div class="avviso">🎉 Giochini goliardici: uno scherzo tra amici, fatto con affetto.<br>Niente di serio, tranne la lunghezza dei suoi vocali.</div>
-  <div>5 prove. Zero concetti. Tanti nervi.</div>
+  <div>4 prove. Zero concetti. Tanti nervi.</div>
   <button id="gioca">GIOCA ▶</button>
   <a class="credito" href="https://soundcloud.com/kek119" target="_blank" rel="noopener">Musica: Kek119 su SoundCloud</a>
+</div>
+<div id="chiamata" role="dialog" aria-label="Chiamata in arrivo">
+  <div><div id="ch-nome">La Panterona</div><div id="ch-testo" aria-live="polite"></div></div>
+  <svg viewBox="-2 -2 98 116" aria-hidden="true"><g stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M 16 56 L 5 41 C 6 33 18 33 28 40 C 38 34 56 34 66 40 C 76 33 88 33 89 41 L 78 56 C 82 70 80 84 70 94 C 62 108 32 108 24 94 C 14 84 12 70 16 56 Z" fill="#f6b83c"/><path d="M 12 42 L 24 43 L 18 52 Z M 82 42 L 70 43 L 76 52 Z" fill="#c9822a"/><path d="M 26 36 L 20 10 L 34 22 L 47 4 L 60 22 L 74 10 L 68 36 C 54 31 40 31 26 36 Z" fill="#fbc93d"/><g fill="#fbc93d"><circle cx="20" cy="9" r="3.5"/><circle cx="47" cy="4" r="3.5"/><circle cx="74" cy="9" r="3.5"/></g><circle cx="47" cy="25" r="3.5" fill="#fff0b0"/><path d="M 30 82 C 34 70 60 70 64 82 C 62 100 32 100 30 82 Z" fill="#fde3a6" stroke="none"/><path d="M 10 53 C 25 49 40 51 47 55 C 54 51 69 49 84 53 C 84 72 56 76 51 60 L 43 60 C 38 76 10 72 10 53 Z" fill="#111"/><path d="M 17 62 L 27 55 M 58 62 L 68 55" stroke="#fff" stroke-width="2"/><path d="M 39 79 Q 47 75 55 79 L 47 87 Z" fill="#111"/><path d="M 47 87 V 92 M 37 93 Q 43 97 47 92 Q 51 97 57 93 M 18 82 L 31 85 M 20 90 L 31 89 M 76 82 L 63 85 M 74 90 L 63 89" fill="none"/></g></svg>
+  <div id="ch-tasti"><button id="ch-rifiuta">✖<br>Rifiuta</button><button id="ch-rispondi">📞<br>Rispondi</button></div>
 </div>
 <main>
   <section class="attiva" id="s-salta">
@@ -109,17 +116,6 @@
     </div>
   </section>
 
-  <section id="s-pantera">
-    <div class="stato"><span>Occhio alla Panterona</span><span id="ciabatte">🩴 0</span></div>
-    <div class="barra" style="margin:0"><i id="p-barra"></i></div>
-    <div id="stanza">
-      <div id="fumetto" aria-live="polite">Ascolta il vocale di nascosto. Se si gira, MOLLA.</div>
-      <svg id="pantera" viewBox="-2 -2 98 116" role="img" aria-label="La Panterona"></svg>
-      <div id="ciabatta">🩴</div>
-    </div>
-    <button id="ascolta">🎧 TIENI PREMUTO PER ASCOLTARE</button>
-  </section>
-
   <section id="s-fine">
     <div class="attestato">
       <img class="tondo" data-faccia="f3" alt="">
@@ -132,7 +128,7 @@
     <button id="condividi" style="min-height:56px">Mandalo nel gruppo</button>
   </section>
 </main>
-<nav><span id="passo">1 di 6</span><button id="avanti">Mi arrendo →</button></nav>
+<nav><span id="passo">1 di 5</span><button id="avanti">Mi arrendo →</button></nav>
 
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
@@ -400,44 +396,50 @@ tocco($('ferma'), () => {
     : vero < 27 ? 'Fretta? Lui non ne ha mai avuta.' : 'Ti sei addormentato a metà. Comprensibile.';
 });
 
-/* =============== 5: LA PANTERONA =============== */
-const DAVANTI = "<g stroke=\"#111\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M 16 56 L 5 41 C 6 33 18 33 28 40 C 38 34 56 34 66 40 C 76 33 88 33 89 41 L 78 56 C 82 70 80 84 70 94 C 62 108 32 108 24 94 C 14 84 12 70 16 56 Z\" fill=\"#f6b83c\"/><path d=\"M 12 42 L 24 43 L 18 52 Z M 82 42 L 70 43 L 76 52 Z\" fill=\"#c9822a\"/><path d=\"M 26 36 L 20 10 L 34 22 L 47 4 L 60 22 L 74 10 L 68 36 C 54 31 40 31 26 36 Z\" fill=\"#fbc93d\"/><g fill=\"#fbc93d\"><circle cx=\"20\" cy=\"9\" r=\"3.5\"/><circle cx=\"47\" cy=\"4\" r=\"3.5\"/><circle cx=\"74\" cy=\"9\" r=\"3.5\"/></g><circle cx=\"47\" cy=\"25\" r=\"3.5\" fill=\"#fff0b0\"/><path d=\"M 30 82 C 34 70 60 70 64 82 C 62 100 32 100 30 82 Z\" fill=\"#fde3a6\" stroke=\"none\"/><path d=\"M 10 53 C 25 49 40 51 47 55 C 54 51 69 49 84 53 C 84 72 56 76 51 60 L 43 60 C 38 76 10 72 10 53 Z\" fill=\"#111\"/><path d=\"M 17 62 L 27 55 M 58 62 L 68 55\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M 39 79 Q 47 75 55 79 L 47 87 Z\" fill=\"#111\"/><path d=\"M 47 87 V 92 M 37 93 Q 43 97 47 92 Q 51 97 57 93 M 18 82 L 31 85 M 20 90 L 31 89 M 76 82 L 63 85 M 74 90 L 63 89\" fill=\"none\"/></g>";
-const DIETRO = "<g stroke=\"#111\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M 16 56 L 5 41 C 6 33 18 33 28 40 C 38 34 56 34 66 40 C 76 33 88 33 89 41 L 78 56 C 82 70 80 84 70 94 C 62 108 32 108 24 94 C 14 84 12 70 16 56 Z\" fill=\"#f6b83c\"/><path d=\"M 12 42 L 24 43 L 18 52 Z M 82 42 L 70 43 L 76 52 Z\" fill=\"#c9822a\"/><path d=\"M 26 36 L 20 10 L 34 22 L 47 4 L 60 22 L 74 10 L 68 36 C 54 31 40 31 26 36 Z\" fill=\"#fbc93d\"/><g fill=\"#fbc93d\"><circle cx=\"20\" cy=\"9\" r=\"3.5\"/><circle cx=\"47\" cy=\"4\" r=\"3.5\"/><circle cx=\"74\" cy=\"9\" r=\"3.5\"/></g><path d=\"M 47 50 V 90 M 36 62 Q 40 70 36 78 M 58 62 Q 54 70 58 78\" fill=\"none\" stroke=\"#c9822a\" stroke-width=\"4\"/></g>";
-const ascolta = $('ascolta'), stanza = $('stanza');
-let P = {p: 0, tiene: false, stato: 'spalle', t: 1.5, colto: 0, tavola: false, fermo: 0}, ciabatte = 0;
-const dire5 = t => $('fumetto').textContent = t;
-function stato(s, durata) {
-  P.stato = s; P.t = durata; P.colto = 0;
-  $('pantera').innerHTML = s === 'guarda' ? DAVANTI : DIETRO;
-  stanza.classList.toggle('guarda', s === 'guarda');
+/* =============== le chiamate della Panterona =============== */
+const chiamata = $('chiamata'), rifiuta = $('ch-rifiuta');
+const inChiamata = () => chiamata.classList.contains('arriva');
+let prossima = 18, squillo = 0, scansate = 0, parlata = null;
+const chTesto = t => $('ch-testo').textContent = t;
+function chiama() {
+  for (const k in premuti) premuti[k] = false;
+  chiamata.className = 'arriva'; scansate = 0; squillo = 0;
+  rifiuta.style.transform = ''; rifiuta.innerHTML = '✖<br>Rifiuta';
+  chTesto('chiamata in arrivo...');
 }
-function molla() { P.tiene = false; ascolta.classList.remove('giu'); }
-function pausaPantera() { molla(); stato('spalle', 1.5); }
-tocco(ascolta, e => { P.tiene = true; ascolta.classList.add('giu'); ascolta.setPointerCapture?.(e.pointerId); });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) ascolta.addEventListener(ev, molla);
-function passoPantera(dt) {
-  if (P.fermo > 0) { P.fermo -= dt; if (P.fermo <= 0) stato('spalle', 1.2); return; }
-  P.t -= dt;
-  if (P.stato === 'spalle' && P.t <= 0) {
-    if (P.p > 60 && Math.random() < .35) { nota(600, 0, .15); stato('guarda', .8); }        // senza preavviso
-    else { stato('avviso', .4); dire5(caso(['...hmm?', 'Cos’è sto rumore?', '*annusa l’aria*'])); scuoti($('pantera')); nota(180, 0, .12, 'triangle'); }
-  } else if (P.stato === 'avviso' && P.t <= 0) {
-    if (Math.random() < .25) { stato('spalle', .6 + Math.random()); dire5('Falso allarme. Per ora.'); }
-    else { nota(600, 0, .15); stato('guarda', .7 + Math.random() * .9); dire5(caso(['CHE STAI FACENDO?', 'Hai rifatto il letto?', 'Con chi parli?', 'Ti vedo, eh.', 'Guardami quando ti parlo.'])); }
-  } else if (P.stato === 'guarda') {
-    if (P.tiene && (P.colto += dt) > .14) {                                                   // beccato
-      ciabatte++; tot++; morti++; botto(); trombone(); P.p = 0; molla(); P.fermo = 1.4;
-      $('ciabatte').textContent = '🩴 ' + ciabatte; $('ciabatta').classList.remove('vola'); void $('ciabatta').offsetWidth; $('ciabatta').classList.add('vola'); scuoti(stanza);
-      dire5(caso(['CIABATTA! Si riparte da zero.', 'Presa in pieno. Mira infallibile.', 'Niente telefono fino a Pasqua.', 'E il vocale? Ricomincia da capo.']));
-    } else if (P.t <= 0) { stato('spalle', .7 + Math.random() * 1.8); dire5('Si è girata. Vai.'); }
-  }
-  if (P.tiene && P.stato !== 'guarda') P.p += 9 * dt;
-  if (P.p >= 93 && !P.tavola) { P.tavola = true; P.p = 45; molla(); botto(); stato('guarda', 1.2); dire5('«A TAVOLAAA!» Hai perso il segno.'); }
-  if (P.p >= 100) { coriandoli(); P.p = 0; P.tavola = false; molla(); P.fermo = 3; stato('guarda', 3); dire5('Finito! Lei: «Tanto ti avevo visto dall’inizio».'); }
-  $('p-barra').style.width = P.p + '%';
+function riaggancia() {
+  clearInterval(parlata); parlata = null; chiamata.className = ''; prossima = 20 + Math.random() * 25;
 }
-function coriandoli() { [523, 659, 784, 1046].forEach((f, i) => nota(f, i * .12, .2)); scuoti(stanza); }
-pausaPantera();
+tocco(rifiuta, () => {
+  if (parlata) return riaggancia();
+  if (++scansate < 3) {                      // il tasto scappa due volte
+    tot++; boing(); rifiuta.style.transform = `translate(${scansate === 1 ? 190 : 40}px, ${scansate === 1 ? -20 : -110}px)`;
+    chTesto(scansate === 1 ? 'Rifiuti tua madre?? Cioè, la sua.' : 'Guarda che richiama.');
+  } else { trombone(); riaggancia(); prossima = 4; }   // e infatti richiama
+});
+tocco($('ch-rispondi'), () => {
+  tot++; boing(); chiamata.classList.add('risposta'); rifiuta.style.transform = '';
+  const frasi = caso([
+    ['Dove sei?', 'Hai mangiato?', 'E mettiti la maglia della salute.'],
+    ['Il letto chi lo rifà, la Panterona?', 'Ah, sono io la Panterona.', 'Rifallo comunque.'],
+    ['Passami mio figlio.', 'Come non c’è?', 'Allora parlo con te. Siediti.'],
+    ['Ti chiamo solo un secondo.', 'Allora, ti faccio breve...', 'Ah, ecco da chi ha preso.'],
+    ['Compra il pane.', 'No, il latte.', 'Anzi torna a casa, faccio prima a spiegarti.']]);
+  let n = 0; chTesto(frasi[0]); rifiuta.innerHTML = '🤫<br>Zitto';
+  parlata = setInterval(() => {
+    n++;
+    if (n < frasi.length) { chTesto(frasi[n]); nota(350 + Math.random() * 150, 0, .08, 'triangle'); }
+    else { rifiuta.innerHTML = '✖<br>Chiudi'; clearInterval(parlata); parlata = -1; }
+  }, 1500);
+});
+function passoChiamata(dt) {
+  if (!$('menu').classList.contains('via') || attuale === schermate.length - 1) { if (inChiamata()) riaggancia(); return; }
+  if (inChiamata()) {
+    if (!chiamata.classList.contains('risposta') && (squillo -= dt) <= 0) {
+      squillo = 1.3; [0, .12, .24, .36].forEach((q, i) => nota(i % 2 ? 880 : 700, q, .1)); navigator.vibrate?.([120, 60, 120]);
+    }
+  } else if ((prossima -= dt) <= 0) chiama();
+}
 
 /* =============== navigazione e ciclo =============== */
 const schermate = [...document.querySelectorAll('section')];
@@ -446,8 +448,7 @@ function vai(i) {
   $('passo').textContent = `${i + 1} di ${schermate.length}`;
   $('avanti').textContent = i === schermate.length - 1 ? 'Soffri ancora ↺' : 'Mi arrendo →';
   for (const k in premuti) premuti[k] = false; corre = false; nuovoVolo();
-  pausaPantera();
-  if (i === 5) { $('a-morti').textContent = morti; $('a-tot').textContent = tot; trombone(); }
+  if (i === 4) { $('a-morti').textContent = morti; $('a-tot').textContent = tot; trombone(); }
 }
 tocco($('avanti'), () => { const i = (attuale + 1) % schermate.length; vai(i); if (!i) $('menu').classList.remove('via'); });
 tocco($('muto'), () => { muto = !muto; $('muto').textContent = muto ? '🔇' : '🔊'; });
@@ -480,9 +481,9 @@ let prima = performance.now(), resto = 0;
 function ciclo(ora) {
   resto += Math.min(.1, (ora - prima) / 1000); prima = ora;
   while (resto >= 1 / 120) {
-    if (attuale === 1) passoPlatform(1 / 120);
-    if (attuale === 2) passoVolo(1 / 120);
-    if (attuale === 4) passoPantera(1 / 120);
+    passoChiamata(1 / 120);
+    if (!inChiamata() && attuale === 1) passoPlatform(1 / 120);
+    if (!inChiamata() && attuale === 2) passoVolo(1 / 120);
     resto -= 1 / 120;
   }
   if (attuale === 0) for (const m of mosche) {
