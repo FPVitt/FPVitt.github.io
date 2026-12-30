@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Arriva al punto</title>
+<title>Il Succo del Discorso</title>
+<link rel="preconnect" href="https://w.soundcloud.com">
+<link rel="preconnect" href="https://api-widget.soundcloud.com">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -65,7 +67,55 @@
   .banner img{display:block;width:70px;height:70px;border-radius:50%;margin:0 auto 6px}
   #radio{position:fixed;left:-10000px;top:0;width:300px;height:166px}
   #radio iframe{width:100%;height:100%;border:0}
-  .credito{font-size:12px;color:#151515}
+
+  /* veste nuova: arancione, giallo, crema e marrone come la confezione */
+  body{background:#f9da31;color:#4a1a03;font-family:ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Nunito',-apple-system,Roboto,sans-serif}
+  header{color:#fff;background:#ef7d1a;position:relative;z-index:6;text-shadow:0 2px 0 #6a2405,0 0 2px #6a2405;letter-spacing:.5px}
+  header::after{content:'';position:absolute;left:0;right:0;top:100%;height:9px;pointer-events:none;
+    background:radial-gradient(14px 9px at 14px 0,#ef7d1a 98%,#0000) 0 0/28px 9px repeat-x}
+  header button{background:#fffbe0;text-shadow:none}
+  section{padding:14px 10px 6px}
+  .stato{color:#6a2405;background:#fffbe0;border-radius:99px;padding:6px 14px}
+  .frase{background:#fffbe0;border-radius:14px;padding:4px 10px;color:#4a1a03}
+  .centro .frase{align-self:stretch}
+  button{box-shadow:0 4px 0 #0003}
+  .tasti button{background:#6a2405}.tasti button.salto{background:#ef7d1a}
+  canvas{border:4px solid #fffbe0;box-shadow:0 6px 16px #6a240533}
+  #campo{border:4px solid #fffbe0;background:radial-gradient(#fff7c9,#ffd45c)}
+  #crono{color:#fff;background:#6a2405;border-radius:18px;padding:8px 18px}
+  .attestato{background:#fffbe0;color:#4a1a03}
+  nav{background:#ef7d1a;color:#fff;gap:10px;padding-top:8px}
+  nav button{background:#fffbe0;color:#6a2405}
+  #pallini{display:flex;gap:6px}#pallini i{width:11px;height:11px;border-radius:50%;background:#fff6}
+  #pallini i.ora{background:#fff;box-shadow:0 0 0 3px #6a2405}
+  #chiamata{color:#fff}
+  .finestra{color:#4a1a03}.scheda{background:#fffbe0}
+
+  /* menu: copertina + scheda prodotto, si scorre */
+  #menu{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0;color:#4a1a03;background:#f9da31;-webkit-overflow-scrolling:touch}
+  #menu.via{display:none}
+  #menu button{touch-action:pan-y}
+  .copertina{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    padding:calc(24px + env(safe-area-inset-top)) 18px 20px;background:linear-gradient(#ef7d1a 0 30%,#f9da31 30%)}
+  #menu h1{margin:0;color:#fff;text-align:center;line-height:.95;font-size:clamp(30px,9vw,42px);text-shadow:0 3px 0 #6a2405,0 0 3px #6a2405,0 0 3px #6a2405}
+  #menu h1 b{display:block;font-size:2em;letter-spacing:1px}
+  .ritratto{position:relative;width:min(100%,330px);height:min(34dvh,290px);display:flex;justify-content:center;align-items:center}
+  .ritratto .testa{height:100%;position:relative;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff);
+    animation:dondola 1.6s ease-in-out infinite alternate}
+  .ritratto svg{position:absolute;width:128px;bottom:4px}.ritratto svg.sx{left:0;transform:rotate(-14deg)}.ritratto svg.dx{right:0;transform:rotate(14deg)}
+  #gioca{font-size:28px;min-height:68px;width:100%;max-width:340px;box-shadow:0 6px 0 #2d6b27;flex:none}
+  .giu{font-weight:900;opacity:.75;font-size:14px}
+  .blocco{max-width:440px;margin:0 auto;padding:6px 14px 8px}
+  .blocco h2{margin:12px 0 10px;color:#fff;text-align:center;font-size:24px;text-shadow:0 2px 0 #6a2405,0 0 2px #6a2405,0 0 2px #6a2405}
+  .carta{background:#fffbe0;border-radius:18px;padding:14px;box-shadow:0 5px 14px #6a240526;text-align:center}
+  #menu .prova{display:flex;width:100%;align-items:center;gap:12px;background:#fffbe0;color:#4a1a03;text-align:left;margin-bottom:10px;padding:12px 14px}
+  .prova .icona{font-size:30px;width:52px;height:52px;border-radius:50%;background:#f9a02a;display:flex;align-items:center;justify-content:center;flex:none}
+  .prova small{display:block;font-weight:600;opacity:.75}
+  .fasi{display:flex;justify-content:space-between;gap:8px}.fasi figure{margin:0;flex:1;font-size:12px}
+  .fasi img{width:78px;height:78px;border-radius:50%;object-fit:contain;background:#f9a02a;border:4px solid #fff;box-shadow:0 0 0 3px #ef7d1a}
+  .valori{width:100%;border-collapse:collapse;font-weight:800}.valori td{border-top:2px solid #f9da31;padding:7px 2px;text-align:left}.valori td+td{text-align:right}
+  .coda{padding:18px 18px calc(28px + env(safe-area-inset-bottom));text-align:center;background:#ef7d1a;color:#fff;font-weight:900;margin-top:14px}
+  .coda button{margin-top:10px;background:#fffbe0;color:#6a2405;font-size:18px;min-height:54px}
 </style>
 </head>
 <body>
@@ -74,12 +124,25 @@
     <iframe id="sc" title="Lettore SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkek119%2Fscherzi-di-merda&visual=false&show_comments=false&hide_related=true&show_teaser=false&color=%23ef7d1a"></iframe>
   </div>
 <div id="menu">
-  <h1>IL SUCCO<br>DEL DISCORSO</h1>
-  <img class="testa" data-faccia="testa" alt="">
-  <div class="avviso">🎉 Giochini goliardici: uno scherzo tra amici, fatto con affetto.<br>Niente di serio, tranne la lunghezza dei suoi vocali.</div>
-  <div>4 prove. Zero concetti. Tanti nervi.</div>
-  <button id="gioca">GIOCA ▶</button>
-  <a class="credito" href="https://soundcloud.com/kek119" target="_blank" rel="noopener">Musica: Kek119 su SoundCloud</a>
+  <div class="copertina">
+    <h1>IL<b>SUCCO</b>DEL DISCORSO</h1>
+    <div class="ritratto"><svg class="sx" viewBox="-60 -80 120 135" aria-hidden="true"><g transform="translate(0 -40)"><path d="M0 0C10-24 34-20 44-6C28 14 10 10 0 0Z" fill="#58ae4d" stroke="#136c3c" stroke-width="2"/></g><path d="M0-40C27-60 58-25 50 8C42 37 18 50 0 50C-18 50-42 37-50 8C-58-25-27-60 0-40Z" fill="#fb8a2e" stroke="#8a2a0c" stroke-width="3"/><path d="M0-39Q15 0 3 43" fill="none" stroke="#b83a16" stroke-width="4" stroke-linecap="round"/></svg><svg class="dx" viewBox="-60 -80 120 135" aria-hidden="true"><g transform="translate(0 -40)"><path d="M0 0C10-24 34-20 44-6C28 14 10 10 0 0Z" fill="#58ae4d" stroke="#136c3c" stroke-width="2"/></g><path d="M0-40C27-60 58-25 50 8C42 37 18 50 0 50C-18 50-42 37-50 8C-58-25-27-60 0-40Z" fill="#fb8a2e" stroke="#8a2a0c" stroke-width="3"/><path d="M0-39Q15 0 3 43" fill="none" stroke="#b83a16" stroke-width="4" stroke-linecap="round"/></svg><img class="testa" data-faccia="testa" alt=""></div>
+    <button id="gioca">GIOCA ▶</button>
+    <div class="giu">scorri, se hai tempo ▾</div>
+  </div>
+  <div class="blocco"><h2>Scegli la sofferenza</h2><button class="prova" data-prova="0"><span class="icona">⏭</span><span>Salta il vocale<small>Un tocco e sei libero. Forse.</small></span></button><button class="prova" data-prova="1"><span class="icona">🏃</span><span>Arriva al punto<small>È lì davanti. Cosa vuoi che sia.</small></span></button><button class="prova" data-prova="2"><span class="icona">🪽</span><span>Vola fino al punto<small>Ne bastano dieci.</small></span></button><button class="prova" data-prova="3"><span class="icona">⏱</span><span>Fermalo a 27,00<small>Precisione, non pazienza.</small></span></button></div>
+  <div class="blocco"><h2>La storia del gusto</h2><div class="carta">Nato da una notte in cui cercava di sintetizzare un concetto e ha finito per parlare per 27 minuti di nulla.<br><br><b>Un gusto unico, come i suoi audio.</b></div></div>
+  <div class="blocco"><h2>L’evoluzione del discorso</h2><div class="carta fasi">
+    <figure><img data-faccia="f3" alt=""><figcaption><b>Minuto 1</b><br>«Te la faccio breve»</figcaption></figure>
+    <figure><img data-faccia="f2" alt=""><figcaption><b>Minuto 14</b><br>«Aspetta, dov’ero?»</figcaption></figure>
+    <figure><img data-faccia="f1" alt=""><figcaption><b>Minuto 27</b><br>«Ma si, niente...»</figcaption></figure>
+  </div></div>
+  <div class="blocco"><h2>Valori nutrizionali</h2><div class="carta"><table class="valori">
+    <tr><td>Tempo perso</td><td>Alto</td></tr><tr><td>Contenuto informativo</td><td>Zero</td></tr>
+    <tr><td>Rischio di addormentarsi</td><td>Molto alto</td></tr><tr><td>Probabilità di riascolto</td><td>&lt;1%</td></tr>
+    <tr><td>Sintesi</td><td>0 g</td></tr></table></div></div>
+  <div class="blocco"><h2>Ingredienti</h2><div class="carta">60% ripetizioni «Ma si, niente...», 30% tentativi di sintesi falliti, 10% divagazioni irrilevanti.<br><br><i>Può contenere tracce di un vero concetto.</i></div></div>
+  <div class="coda">Hai letto fin qui: più di quanto lui ascolti se stesso.<br><button id="gioca2">Adesso gioca</button></div>
 </div>
 <div id="chiamata" role="dialog" aria-label="Chiamata in arrivo">
   <div><div id="ch-nome">La Panterona</div><div id="ch-testo" aria-live="polite"></div></div>
@@ -128,7 +191,7 @@
     <button id="condividi" style="min-height:56px">Mandalo nel gruppo</button>
   </section>
 </main>
-<nav><span id="passo">1 di 5</span><button id="avanti">Mi arrendo →</button></nav>
+<nav><button id="casa" aria-label="Menu">🏠</button><span id="pallini"><i></i><i></i><i></i><i></i><i></i></span><button id="avanti">Mi arrendo →</button></nav>
 
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
@@ -487,7 +550,7 @@ function passoChiamata(dt) {
 const schermate = [...document.querySelectorAll('section')];
 function vai(i) {
   attuale = i; schermate.forEach((s, k) => s.classList.toggle('attiva', k === i));
-  $('passo').textContent = `${i + 1} di ${schermate.length}`;
+  document.querySelectorAll('#pallini i').forEach((p, k) => p.classList.toggle('ora', k === i));
   $('avanti').textContent = i === schermate.length - 1 ? 'Soffri ancora ↺' : 'Mi arrendo →';
   for (const k in premuti) premuti[k] = false; corre = false; nuovoVolo();
   if (i === 4) { $('a-morti').textContent = morti; $('a-tot').textContent = tot; trombone(); }
@@ -512,6 +575,8 @@ if (window.SC) {
   sc.bind(E.READY, avvia);                       // parte subito dove il browser lo permette
   addEventListener('pointerup', avvia, true);    // altrimenti al primo tocco
   addEventListener('click', avvia, true);
+  addEventListener('touchend', avvia, true);
+  addEventListener('keydown', avvia, true);
   sc.bind(E.PLAY, () => { suona = true; if (muto) sc.pause(); });
   sc.bind(E.PAUSE, () => suona = false);
   sc.bind(E.FINISH, () => { suona = false; traccia = (traccia + 1) % TRACCE.length; carica_traccia(); });
@@ -541,7 +606,15 @@ function ciclo(ora) {
   requestAnimationFrame(ciclo);
 }
 conTesta(salta);
-tocco($('gioca'), () => { $('menu').classList.add('via'); boing(); posa(salta); salta.style.left = '12%'; salta.style.top = '45%'; });
+// nel menu si scorre col dito: i bottoni usano "click", non il tocco immediato
+function entra(i) {
+  $('menu').classList.add('via'); vai(i); boing();
+  if (i === 0) { posa(salta); salta.style.left = '12%'; salta.style.top = '45%'; }
+}
+$('gioca').onclick = $('gioca2').onclick = () => entra(0);
+document.querySelectorAll('[data-prova]').forEach(b => b.onclick = () => entra(+b.dataset.prova));
+tocco($('casa'), () => { $('menu').scrollTop = 0; $('menu').classList.remove('via'); });
+vai(0);
 posa(salta); salta.style.left = '18%'; salta.style.top = '45%';
 requestAnimationFrame(ciclo);
 </script>
