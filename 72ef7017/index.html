@@ -208,6 +208,19 @@
   .ripresa small{font-size:22px}
   #tasti-guida button{flex:1;min-width:0;padding-left:4px;padding-right:4px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
   #g-gas{background:#2e9e46;color:#fff}
+  #apri-segreto .icona{background:#4a1a03;color:#fff}
+  #chiave{display:none;background:#fffbe0;border-radius:16px;padding:12px;margin-bottom:10px;text-align:center}
+  #chiave.su{display:block}
+  #chiave input{width:100%;box-sizing:border-box;font:900 22px inherit;text-align:center;text-transform:uppercase;padding:10px;border:3px solid #6a2405;border-radius:12px;margin:8px 0}
+  #chiave button{width:100%;font:900 18px inherit;background:#2e9e46;color:#fff;border:0;border-radius:12px;padding:12px}
+  #segreto{position:fixed;inset:0;z-index:40;background:#1c0f2e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  #segreto.su{display:flex}
+  #segreto canvas{width:min(100vw,calc((100dvh - 70px) * .643));touch-action:none;border-radius:16px}
+  #esci-segreto{font:900 16px inherit;background:#fffbe0;color:#4a1a03;border:0;border-radius:12px;padding:10px 22px}
+  #a-foto{flex:1;min-height:0;width:100%;object-fit:contain;animation:timbro .5s cubic-bezier(.2,1.6,.4,1)}
+  #s-fine button{flex:none;min-height:50px;font-weight:900}
+  #condividi{background:#25d366;color:#053b1a;font-size:19px;min-height:60px !important}
+  @keyframes timbro{from{transform:scale(1.6) rotate(-8deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -215,6 +228,7 @@
   <div id="radio">
     <iframe id="sc" title="Lettore SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkek119%2Fscherzi-di-merda&visual=false&show_comments=false&hide_related=true&show_teaser=false&color=%23ef7d1a"></iframe>
   </div>
+<div id="segreto"><canvas id="c-segreto" width="720" height="1120"></canvas><button id="esci-segreto">← Torna al menu</button></div>
 <div id="menu">
   <div class="copertina">
     <div class="alto"><svg class="titolo" viewBox="527 492 600 232" role="img" aria-label="Il succo del discorso"><path id="arco0" d="M 540 537 Q 827 531 1114 537" fill="none"/><text font-size="44" fill="#6a2405" stroke="#6a2405" stroke-width="7.5" stroke-linejoin="round" transform="translate(0 3.1)"><textPath href="#arco0" startOffset="50%" text-anchor="middle" textLength="52" lengthAdjust="spacingAndGlyphs">IL</textPath></text><text font-size="44" fill="#6a2405" stroke="#6a2405" stroke-width="7.5" stroke-linejoin="round" transform="translate(0 0.0)"><textPath href="#arco0" startOffset="50%" text-anchor="middle" textLength="52" lengthAdjust="spacingAndGlyphs">IL</textPath></text><text font-size="44" fill="#fff"  transform="translate(0 0.0)"><textPath href="#arco0" startOffset="50%" text-anchor="middle" textLength="52" lengthAdjust="spacingAndGlyphs">IL</textPath></text><path id="arco1" d="M 540 662 Q 827 634 1114 662" fill="none"/><text font-size="118" fill="#6a2405" stroke="#6a2405" stroke-width="20.1" stroke-linejoin="round" transform="translate(0 8.3)"><textPath href="#arco1" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">SUCCO</textPath></text><text font-size="118" fill="#6a2405" stroke="#6a2405" stroke-width="20.1" stroke-linejoin="round" transform="translate(0 0.0)"><textPath href="#arco1" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">SUCCO</textPath></text><text font-size="118" fill="#fff"  transform="translate(0 0.0)"><textPath href="#arco1" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">SUCCO</textPath></text><path id="arco2" d="M 540 717 Q 827 695 1114 717" fill="none"/><text font-size="54" fill="#6a2405" stroke="#6a2405" stroke-width="9.2" stroke-linejoin="round" transform="translate(0 3.8)"><textPath href="#arco2" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">DEL DISCORSO</textPath></text><text font-size="54" fill="#6a2405" stroke="#6a2405" stroke-width="9.2" stroke-linejoin="round" transform="translate(0 0.0)"><textPath href="#arco2" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">DEL DISCORSO</textPath></text><text font-size="54" fill="#fff"  transform="translate(0 0.0)"><textPath href="#arco2" startOffset="50%" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">DEL DISCORSO</textPath></text></svg></div>
@@ -228,7 +242,8 @@
       <div class="giu">scorri, se non hai da fare ▾</div>
     </div>
   </div>
-  <div class="blocco"><h2>Scegli la sofferenza</h2><div class="avanzamento"><i id="progresso"></i><span id="progresso-testo">0 / 4 superate</span></div><button class="prova" data-prova="0"><span class="icona">⏭</span><span>Salta il vocale<small>Un tocco e sei libero. Forse.</small></span></button><button class="prova" data-prova="1"><span class="icona">🏃</span><span>Arriva al punto<small>È lì davanti. Cosa vuoi che sia.</small></span></button><button class="prova" data-prova="2"><span class="icona">🪽</span><span>Vola fino al punto<small>Ne bastano venti. Circa.</small></span></button><button class="prova" data-prova="5"><span class="icona">🚗</span><span>Sto arrivando<small>Sei ancora sul divano. Lo sappiamo.</small></span></button><button class="prova" data-prova="4"><span class="icona">👹</span><span>Boss finale: Faggio<small>Schiva le parole. Sono tante.</small></span></button><button class="prova" data-prova="3"><span class="icona">⏱</span><span>Fermalo a 27,00<small>Tre prove di precisione.</small></span></button></div>
+  <div class="blocco"><h2>Scegli la sofferenza</h2><div class="avanzamento"><i id="progresso"></i><span id="progresso-testo">0 / 4 superate</span></div><button class="prova" data-prova="0"><span class="icona">⏭</span><span>Salta il vocale<small>Un tocco e sei libero. Forse.</small></span></button><button class="prova" data-prova="1"><span class="icona">🏃</span><span>Arriva al punto<small>È lì davanti. Cosa vuoi che sia.</small></span></button><button class="prova" data-prova="2"><span class="icona">🪽</span><span>Vola fino al punto<small>Ne bastano venti. Circa.</small></span></button><button class="prova" data-prova="5"><span class="icona">🚗</span><span>Sto arrivando<small>Sei ancora sul divano. Lo sappiamo.</small></span></button><button class="prova" data-prova="4"><span class="icona">👹</span><span>Boss finale: Faggio<small>Schiva le parole. Sono tante.</small></span></button><button class="prova" data-prova="3"><span class="icona">⏱</span><span>Fermalo a 27,00<small>Tre prove di precisione.</small></span></button><button class="prova" id="apri-segreto"><span class="icona">🔒</span><span><b id="nome-segreto">Gioco segreto</b><br><small id="sotto-segreto">Serve la parola. È sul brick, da qualche parte.</small></span></button>
+<div id="chiave"><b>Parola segreta?</b><input id="parola" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="prova-parola">APRI</button><p id="esito-parola"></p></div></div>
   <div class="blocco"><h2>La storia del gusto</h2><div class="carta">Nato da una sera in cui dovevi solo dire se c’eri. Ventisette minuti dopo il gruppo sapeva tutto della doccia, dell’allenamento e della cena, ma non se venivi.<br><br><b>Un gusto unico, come i tuoi audio.</b></div></div>
   <div class="blocco"><h2>L’evoluzione del discorso</h2><div class="carta fasi">
     <figure><img data-faccia="f3" alt=""><figcaption><b>Minuto 1</b><br>«Te la faccio breve»</figcaption></figure>
@@ -293,17 +308,10 @@
   </section>
 
   <section id="s-fine">
-    <div class="attestato">
-      <img class="tondo" data-faccia="f3" alt="">
-      <div class="grande">ATTESTATO DI PAZIENZA</div>
-      <div id="a-grado" class="grado"></div>
-      <div>Morti sul percorso</div><div class="grande" id="a-morti">0</div>
-      <div>Prove superate</div><div class="grande" id="a-fatte">0 / 4</div>
-      <div>Tentativi inutili</div><div class="grande" id="a-tot">0</div>
-      <div id="a-extra"></div>
-      <div><i>Vabbè, ci sta.</i></div>
-    </div>
-    <button id="condividi" style="min-height:56px">Mandalo nel gruppo</button>
+    <img id="a-foto" alt="Il tuo attestato di pazienza">
+    <button id="condividi">📲 Mandalo su WhatsApp</button>
+    <button id="salva-foto">⬇️ Salva l'immagine</button>
+    <div class="frase" id="f-fine">Il gruppo deve sapere.</div>
   </section>
 </main>
 <nav><button id="casa" aria-label="Menu">🏠</button><span id="pallini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="avanti">Mi arrendo →</button></nav>
@@ -361,12 +369,54 @@ function festa(i) {
   tocco(d.querySelector('.resto'), () => d.remove());
   tocco(d.querySelector('.vai'), () => { d.remove(); const k = ORDINE.find(i => !fatti.has(i)) ?? 6; vai(k); if (k === 0) { ricomincia('Rileggi con calma.'); } });
 }
+/* il recap e' un'immagine vera: quella che vedi e' quella che condividi */
+let fotoFinale = null, testoFinale = '';
+const VOCI = [[0, '🎙️', 'Salta il vocale'], [1, '🚩', 'Arriva al punto'], [2, '🪽', 'Vola fino al punto'], [3, '⏱️', 'Fermalo a 27'], [5, '🚗', 'Sto arrivando'], [4, '💢', 'Boss Faggio']];
+const GRADI = ['Balzo professionista', 'Ci sono, forse', 'In caso arrivo dopo', 'Quasi puntuale', 'Ammazza-Faggio', 'Uomo di poche parole (falso)'];
+function disegnaAttestato(faccia) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d');
+  const F = 'ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif';
+  const scrivi = (t, x, y, px, colore = '#4a1a03', al = 'center', largo = 940) => { g.font = `900 ${px}px ${F}`; g.textAlign = al; g.fillStyle = colore; g.fillText(t, x, y, largo); };
+  const scatola = (x, y, w, h, colore, r = 34) => { g.fillStyle = colore; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const onda = (y, su, colore) => { g.fillStyle = colore; g.beginPath(); g.moveTo(0, su ? 0 : c.height); g.lineTo(0, y); for (let x = 0; x < 1080; x += 180) g.quadraticCurveTo(x + 90, y + (x / 180 % 2 ? -40 : 40), x + 180, y); g.lineTo(1080, su ? 0 : c.height); g.fill(); };
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#f9da31'; g.fillRect(0, 0, 1080, 1350);
+  onda(285, true, '#ef7d1a'); onda(1235, false, '#ef7d1a');
+  g.lineJoin = 'round'; g.strokeStyle = '#6a2405'; g.lineWidth = 16; g.font = `900 92px ${F}`; g.textAlign = 'center';
+  g.strokeText('ATTESTATO', 540, 112); scrivi('ATTESTATO', 540, 112, 92, '#fff'); g.font = `900 62px ${F}`; g.strokeText('DI PAZIENZA', 540, 192); scrivi('DI PAZIENZA', 540, 192, 62, '#fff');
+  scrivi('rilasciato dal Succo del Discorso', 540, 242, 30, '#4a1a03');
+  // faccia nel tondo, col grado sotto
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(540, 450, 148, 0, 7); g.fill(); g.fillStyle = '#ef7d1a'; g.beginPath(); g.arc(540, 450, 134, 0, 7); g.fill();
+  if (faccia.naturalWidth) { const k = Math.max(268 / faccia.naturalWidth, 268 / faccia.naturalHeight); g.save(); g.beginPath(); g.arc(540, 450, 134, 0, 7); g.clip(); g.drawImage(faccia, 540 - faccia.naturalWidth * k / 2, 450 - faccia.naturalHeight * k / 2, faccia.naturalWidth * k, faccia.naturalHeight * k); g.restore(); }
+  scatola(110, 602, 860, 90, '#6a2405', 45); scrivi(GRADI[fatti.size], 540, 662, 46, '#ffd23f', 'center', 800);
+  // tre numeri
+  [[`${fatti.size}/${PROVE}`, 'prove superate'], [morti, 'morti'], [tot, 'tentativi inutili']].forEach(([n, t], i) => {
+    const x = 70 + i * 320; scatola(x, 716, 300, 150, '#fffbe0'); scrivi(n, x + 150, 802, 72, '#d9202a', 'center', 270); scrivi(t, x + 150, 844, 28);
+  });
+  // pagella delle prove
+  const voci = VOCI.filter(v => attiva(v[0])); scatola(70, 890, 940, 26 + voci.length * 58, '#fffbe0');
+  voci.forEach(([i, icona, nome], k) => {
+    const y = 946 + k * 58, ok = fatti.has(i);
+    scrivi(`${icona}  ${nome}`, 110, y, 36, '#4a1a03', 'left', 560);
+    scrivi(ok ? '✔ fatta' : '✖ balzata', 970, y, 36, ok ? '#1f8a3b' : '#d9202a', 'right');
+  });
+  scrivi(`Volo migliore: ${record} tubi  ·  Vabbè, ci sta.`, 540, 1302, 34, '#fff');
+  // timbro
+  g.save(); g.translate(880, 455); g.rotate(-.22); const tutto = fatti.size === PROVE; g.strokeStyle = tutto ? '#1f8a3b' : '#d9202a'; g.lineWidth = 9; g.beginPath(); g.roundRect(-135, -52, 270, 104, 16); g.stroke(); scrivi(tutto ? 'PROMOSSO' : 'BOCCIATO', 0, 17, 46, g.strokeStyle, 'center', 240); g.restore();
+  return c;
+}
 function attestato() {
-  $('a-morti').textContent = morti; $('a-tot').textContent = tot; $('a-fatte').textContent = `${fatti.size} / ${PROVE}`;
-  $('a-grado').textContent = ['Balzo professionista', 'Ci sono, forse', 'In caso arrivo dopo', 'Quasi puntuale', 'Ammazza-Faggio', 'Uomo di poche parole (falso)'][fatti.size];
-  $('a-extra').textContent = `Volo migliore: ${record} tubi`;
+  testoFinale = fatti.size === PROVE
+    ? `Rega, ho finito tutte le ${PROVE} prove del Succo del Discorso. Morto ${morti} volte. Grado: ${GRADI[fatti.size]}. C’è, ci sta.`
+    : `Rega, ho superato ${fatti.size} prove su ${PROVE} morendo ${morti} volte. Grado: ${GRADI[fatti.size]}. C’è, ci sta.`;
+  fotoFinale = null;
+  const faccia = new Image();
+  // l'immagine si prepara subito: la condivisione deve partire appena si tocca il tasto
+  faccia.onload = faccia.onerror = () => { const c = disegnaAttestato(faccia); $('a-foto').src = c.toDataURL('image/png'); c.toBlob(b => fotoFinale = b && new File([b], 'attestato.png', {type: 'image/png'}), 'image/png'); };
+  faccia.src = FACCE.f3;
+  $('f-fine').textContent = 'Il gruppo deve sapere.';
   trombone(); if (fatti.size === PROVE) coriandoli();
 }
+function scaricaFoto() { const a = document.createElement('a'); a.href = $('a-foto').src; a.download = 'attestato.png'; document.body.appendChild(a); a.click(); a.remove(); }
 
 /* ---------- prese in giro ---------- */
 function ride() { [0, .11, .22, .33, .44].forEach((q, i) => nota(620 - i * 55, q, .09, 'square', 470 - i * 45)); }
@@ -1792,10 +1842,18 @@ tocco($('avanti'), () => {
   fughe = 0; b.style.transform = ''; sicuroArrendi();
 });
 tocco($('muto'), () => { muto = !muto; $('muto').textContent = muto ? '🔇' : '🔊'; });
+$('salva-foto').onclick = () => { scaricaFoto(); $('f-fine').textContent = 'Salvata. Ora mandala, non fare il vago.'; };
 $('condividi').onclick = async () => {
-  const text = `Rega, ho superato ${fatti.size} prove su ${PROVE} morendo ${morti} volte. C’è, ci sta.`;
-  try { if (navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); $('condividi').textContent = 'Copiato!'; } }
-  catch { $('condividi').textContent = 'Non è partito. Coerente.'; }
+  const dati = fotoFinale && {files: [fotoFinale], text: testoFinale};
+  if (dati && navigator.canShare?.(dati)) {
+    navigator.clipboard?.writeText(testoFinale).catch(() => {});   // se WhatsApp perde la didascalia, si incolla
+    try { await navigator.share(dati); $('f-fine').textContent = 'Testo copiato: se manca, incollalo.'; }
+    catch (e) { if (e.name !== 'AbortError') $('f-fine').textContent = 'Non è partito. Salva l’immagine e mandala a mano.'; }
+    return;
+  }
+  // computer o browser vecchi: l'immagine si scarica e WhatsApp si apre col testo
+  window.open('https://wa.me/?text=' + encodeURIComponent(testoFinale), '_blank', 'noopener');
+  scaricaFoto(); $('f-fine').textContent = 'Immagine scaricata: allegala al messaggio.';
 };
 
 /* ---------- colonna sonora (lettore ufficiale SoundCloud) ---------- */
@@ -1863,6 +1921,97 @@ posa(salta); salta.style.left = '18%'; salta.style.top = '45%';
 requestAnimationFrame(ciclo);
 // prova rapida: index.html?guida salta direttamente in macchina
 if (location.search === '?guida') setTimeout(() => { attoSalvato = 1; entra(5); nuovoRitardo(); }, 300);
+
+/* =============== gioco segreto: PAROLE IN FUGA =============== */
+/* si sblocca con la parola scritta nel codice a barre della confezione */
+const CHIAVE = atob('RElTTEVTU0lB');
+const SEGRETE = ['AUDIO', 'PESCA', 'ARRIVO', 'SINTESI', 'CONCETTO'];
+const cs = $('c-segreto'), gs = cs.getContext('2d');
+let S = null, giroS = 0;
+let aperto = false; try { aperto = localStorage.getItem('succo-segreto') === '1'; } catch {}
+function lucchetto() { if (!aperto) return; $('nome-segreto').textContent = 'Parole in fuga'; $('sotto-segreto').textContent = 'Il gioco segreto. Leggi, se ci riesci.'; $('apri-segreto').querySelector('.icona').textContent = '🔓'; }
+$('apri-segreto').onclick = () => { if (aperto) return apriSegreto(); $('chiave').classList.toggle('su'); };
+$('prova-parola').onclick = () => {
+  if ($('parola').value.toUpperCase().replace(/[^A-Z]/g, '') !== CHIAVE) { $('esito-parola').textContent = caso(['No. Rileggi.', 'Sbagliato. Scansiona meglio.', 'Quasi. Cioè, no.']); nota(160, 0, .25, 'sawtooth', 90); return; }
+  aperto = true; try { localStorage.setItem('succo-segreto', '1'); } catch {}
+  $('chiave').classList.remove('su'); $('parola').blur(); lucchetto(); nota(660, 0, .1); nota(880, .1, .1); nota(1320, .2, .25); apriSegreto();
+};
+$('parola').addEventListener('keydown', e => { if (e.key === 'Enter') $('prova-parola').click(); });
+function nuovaParola(n) { S.n = n; S.presi = 0; S.vite = 3; S.lettere = []; S.a = .4; S.velo = 'PAROLA ' + (n + 1) + ' DI ' + SEGRETE.length; S.pausa = 1.6; }
+function apriSegreto() {
+  S = {x: 180, t: 0, lampo: 0, giusto: 0, finito: false, scosse: 0}; nuovaParola(0); $('segreto').classList.add('su');
+  let prima = performance.now(); const giro = ++giroS;
+  requestAnimationFrame(function ciclo(ora) { if (giro !== giroS) return; passoSegreto(Math.min(.04, Math.max(0, (ora - prima) / 1000))); prima = ora; disegnaSegreto(); requestAnimationFrame(ciclo); });
+}
+$('esci-segreto').onclick = () => { giroS++; $('segreto').classList.remove('su'); };
+function passoSegreto(dt) {
+  S.t += dt; S.lampo -= dt; S.giusto -= dt; S.scosse -= dt;
+  if (S.finito) return;
+  if (S.pausa > 0) { S.pausa -= dt; return; }
+  const parola = SEGRETE[S.n], serve = parola[S.presi];
+  if ((S.a -= dt) <= 0) {
+    S.a = .62 - S.n * .05;
+    const buona = Math.random() < .42 || !S.lettere.some(l => l.c === serve && !l.specchio && l.y < 200);
+    const c = buona ? serve : caso([...'ABCDEINOPRSTUVZ'].filter(x => x !== serve));
+    // dalla terza parola arrivano le lettere allo specchio: sembrano giuste, non lo sono
+    const specchio = S.n >= 2 && Math.random() < .14 + S.n * .03 && 'CDEPRSZ'.includes(serve);
+    S.lettere.push({c: specchio ? serve : c, specchio, x: 30 + Math.random() * 300, y: -30, v: 135 + S.n * 27 + Math.random() * 50, f: Math.random() * 6});
+  }
+  for (const l of S.lettere) {
+    l.y += l.v * dt; if (S.n >= 3) l.x = Math.max(24, Math.min(336, l.x + Math.sin(S.t * 3 + l.f) * 45 * dt));
+    if (!l.presa && l.y > 462 && l.y < 500 && Math.abs(l.x - S.x) < 34) {
+      l.presa = true;
+      if (l.c === SEGRETE[S.n][S.presi] && !l.specchio) {
+        S.presi++; S.giusto = .35; nota(600 + S.presi * 70, 0, .1);
+        if (S.presi === SEGRETE[S.n].length) {
+          nota(880, .1, .1); nota(1320, .2, .25);
+          if (S.n === SEGRETE.length - 1) { S.finito = true; coriandoli(); return; }
+          return nuovaParola(S.n + 1);
+        }
+      } else {
+        S.vite--; S.lampo = .45; S.scosse = .3; nota(180, 0, .3, 'sawtooth', 70); navigator.vibrate?.(150);
+        if (!S.vite) { nuovaParola(S.n); S.velo = 'HAI LETTO MALE. DA CAPO'; return; }
+      }
+    }
+  }
+  S.lettere = S.lettere.filter(l => !l.presa && l.y < 600);
+}
+function disegnaSegreto() {
+  const g = gs; g.setTransform(2, 0, 0, 2, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (S.scosse > 0) g.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
+  const cielo = g.createLinearGradient(0, 0, 0, 560); cielo.addColorStop(0, '#2a1650'); cielo.addColorStop(1, '#ef7d1a'); g.fillStyle = cielo; g.fillRect(-8, -8, 376, 576);
+  g.fillStyle = '#fff6'; for (let i = 0; i < 30; i++) g.fillRect((i * 97) % 360, (i * 53 + S.t * (10 + i % 3 * 8)) % 560, 2, 2);
+  g.fillStyle = '#f9da31'; g.beginPath(); g.ellipse(180, 575, 260, 55, 0, 0, 7); g.fill();
+  if (S.finito) {
+    g.fillStyle = '#fff'; g.font = '900 64px sans-serif'; g.fillText('🏆', 180, 110);
+    g.font = '900 26px sans-serif'; g.fillText('HAI TROVATO', 180, 180); g.fillText('IL CONCETTO', 180, 210);
+    g.fillStyle = '#fffbe0'; g.beginPath(); g.roundRect(30, 250, 300, 150, 18); g.fill();
+    g.fillStyle = '#4a1a03'; g.font = '900 17px sans-serif';
+    ['Il concetto è che', 'ti vogliamo bene.', 'Pure con 27 minuti di audio,', 'pure in ritardo.'].forEach((r, i) => g.fillText(r, 180, 280 + i * 28));
+    g.fillStyle = '#fff'; g.font = '700 14px sans-serif'; g.fillText('(Non ripeterlo in giro.)', 180, 430);
+    return;
+  }
+  for (const l of S.lettere) {
+    g.save(); g.translate(l.x, l.y); if (l.specchio) g.scale(-1, 1); g.rotate(Math.sin(S.t * 4 + l.f) * .16);
+    g.fillStyle = '#fffbe0'; g.beginPath(); g.roundRect(-21, -23, 42, 46, 11); g.fill(); g.fillStyle = '#4a1a03'; g.font = '900 32px sans-serif'; g.fillText(l.c, 0, 2); g.restore();
+  }
+  // il brick
+  g.save(); g.translate(S.x, 490);
+  g.fillStyle = '#ef7d1a'; g.beginPath(); g.roundRect(-30, -22, 60, 54, 8); g.fill(); g.fillStyle = '#d96a10'; g.beginPath(); g.moveTo(-30, -20); g.lineTo(-18, -36); g.lineTo(18, -36); g.lineTo(30, -20); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(6, -34); g.lineTo(16, -54); g.stroke(); g.font = '24px sans-serif'; g.fillText('🍑', 0, 4); g.fillStyle = '#fff'; g.font = '900 9px sans-serif'; g.fillText('SUCCO', 0, 23); g.restore();
+  // la parola da comporre e le vite
+  const p = SEGRETE[S.n], w = Math.min(38, 330 / p.length);
+  [...p].forEach((c, i) => { const x = 180 + (i - (p.length - 1) / 2) * w; g.fillStyle = i < S.presi ? '#2e9e46' : i === S.presi ? '#ffd23f' : '#ffffff33'; g.beginPath(); g.roundRect(x - w / 2 + 2, 34, w - 4, 42, 8); g.fill(); g.fillStyle = i === S.presi ? '#4a1a03' : '#fff'; g.font = '900 22px sans-serif'; g.fillText(c, x, 56); });
+  g.fillStyle = '#fff'; g.font = '900 13px sans-serif'; g.fillText('Prendi le lettere in ordine', 180, 18); g.font = '18px sans-serif'; g.fillText('❤️'.repeat(S.vite), 180, 96);
+  if (S.giusto > 0) { g.fillStyle = `rgba(46,158,70,${S.giusto})`; g.fillRect(-8, -8, 376, 576); }
+  if (S.lampo > 0) { g.fillStyle = `rgba(217,32,42,${S.lampo})`; g.fillRect(-8, -8, 376, 576); }
+  if (S.pausa > 0) { g.fillStyle = '#000b'; g.fillRect(-8, 230, 376, 110); g.fillStyle = '#ffd23f'; g.font = '900 22px sans-serif'; g.fillText(S.velo, 180, 268); g.fillStyle = '#fff'; g.font = '700 14px sans-serif'; g.fillText(S.n >= 2 ? 'Occhio alle lettere allo specchio.' : 'Trascina il brick col dito.', 180, 306); }
+}
+function muoviSegreto(e) { if (!S) return; const r = cs.getBoundingClientRect(); S.x = Math.max(30, Math.min(330, (e.clientX - r.left) / r.width * 360)); }
+cs.addEventListener('pointerdown', e => { e.preventDefault(); muoviSegreto(e); });
+cs.addEventListener('pointermove', muoviSegreto);
+addEventListener('keydown', e => { if (S && $('segreto').classList.contains('su') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) S.x = Math.max(30, Math.min(330, S.x + (e.key === 'ArrowLeft' ? -30 : 30))); });
+lucchetto();
 </script>
 </body>
 </html>
