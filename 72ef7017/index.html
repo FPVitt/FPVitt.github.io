@@ -286,6 +286,7 @@
   <section id="s-ritardo">
     <div class="stato"><span>Sto arrivando</span><span>Il Re Bianco</span></div>
     <div class="quadro"><canvas id="c-ritardo" width="720" height="1000"></canvas></div>
+    <div class="tasti" id="tasti-guida" style="display:none"><button id="g-freno">🛑 FRENO</button><button class="salto" id="g-sorpassa">⇄ SORPASSA</button></div>
     <div class="frase" id="f-ritardo">Hai detto che stai arrivando. Certo.</div>
   </section>
 
@@ -1213,17 +1214,145 @@ function disegnaBoss() {
 
 /* =============== 6: STO ARRIVANDO =============== */
 const cr = $('c-ritardo'), gr = cr.getContext('2d');
+/* ---------- la strada vera, da OpenStreetMap: metri rispetto a casa (x est, y nord) ---------- */
+const ROTTA = {"xy":[[0,0],[-21,-51],[-28,-67],[-54,-128],[-61,-146],[-73,-174],[-74,-178],[-79,-186],[-83,-191],[-88,-195],[-95,-201],[-101,-203],[-107,-207],[-111,-213],[-114,-219],[-115,-226],[-114,-233],[-111,-239],[-113,-251],[-115,-257],[-119,-265],[-126,-276],[-141,-291],[-169,-320],[-211,-362],[-253,-403],[-332,-482],[-349,-499],[-393,-542],[-430,-580],[-453,-601],[-463,-610],[-475,-620],[-516,-654],[-558,-688],[-606,-726],[-637,-749],[-651,-761],[-660,-769],[-670,-778],[-679,-786],[-689,-797],[-768,-879],[-790,-901],[-827,-940],[-909,-1025],[-976,-1095],[-978,-1098],[-1030,-1150],[-1047,-1167],[-1057,-1177],[-1071,-1191],[-1080,-1201],[-1087,-1206],[-1093,-1211],[-1100,-1216],[-1107,-1220],[-1115,-1224],[-1123,-1228],[-1133,-1233],[-1172,-1249],[-1214,-1265],[-1374,-1326],[-1386,-1328],[-1404,-1333],[-1425,-1340],[-1428,-1341],[-1440,-1345],[-1456,-1350],[-1487,-1359],[-1500,-1364],[-1740,-1419],[-1814,-1435],[-1838,-1440],[-1888,-1449],[-1897,-1451],[-1924,-1455],[-2019,-1472],[-2041,-1475],[-2054,-1477],[-2067,-1479],[-2077,-1480],[-2095,-1480],[-2112,-1480],[-2204,-1477],[-2211,-1478],[-2223,-1479],[-2230,-1482],[-2237,-1485],[-2242,-1488],[-2248,-1491],[-2252,-1494],[-2256,-1499],[-2263,-1509],[-2265,-1513],[-2267,-1516],[-2270,-1519],[-2273,-1522],[-2277,-1524],[-2281,-1526],[-2284,-1530],[-2286,-1534],[-2288,-1539],[-2290,-1545],[-2292,-1558],[-2287,-1588],[-2285,-1599],[-2280,-1627],[-2277,-1645],[-2273,-1671],[-2259,-1748],[-2257,-1763],[-2256,-1770],[-2255,-1773],[-2252,-1788],[-2241,-1850],[-2240,-1858],[-2239,-1882],[-2239,-1893],[-2239,-1898],[-2239,-1910],[-2240,-1914],[-2241,-1921],[-2243,-1929],[-2249,-1947],[-2253,-1959],[-2260,-1973],[-2274,-1998],[-2286,-2018],[-2304,-2052],[-2315,-2071],[-2317,-2075],[-2322,-2085],[-2349,-2132],[-2355,-2146],[-2362,-2162],[-2369,-2185],[-2373,-2200],[-2375,-2213],[-2378,-2238],[-2380,-2260],[-2387,-2419],[-2389,-2451],[-2390,-2460],[-2392,-2471],[-2396,-2490],[-2399,-2503],[-2404,-2519],[-2408,-2533],[-2436,-2605],[-2446,-2630],[-2455,-2659],[-2451,-2665],[-2449,-2669],[-2446,-2672],[-2444,-2675],[-2438,-2678],[-2434,-2667],[-2408,-2599],[-2434,-2667],[-2438,-2678],[-2444,-2692],[-2447,-2690],[-2449,-2690],[-2451,-2690],[-2455,-2690],[-2458,-2690],[-2461,-2691],[-2467,-2693],[-2478,-2721],[-2481,-2729],[-2490,-2748],[-2492,-2754],[-2502,-2780],[-2504,-2787],[-2507,-2792],[-2510,-2797],[-2516,-2806],[-2521,-2813],[-2547,-2843],[-2560,-2857],[-2621,-2925],[-2632,-2944],[-2637,-2955],[-2641,-2965],[-2644,-2975],[-2646,-2985],[-2648,-2995],[-2650,-3006],[-2651,-3016],[-2652,-3026],[-2652,-3027],[-2651,-3039],[-2650,-3046],[-2650,-3055],[-2647,-3063],[-2645,-3072],[-2641,-3080],[-2638,-3087],[-2634,-3095],[-2629,-3104],[-2625,-3112],[-2621,-3123],[-2603,-3148],[-2601,-3152],[-2599,-3157],[-2597,-3162],[-2596,-3175],[-2598,-3179],[-2598,-3182],[-2601,-3187],[-2606,-3192],[-2612,-3196],[-2618,-3200],[-2625,-3203],[-2631,-3205],[-2636,-3208],[-2645,-3209],[-2648,-3209],[-2652,-3210],[-2655,-3212],[-2663,-3216],[-2688,-3231],[-2700,-3238],[-2718,-3249],[-2737,-3260],[-2750,-3268],[-2775,-3288],[-2806,-3311],[-2815,-3318],[-2840,-3335],[-2855,-3345],[-2869,-3357],[-2873,-3360],[-2876,-3362],[-2879,-3371],[-2894,-3385],[-2897,-3387],[-2903,-3394],[-2905,-3395],[-2917,-3407],[-2938,-3432],[-2946,-3435],[-2947,-3436],[-2948,-3437],[-2958,-3449],[-2963,-3458],[-2964,-3460],[-2965,-3464],[-2967,-3472],[-2967,-3475],[-2967,-3478],[-2967,-3481],[-2968,-3484],[-2970,-3486],[-2971,-3489],[-2974,-3491],[-2978,-3493],[-2980,-3493],[-2982,-3500],[-2984,-3504],[-2984,-3505],[-2985,-3510],[-2984,-3515],[-2983,-3520],[-2978,-3530],[-2970,-3544],[-2969,-3548],[-2967,-3550],[-2964,-3557],[-2961,-3565],[-2959,-3570],[-2958,-3573],[-2957,-3576],[-2956,-3582],[-2955,-3588],[-2954,-3594],[-2954,-3599],[-2954,-3605],[-2955,-3610],[-2957,-3617],[-2959,-3628],[-2963,-3643],[-2978,-3708],[-2994,-3785],[-3001,-3819],[-3003,-3827],[-3006,-3835],[-3011,-3841],[-3018,-3846],[-3019,-3846],[-3025,-3850],[-3032,-3852],[-3039,-3854],[-3049,-3856],[-3061,-3856],[-3079,-3853],[-3096,-3851],[-3130,-3845],[-3144,-3843],[-3154,-3841],[-3163,-3840],[-3171,-3840],[-3178,-3840],[-3187,-3841],[-3202,-3844],[-3237,-3852],[-3247,-3853],[-3257,-3854],[-3261,-3854],[-3306,-3856],[-3334,-3857],[-3460,-3861],[-3471,-3861],[-3475,-3861],[-3479,-3861],[-3486,-3862],[-3491,-3863],[-3495,-3864],[-3497,-3866],[-3500,-3867],[-3501,-3867],[-3503,-3869],[-3504,-3872],[-3505,-3874],[-3506,-3878],[-3507,-3883],[-3506,-3891],[-3505,-3910],[-3503,-3932],[-3503,-3942],[-3503,-3951],[-3503,-3968],[-3504,-3976],[-3504,-3985],[-3507,-4015],[-3508,-4030],[-3505,-4055],[-3497,-4083],[-3494,-4087],[-3484,-4088],[-3463,-4091],[-3459,-4090],[-3404,-4084],[-3387,-4082],[-3376,-4081],[-3368,-4081],[-3361,-4081],[-3354,-4082],[-3349,-4083],[-3341,-4084],[-3335,-4086],[-3327,-4089],[-3320,-4092],[-3310,-4098],[-3275,-4121],[-3244,-4141],[-3237,-4145],[-3229,-4149],[-3210,-4159],[-3202,-4162],[-3181,-4170],[-3116,-4195],[-3104,-4200],[-3090,-4205],[-3050,-4220],[-3021,-4231],[-2988,-4245],[-2972,-4251],[-2961,-4255],[-2953,-4258],[-2949,-4251],[-2948,-4250],[-2945,-4249],[-2939,-4250],[-2932,-4252],[-2932,-4249],[-2924,-4219],[-2914,-4184]],"tratti":[["Via Copparo",0],["Via Copparo (rotonda)",224],["Via Copparo",273],["Via Copparo (rotonda)",2882],["Via Lanfranco Caretti",2903],["Via Pontegradella (rotonda)",4874],["Via Pontegradella",4882],["Via Pomposa (rotonda)",5362],["Via del Naviglio",5389],["Via Giovanni Briosi",5744],["Via Caldirolo (rotonda)",6242],["Via Ponte Caldirolo",6249],["Via Comacchio (rotonda)",6468],["Via Comacchio",6473],["Via Valle Mantello",7079]],"tot":7150,"velox":4200};
+const PPM = 2.6, TEMPO = 3, VELOX = ROTTA.velox, PORTAFOGLIO = 800, GIRA = 1000, LARGO = 74;   // pixel per metro, tempo accelerato
+const TRACCIA = (() => {                                  // un punto ogni 8 metri, curve ammorbidite
+  const p = ROTTA.xy, out = []; let resto = 0;
+  for (let i = 1; i < p.length; i++) {
+    const [ax, ay] = p[i - 1], [bx, by] = p[i], l = Math.hypot(bx - ax, by - ay);
+    for (; resto < l; resto += 8) out.push([ax + (bx - ax) * resto / l, ay + (by - ay) * resto / l]);
+    resto -= l;
+  }
+  out.push(p[p.length - 1]);
+  return out.map((q, i) => { let x = 0, y = 0, n = 0; for (let k = -3; k <= 3; k++) { const r = out[i + k]; if (r) { x += r[0]; y += r[1]; n++; } } return i < 3 || i > out.length - 4 ? q : [x / n, y / n]; });
+})();
+const LUNGA = (TRACCIA.length - 1) * 8;
+function punto(s) {
+  const i = Math.max(0, Math.min(TRACCIA.length - 2, Math.floor(s / 8))), k = s / 8 - i, a = TRACCIA[i], b = TRACCIA[i + 1];
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+}
+const rotaAt = s => { const a = punto(s - 25), b = punto(s + 45); return Math.atan2(b[0] - a[0], b[1] - a[1]); };
+const viaA = s => { let n = ''; for (const [nome, da] of ROTTA.tratti) if (s >= da) n = nome || n; return n.replace(' (rotonda)', ' · rotonda'); };
+function nuovaGuida() { Object.assign(R, {s: 0, dir: 1, kmh: 0, lane: 0, lat: 0, auto: [], ta: 1.2, tb: 2.5, frena: false, botta: 0, ang: rotaAt(0), tornato: false, avvisato: false, preso: false, fumetto: 0, multa: 0, multato: false, resta: 130}); }
+const AUTO_LENTE = ['#3d6fd6', '#d9502a', '#8a8f98', '#2e9e5b', '#f2b632', '#7a4a8a'];
+function passoStrada(dt) {
+  const slento = R.auto.find(a => a.verso > 0 && R.lane === 0 && a.u > 0 && a.u < 30);          // in coda dietro chi va piano
+  let vuole = R.frena ? 45 : R.lane ? 125 : 95;                  // in sorpasso si schiaccia
+  if (slento) vuole = Math.min(vuole, slento.v);
+  R.kmh += Math.max(-110 * dt, Math.min((R.lane ? 80 : 40) * dt, vuole - R.kmh));
+  if (slento && slento.u < 24) R.kmh = Math.min(R.kmh, slento.v);
+  const passo = R.kmh / 3.6 * TEMPO, prima = R.s;
+  R.s = Math.max(0, R.s + R.dir * passo * dt); R.fumetto -= dt; R.multa -= dt;
+  R.lat += ((R.lane ? -1 : 1) - R.lat) * Math.min(1, dt * 11);
+  let d = rotaAt(R.s) - R.ang; d = Math.atan2(Math.sin(d), Math.cos(d)); R.ang += d * Math.min(1, dt * 4);
+  // traffico: stesso senso (lento) e senso opposto
+  const libero = R.s < LUNGA - 220 && !(R.dir > 0 && R.tornato === false && R.s > PORTAFOGLIO - 60);
+  if ((R.ta -= dt) <= 0) { R.ta = 2.8 + Math.random() * 2.4; if (libero && !R.auto.some(a => a.verso > 0 && a.u > 120)) R.auto.push({verso: 1, u: 185, v: 30 + Math.random() * 15, c: caso(AUTO_LENTE), camion: Math.random() < .18}); }
+  if ((R.tb -= dt) <= 0) { R.tb = 2.8 + Math.random() * 2.6; if (libero) R.auto.push({verso: -1, u: 230, v: 35 + Math.random() * 15, c: caso(AUTO_LENTE), camion: Math.random() < .15}); }
+  for (const a of R.auto) {
+    a.u += (a.verso * a.v / 3.6 * TEMPO - passo) * dt;
+    if (a.verso < 0 && R.lane === 1 && !a.presa && a.u < 17 && a.u > -17) {
+      a.presa = true; a.via = true; R.resta -= 5; R.auto.forEach(o => { if (o !== a && o.verso < 0 && o.u < 150) o.via = true; }); R.kmh = 20; R.botta = 1.2; R.lane = 0; botto(); scuoti(cr); diciR(caso(['Frontale! −5 secondi.', 'Era la corsia degli altri. −5.', 'Il Re Bianco si è offeso. −5 secondi.']));
+    }
+  }
+  R.auto = R.auto.filter(a => !a.via && a.u > -60 && a.u < 260);
+  // velox
+  if (R.dir > 0 && prima < VELOX && R.s >= VELOX) {
+    if (R.kmh > 55) { R.multa = 1.6; R.multato = true; R.resta -= 12; nota(1500, 0, .25, 'square'); diciR(`FLASH! ${Math.round(R.kmh)} km/h col limite dei 50. −12 secondi.`); }
+    else diciR('Velox passato a ' + Math.round(R.kmh) + '. Incredibile, hai frenato.');
+  }
+  // il portafoglio
+  if (!R.tornato && !R.avvisato && R.s >= PORTAFOGLIO) { R.avvisato = true; R.fumetto = 2.6; R.auto = []; trombone(); diciR('Qualcosa non torna...'); }
+  if (!R.tornato && R.s >= GIRA) { R.tornato = true; R.dir = -1; R.auto = []; R.lane = 0; R.fumetto = 0; R.kmh = 0; R.ta = R.tb = 1.5; R.pausa = 1.9; R.scritta = 'INVERSIONE A U!'; R.resta += 25; ride(); diciR('Si torna a casa. Ovviamente.'); }
+  if (R.dir < 0 && R.s <= 0) { R.dir = 1; R.preso = true; R.auto = []; R.lane = 0; R.kmh = 0; R.ta = R.tb = 1.5; R.pausa = 1.9; R.scritta = '👛 PRESO! ORA VAI!'; nota(880, 0, .1); nota(1175, .1, .14); diciR('Portafoglio recuperato. Il gruppo aspetta ancora. Forse.'); }
+  if (R.s >= LUNGA - 6) {
+    attoSalvato = 0; completato(5); trombone(); nuovoRitardo(); R.pausa = 1.5; R.scritta = 'VILLA FULVIA. IN ORARIO?!';
+    diciR('🏆 Sei arrivato in orario. Il gruppo non ci crede.');
+  }
+}
+const sorpassa = () => {
+  if (R.pausa > 0 || !R.via || R.atto !== 1) return;
+  if (R.lane === 1 && R.auto.some(a => a.verso > 0 && a.u > -18 && a.u < 20)) { boing(); diciR('Non puoi rientrare: ce l’hai di fianco.'); return; }
+  R.lane = 1 - R.lane; nota(300, 0, .05, 'sine', 420);
+};
+tocco($('g-sorpassa'), () => { if (!R.via) R.via = true; else sorpassa(); });
+for (const t of ['pointerdown']) $('g-freno').addEventListener(t, e => { e.preventDefault(); R.via = true; R.frena = true; });
+for (const t of ['pointerup', 'pointerleave', 'pointercancel']) $('g-freno').addEventListener(t, () => R.frena = false);
+addEventListener('keyup', e => { if (e.key === 'ArrowDown') R.frena = false; });
+function auto2(g, colore, camion) {                        // un'auto vista dall'alto, muso in su
+  const h = camion ? 82 : 58; rett(g, -19, -h / 2, 38, h, 9, colore); g.fillStyle = '#1d2733';
+  if (camion) { rett(g, -16, -h / 2 + 5, 32, 11, 3, '#1d2733'); rett(g, -16, -h / 2 + 24, 32, h - 30, 3, '#eee'); }
+  else { rett(g, -14, -15, 28, 12, 4, '#1d2733'); rett(g, -13, 13, 26, 9, 3, '#1d2733'); }
+  g.fillStyle = '#ffe66b'; g.fillRect(-15, -h / 2, 8, 3); g.fillRect(7, -h / 2, 8, 3); g.fillStyle = '#d9202a'; g.fillRect(-15, h / 2 - 3, 8, 3); g.fillRect(7, h / 2 - 3, 8, 3);
+}
+function disegnaGuida(g) {
+  const su = R.dir < 0, cy = su ? 118 : 405, qui = punto(R.s), c = Math.cos(R.ang), si = Math.sin(R.ang);
+  // dal mondo (metri) allo schermo: il senso di marcia della strada punta sempre in alto
+  const schermo = p => { const dx = p[0] - qui[0], dy = p[1] - qui[1]; return [180 + (dx * c - dy * si) * PPM, cy - (dx * si + dy * c) * PPM]; };
+  g.fillStyle = '#5dbb4f'; g.fillRect(0, 0, 360, 500);
+  const da = Math.max(0, R.s - 220), a = Math.min(LUNGA, R.s + 220), punti = []; for (let s = da; s <= a; s += 6) punti.push(schermo(punto(s))); punti.push(schermo(punto(a)));
+  const tratto = (largo, colore, linee) => { g.strokeStyle = colore; g.lineWidth = largo; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(linee || []); g.beginPath(); punti.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]); };
+  // case e alberi lungo la strada, sempre negli stessi posti
+  for (let s = Math.floor(da / 34) * 34; s < a; s += 34) for (const lato of [-1, 1]) {
+    const k = Math.abs(Math.sin(s * 12.9898 + lato * 78.233) * 43758.5453) % 1, p = punto(s), r = rotaAt(s), lon = (LARGO / PPM) + 12 + k * 14;
+    const [x, y] = schermo([p[0] + Math.cos(r) * lato * lon, p[1] - Math.sin(r) * lato * lon]);
+    if (x < -30 || x > 390 || y < -30 || y > 530) continue;
+    if (k < .55) { tondo(g, x + 3, y + 4, 15, '#0002'); tondo(g, x, y, 15, '#2f7d32'); tondo(g, x - 4, y - 4, 8, '#46a84a'); }
+    else { const col = ['#ffe0a3', '#f6b5a0', '#cfe3ff', '#e8d5ff'][Math.floor(k * 40) % 4]; g.save(); g.translate(x, y); g.rotate(r - R.ang); rett(g, -18, -18, 36, 36, 3, col); rett(g, -18, -18, 36, 17, 3, k > .78 ? '#b3261e' : '#a86c34'); g.restore(); }
+  }
+  tratto(LARGO * 2 + 22, '#d8cfc0'); tratto(LARGO * 2 + 6, '#fff'); tratto(LARGO * 2, '#4a4a52'); tratto(4, '#fff', [22, 20]);
+  // rotonde, centro commerciale, velox, partenza e arrivo
+  for (const [nome, s] of ROTTA.tratti) if (nome.includes('rotonda') && Math.abs(s - R.s) < 230) { const [x, y] = schermo(punto(s + 12)); tondo(g, x, y, 17, '#d8cfc0'); tondo(g, x, y, 13, '#3c9a40'); g.font = '13px sans-serif'; g.fillText('🌼', x, y); }
+  const cartello = (s, lato, disegna) => { if (Math.abs(s - R.s) > 230) return; const p = punto(s), r = rotaAt(s), lon = (LARGO + 40) / PPM; const [x, y] = schermo([p[0] + Math.cos(r) * lato * lon, p[1] - Math.sin(r) * lato * lon]); g.save(); g.translate(Math.max(46, Math.min(314, x)), y); disegna(); g.restore(); };
+  const sigla = (t, col, testo) => () => { rett(g, -44, -16, 88, 32, 8, col); g.fillStyle = testo || '#fff'; g.font = '900 10px sans-serif'; t.split('|').forEach((r, i, l) => g.fillText(r, 0, (i - (l.length - 1) / 2) * 12)); };
+  cartello(2880, -1, sigla('🛍️ CENTRO|COMM. LE MURA', '#2a5d9a'));
+  for (const s of [VELOX - 420, VELOX - 170]) cartello(s, 1, () => { tondo(g, 0, 0, 21, '#d9202a'); tondo(g, 0, 0, 16, '#fff'); g.fillStyle = '#111'; g.font = '900 16px sans-serif'; g.fillText('50', 0, 1); g.fillStyle = '#fff'; g.font = '900 9px sans-serif'; g.fillText('VELOX', 0, 30); });
+  cartello(VELOX, 1, () => { rett(g, -13, -18, 26, 36, 6, '#e8641c'); tondo(g, 0, -4, 8, '#111'); tondo(g, 0, -4, 4, '#9fd8ff'); g.fillStyle = '#fff'; g.font = '900 9px sans-serif'; g.fillText('50', 0, 12); });
+  cartello(20, 1, sigla('🏠 CASA', '#ffd23f', '#6a2405'));
+  if (Math.abs(LUNGA - R.s) < 230) { const [x, y] = schermo(punto(LUNGA - 4)); for (let i = -5; i < 5; i++) for (let r = 0; r < 2; r++) { g.fillStyle = (i + r) % 2 ? '#111' : '#fff'; g.fillRect(x + i * 15, y + r * 10, 15, 10); } rett(g, x - 64, y - 36, 128, 26, 8, '#ffd23f'); g.fillStyle = '#6a2405'; g.font = '900 13px sans-serif'; g.fillText('VILLA FULVIA 🧍🧍', x, y - 23); }
+  // le altre auto, ognuna nella sua corsia e seguendo la curva
+  for (const q of R.auto) {
+    const s = R.s + R.dir * q.u; if (s < 0 || s > LUNGA) continue;
+    const p = punto(s), r = rotaAt(s), marcia = q.verso * R.dir, lat = marcia * (LARGO / 2) / PPM;       // si tiene la destra
+    const [x, y] = schermo([p[0] + Math.cos(r) * lat, p[1] - Math.sin(r) * lat]);
+    g.save(); g.translate(x, y); g.rotate(r - R.ang + (marcia < 0 ? Math.PI : 0)); auto2(g, q.c, q.camion); g.restore();
+  }
+  const p = punto(R.s), r = rotaAt(R.s), lat = R.dir * R.lat * (LARGO / 2) / PPM;
+  const [mx, my] = schermo([p[0] + Math.cos(r) * lat, p[1] - Math.sin(r) * lat]);
+  g.save(); g.translate(mx, my); g.rotate(r - R.ang + (su ? Math.PI : 0)); if (R.botta > 0) g.rotate(Math.sin(R.botta * 30) * .2); macchinaEffetti(g, mx, performance.now() / 1000, R.botta); disegnaA3(g); g.restore();
+  if (R.fumetto > 0) {                                                            // il fumetto che esce dalla macchina
+    const fx = Math.max(112, Math.min(248, mx)), k = 1 + Math.max(0, R.fumetto - 2.35) * 1.8;
+    g.save(); g.translate(fx, my - 92); g.scale(k, k); g.rotate(Math.sin(R.t * 28) * .03);
+    g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.roundRect(-100, -34, 200, 62, 20); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(mx - fx - 12, 27); g.lineTo(mx - fx, 54); g.lineTo(mx - fx + 14, 27); g.fill(); g.stroke(); g.fillRect(mx - fx - 11, 23, 24, 5);
+    g.fillStyle = '#d9202a'; g.font = '900 19px sans-serif'; g.fillText('CAZZO IL', 0, -13); g.fillText('PORTAFOGLIO!!', 0, 11); g.restore();
+  }
+  // cruscotto: via, velocita', mappa del percorso
+  rett(g, 10, 62, 232, 22, 8, '#136c3c'); g.fillStyle = '#fff'; g.font = '900 12px sans-serif'; g.fillText(viaA(R.s), 126, 74);
+  const vicinoVelox = R.dir > 0 && R.s > VELOX - 450 && R.s < VELOX;
+  tondo(g, 36, 456, 27, vicinoVelox && R.kmh > 55 ? '#d9202a' : '#000b'); g.fillStyle = '#fff'; g.font = '900 20px sans-serif'; g.fillText(Math.round(R.kmh), 36, 452); g.font = '900 9px sans-serif'; g.fillText('km/h', 36, 470);
+  if (vicinoVelox) { const lampa = Math.sin(R.t * 10) > 0; rett(g, 74, 440, 180, 34, 10, lampa ? '#d9202a' : '#ffd23f'); g.fillStyle = lampa ? '#fff' : '#111'; g.font = '900 13px sans-serif'; g.fillText(`📸 VELOX 50 tra ${Math.round(VELOX - R.s)} m`, 164, 458); }
+  rett(g, 264, 372, 86, 118, 10, '#fffbe0ee');
+  const xs = TRACCIA.map(q => q[0]), ys = TRACCIA.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sc = Math.min(70 / (x1 - x0), 94 / (y1 - y0));
+  const mappa = q => [307 - (x1 - x0) * sc / 2 + (q[0] - x0) * sc, 424 + (y1 - y0) * sc / 2 - (q[1] - y0) * sc];
+  g.strokeStyle = '#6a2405'; g.lineWidth = 2.5; g.beginPath(); TRACCIA.forEach((q, i) => { if (i % 4) return; const [x, y] = mappa(q); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  tondo(g, ...mappa(punto(VELOX)), 3, '#d9202a'); tondo(g, ...mappa(punto(LUNGA)), 3.5, '#136c3c'); tondo(g, ...mappa(punto(R.s)), 4.5, '#1a73e8');
+  g.fillStyle = '#6a2405'; g.font = '700 7px sans-serif'; g.fillText('© OpenStreetMap', 307, 483);
+  if (R.multa > 0) { g.globalAlpha = Math.min(1, R.multa); g.fillStyle = '#fff'; g.fillRect(0, 0, 360, 500); g.fillStyle = '#d9202a'; g.font = '900 34px sans-serif'; g.fillText('📸 MULTA!', 180, 250); g.globalAlpha = 1; }
+}
+
+
 const FACCENDE = [['Alzati dal divano', '🛋️'], ['Fai la doccia', '🚿'], ['Vestiti', '👕'], ['Trova le chiavi', '🔑'], ['Esci di casa', '🚪']];
 const DISTRAZIONI = ['📱', '🎮', '🍝', '🛏️', '🏋️', '📺', '🍕', '💬'];
 const BUGIE = ['Sto arrivando', 'Sto partendo', 'Sono in macchina', '2 minuti', 'Sono sotto', 'Parcheggio e arrivo', 'C’è, sono per strada', 'Rega 5 min'];
-const CORSIE = [105, 180, 255];
-const DIMENTICA = .55, GIRA = .62, CASA = .40;     // dove ti accorgi, dove giri, dov'e' casa
-const autoY = () => R.ritorno ? 115 : 420;            // al ritorno sei in alto e la strada va al contrario
 let R, attoSalvato = 0;
 function nuovoRitardo() {
+  queueMicrotask(() => $('tasti-guida').style.display = R.atto === 1 ? '' : 'none');
   R = {atto: attoSalvato, via: false, pausa: 0, scritta: '', resta: 55, t: 0,
        fatto: 0, avanti: 0, bolle: [], a: .8, bugia: 'Sto arrivando', b: 2.5,
        corsia: 1, libera: 1, x: 180, strada: 0, auto: [], botta: 0, tornato: false, ritorno: false, preso: false, fumetto: 0};
+  if (R.atto === 1) nuovaGuida();
 }
 function diciR(t) { $('f-ritardo').textContent = t; }
 function perso(frase) {
@@ -1236,6 +1365,7 @@ function passoRitardo(dt) {
   if ((R.b -= dt) <= 0) { R.b = 3.2; R.bugia = caso(BUGIE.filter(x => x !== R.bugia)); nota(1320, 0, .05, 'sine'); nota(1760, .07, .08, 'sine'); }
   if (R.resta <= 0) return perso(R.atto ? 'Sei arrivato. Non c’era più nessuno.' : 'Sei ancora a casa. A grattarti.');
   R.atto === 0 ? passoCasa(dt) : passoStrada(dt);
+
 }
 function passoCasa(dt) {
   if ((R.a -= dt) <= 0 && R.bolle.length < 6) {
@@ -1255,44 +1385,17 @@ function passoCasa(dt) {
     diciR(caso(['Fatto. Con calma, eh.', 'Uno in meno. Il gruppo aspetta.', 'Incredibile, ti sei mosso.']));
   }
 }
-function passoStrada(dt) {
-  R.x += (CORSIE[R.corsia] - R.x) * Math.min(1, dt * 14);
-  const lento = R.botta > 0 ? .35 : 1;
-  const verso = R.ritorno ? -1 : 1; R.fumetto -= dt;
-  R.strada += verso * dt * lento / 34;
-  if ((R.a -= dt * lento) <= 0 && (R.ritorno ? R.strada > CASA + .08 : R.strada < .93)) {
-    R.a = Math.max(.82, 1.1 - R.strada * .3);
-    const libera = R.libera = Math.max(0, Math.min(2, R.libera + Math.floor(Math.random() * 3) - 1)), altre = [0, 1, 2].filter(c => c !== libera);   // una corsia resta sempre libera
-    for (const c of Math.random() < .35 + R.strada * .3 ? altre : [caso(altre)]) R.auto.push({c, y: R.ritorno ? 550 : -50, e: caso(['🚜', '🚌', '🚚', '🚕', '🛵', '🐄'])});
-  }
-  for (const a of R.auto) {
-    a.y += verso * 235 * dt * lento;
-    if (!a.presa && Math.abs(CORSIE[a.c] - R.x) < 36 && Math.abs(a.y - autoY()) < 40) { a.presa = true; R.botta = 1.3; R.resta -= 3; botto(); scuoti(cr); diciR(caso(['−3 secondi. Il Re Bianco è offeso.', 'L’hai appena lavata. −3 secondi.', '«Sto arrivando» (contro un ostacolo). −3.'])); }
-  }
-  R.auto = R.auto.filter(a => a.y < 560 && a.y > -60);
-  if (!R.tornato && R.fumetto <= 0 && !R.avvisato && R.strada >= DIMENTICA) { R.avvisato = true; R.fumetto = 2.6; R.auto = R.auto.filter(a => a.y > 250); trombone(); diciR('Qualcosa non torna...'); }
-  if (!R.tornato && R.strada >= GIRA) {
-    R.tornato = R.ritorno = true; R.auto = []; R.a = 1; R.fumetto = 0; R.pausa = 1.9; R.scritta = 'INVERSIONE A U!'; R.resta += 17; ride(); diciR('Si torna a casa. Ovviamente.');
-  }
-  if (R.ritorno && R.strada <= CASA) {
-    R.ritorno = false; R.preso = true; R.auto = []; R.a = 1; R.pausa = 1.9; R.scritta = '👛 PRESO! ORA VAI!'; nota(880, 0, .1); nota(1175, .1, .14); diciR('Portafoglio recuperato. Il gruppo aspetta ancora. Forse.');
-  }
-  if (R.strada >= 1) {
-    attoSalvato = 0; completato(5); trombone(); nuovoRitardo(); R.pausa = 1.5; R.scritta = 'ARRIVATO. IN ORARIO?!';
-    diciR('🏆 Sei arrivato in orario. Il gruppo non ci crede.');
-  }
-}
 function toccoRitardo(x, y) {
   if (R.pausa > 0) return;
   if (!R.via) { R.via = true; return; }
-  if (R.atto === 1) { R.corsia = Math.max(0, Math.min(2, R.corsia + (x < R.x ? -1 : 1))); nota(300, 0, .05, 'sine', 420); return; }
+  if (R.atto === 1) { sorpassa(); return; }
   const q = [...R.bolle].reverse().find(q => Math.hypot(q.x - x, q.y - y) < 38);
   if (!q) return;
   if (--q.vite > 0) { boing(); return; }
   R.bolle.splice(R.bolle.indexOf(q), 1); nota(660, 0, .06, 'square', 990);
 }
 tocco(cr, e => { const r = cr.getBoundingClientRect(); toccoRitardo((e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 500 / r.height); });
-addEventListener('keydown', e => { if (attuale === 5 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) toccoRitardo(R.x + (e.key === 'ArrowLeft' ? -50 : 50), 0); });
+addEventListener('keydown', e => { if (attuale !== 5 || e.repeat) return; if (e.key === 'ArrowDown') { R.via = true; R.frena = true; e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (!R.via) R.via = true; else sorpassa(); } });
 /* sfondi di "Sto arrivando": solo scenografia */
 function rett(g, x, y, w, h, r, colore) { g.fillStyle = colore; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
 function tondo(g, x, y, r, colore) { g.fillStyle = colore; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
@@ -1329,31 +1432,6 @@ function divanoSfondo(g) {
   g.fillStyle = '#0002'; g.beginPath(); g.ellipse(180, 372, 112, 12, 0, 0, 7); g.fill();
   rett(g, 92, 280, 176, 70, 22, '#6d3a80'); rett(g, 80, 316, 200, 48, 14, '#8f5aa2'); rett(g, 70, 298, 34, 68, 16, '#7a4a8a'); rett(g, 256, 298, 34, 68, 16, '#7a4a8a');
   rett(g, 106, 300, 34, 30, 9, '#ffd23f'); rett(g, 224, 300, 34, 30, 9, '#35c2a0'); rett(g, 92, 364, 9, 10, 2, '#4a2a10'); rett(g, 259, 364, 9, 10, 2, '#4a2a10');
-}
-function stradaSfondo(g, avanzato, t) {
-  const giu = avanzato * 9000;
-  g.fillStyle = '#5dbb4f'; g.fillRect(0, 0, 360, 500); g.fillStyle = '#54ad47'; for (let y = giu % 80 - 80; y < 500; y += 80) g.fillRect(0, y, 360, 40);
-  g.fillStyle = '#d8cfc0'; g.fillRect(56, 0, 248, 500); g.fillStyle = '#4a4a52'; g.fillRect(68, 0, 224, 500);
-  for (let y = giu % 40 - 40, i = Math.floor(giu / 40); y < 500; y += 20) { g.fillStyle = Math.round((y - giu % 40) / 20) % 2 ? '#d9202a' : '#fff'; g.fillRect(64, y, 6, 20); g.fillRect(290, y, 6, 20); }
-  g.fillStyle = '#ffffff0d'; for (let i = 0; i < 40; i++) g.fillRect(74 + (i * 71) % 210, (i * 97 + giu) % 500, 3, 3);
-  g.fillStyle = '#fff'; for (let y = giu % 60 - 60; y < 500; y += 60) { g.fillRect(141, y, 4, 30); g.fillRect(216, y, 4, 30); }
-  const passi = y => { g.fillStyle = '#fff'; for (let x = 74; x < 288; x += 24) g.fillRect(x, y, 13, 26); };
-  const zebra = (giu % 1400) - 60; if (zebra < 500) passi(zebra);
-  for (let i = -1; i < 5; i++) {                                   // case a destra, alberi a sinistra
-    const y = giu % 130 + i * 130, k = (((i - Math.floor(giu / 130)) % 4) + 4) % 4;
-    g.fillStyle = '#0003'; g.beginPath(); g.ellipse(33, y + 20, 22, 9, 0, 0, 7); g.fill();
-    tondo(g, 30, y, 19, '#2f7d32'); tondo(g, 22, y + 8, 13, '#3c9a40'); tondo(g, 40, y + 7, 12, '#46a84a'); tondo(g, 27, y - 5, 7, '#6fc56c');
-    g.font = '13px sans-serif'; g.fillText(['🌼', '🌷', '🪨', '🌸'][k], 16 + k * 8, y + 62);
-    const muro = ['#ffe0a3', '#f6b5a0', '#cfe3ff', '#e8d5ff'][k], hy = y + 45;
-    rett(g, 308, hy, 46, 46, 4, muro); g.fillStyle = ['#b3261e', '#7a3f16', '#2a5d9a', '#6d3a80'][k]; g.beginPath(); g.moveTo(303, hy + 4); g.lineTo(331, hy - 22); g.lineTo(359, hy + 4); g.fill();
-    rett(g, 325, hy + 25, 12, 21, 2, '#7a3f16'); rett(g, 312, hy + 10, 10, 10, 2, '#6cc4f2'); rett(g, 340, hy + 10, 10, 10, 2, '#6cc4f2');
-  }
-  for (let y = giu % 390 - 390; y < 500; y += 390) { rett(g, 51, y, 3, 46, 1, '#555'); tondo(g, 52, y, 7, '#ffe66b'); g.globalAlpha = .2; tondo(g, 52, y, 18, '#ffe66b'); g.globalAlpha = 1; }
-  if (avanzato > .9) {                                             // il traguardo: il gruppo che aspetta
-    const y = (avanzato - .9) / .1 * 330 - 40;
-    for (let x = 68; x < 292; x += 16) for (let r = 0; r < 2; r++) { g.fillStyle = ((x - 68) / 16 + r) % 2 ? '#111' : '#fff'; g.fillRect(x, y + r * 10, 16, 10); }
-    g.font = '22px sans-serif'; g.fillText('🧍🧍‍♀️', 34, y + 14); g.fillText('🧍🧍', 326, y + 14); rett(g, 118, y - 34, 124, 24, 8, '#ffd23f'); g.fillStyle = '#6a2405'; g.font = '900 12px sans-serif'; g.fillText('IL GRUPPO ⌛', 180, y - 22);
-  }
 }
 function macchinaEffetti(g, x, t, botta) {                          // fari, scarico e fumo
   const faro = g.createLinearGradient(0, -40, 0, -150); faro.addColorStop(0, '#fff6a066'); faro.addColorStop(1, '#fff6a000');
@@ -1396,23 +1474,7 @@ function disegnaRitardo() {
     g.fillStyle = '#6a2405'; g.font = '900 16px sans-serif'; g.fillText(`${icona} ${nome} (${R.fatto + 1}/5)`, 180, 462);
     g.fillStyle = '#0003'; g.fillRect(30, 476, 300, 12); g.fillStyle = R.bolle.length ? '#d9202a' : '#58ae4d'; g.fillRect(30, 476, 300 * R.avanti, 12);
   } else {
-    stradaSfondo(g, R.strada, R.t);
-    for (const a of R.auto) { g.fillStyle = '#0003'; g.beginPath(); g.ellipse(CORSIE[a.c], a.y + 17, 23, 8, 0, 0, 7); g.fill(); g.fillStyle = '#000'; g.font = '40px sans-serif'; g.fillText(a.e, CORSIE[a.c], a.y + Math.sin(a.y * .08) * 1.5); }
-    if (R.ritorno && R.strada < CASA + .12) {                                        // casa in vista, dal basso
-      const y = 250 + (R.strada - CASA) / .12 * 330;
-      rett(g, 112, y + 40, 136, 30, 9, '#ffd23f'); g.fillStyle = '#6a2405'; g.font = '900 13px sans-serif'; g.fillText('🏠 CASA TUA · 👛', 180, y + 55);
-    }
-    g.save(); g.translate(R.x, autoY()); if (R.ritorno) g.rotate(Math.PI); if (R.botta > 0) g.rotate(Math.sin(R.botta * 30) * .2);       // Il Re Bianco, visto da sopra
-    g.rotate((CORSIE[R.corsia] - R.x) * (R.ritorno ? -.004 : .004)); macchinaEffetti(g, R.x, performance.now() / 1000, R.botta);
-    disegnaA3(g); g.restore();
-    if (R.fumetto > 0) {                                                            // il fumetto che esce dalla macchina
-      const fx = Math.max(112, Math.min(248, R.x)), scala = 1 + Math.max(0, R.fumetto - 2.35) * 1.8;
-      g.save(); g.translate(fx, 322); g.scale(scala, scala); g.rotate(Math.sin(R.t * 28) * .03);
-      g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.roundRect(-100, -34, 200, 62, 20); g.fill(); g.stroke();
-      g.beginPath(); g.moveTo(R.x - fx - 12, 27); g.lineTo(R.x - fx, 56); g.lineTo(R.x - fx + 14, 27); g.fill(); g.stroke(); g.fillRect(R.x - fx - 11, 23, 24, 5);
-      g.fillStyle = '#d9202a'; g.font = '900 19px sans-serif'; g.fillText('CAZZO IL', 0, -13); g.fillText('PORTAFOGLIO!!', 0, 11); g.restore();
-    }
-    g.fillStyle = '#000a'; g.fillRect(68, 482, 224, 12); g.fillStyle = '#ffd23f'; g.fillRect(68, 482, 224 * R.strada, 12);
+    disegnaGuida(g); g.textBaseline = 'middle'; g.textAlign = 'center';
   }
   g.fillStyle = '#fff'; g.beginPath(); g.roundRect(10, 10, 232, 46, 14); g.fill();                  // cosa scrive al gruppo
   g.textAlign = 'left'; g.fillStyle = '#136c3c'; g.font = '900 11px sans-serif'; g.fillText('Tu, al gruppo:', 20, 24);
@@ -1424,8 +1486,8 @@ function disegnaRitardo() {
     if (R.pausa > 0) { g.font = `900 ${R.scritta.length > 22 ? 17 : 22}px sans-serif`; g.fillText(R.scritta, 180, 250); }
     else {
       g.font = '900 22px sans-serif'; g.fillText('TOCCA PER INIZIARE', 180, 220); g.fillStyle = '#fff'; g.font = '900 13px sans-serif';
-      g.fillText(R.atto ? 'Tocca a sinistra o a destra del Re Bianco' : 'Hai scritto «sto arrivando». Sei sul divano.', 180, 253);
-      g.fillText(R.atto ? 'per cambiare corsia. Schiva tutto.' : 'Schiaccia le distrazioni: solo così ti muovi.', 180, 273);
+      g.fillText(R.atto ? '«Sorpassa» cambia corsia, «Freno» rallenta.' : 'Hai scritto «sto arrivando». Sei sul divano.', 180, 253);
+      g.fillText(R.atto ? 'Al velox vai sotto i 50.' : 'Schiaccia le distrazioni: solo così ti muovi.', 180, 273);
     }
   }
 }
